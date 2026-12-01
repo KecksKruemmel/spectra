@@ -3,13 +3,14 @@
   "category": "redstone",
   "key": {
     "B": "spectra:brass_ingot",
+    "P": "spectra:brass_plate",
     "L": "spectra:lens_blank",
     "R": "minecraft:redstone"
   },
   "pattern": [
-    "BBB",
+    "BPB",
     "LRL",
-    "BBB"
+    "BPB"
   ],
   "result": {
     "count": 1,

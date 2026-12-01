@@ -10,6 +10,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -60,6 +61,15 @@ public final class SpectraBlocks {
 			BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(3.0F, 6.0F).requiresCorrectToolForDrops());
 	public static final Block OPTICAL_GLASS = register("optical_glass", TransparentBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS).strength(0.4F).noOcclusion());
+
+	public static final Block CUT_BRASS = register("cut_brass", Block::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(3.0F, 6.0F).requiresCorrectToolForDrops());
+	public static final Block BRASS_PILLAR = register("brass_pillar", RotatedPillarBlock::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(3.0F, 6.0F).requiresCorrectToolForDrops());
+	public static final Block RESONANCE_BLOCK = register("resonance_block", Block::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST).strength(1.5F).lightLevel(state -> 6).requiresCorrectToolForDrops());
+	public static final Block CHARGED_RESONANCE_BLOCK = register("charged_resonance_block", Block::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST).strength(1.5F).lightLevel(state -> 11).requiresCorrectToolForDrops());
 
 	private SpectraBlocks() {
 	}

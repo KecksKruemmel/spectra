@@ -5,12 +5,13 @@
     "B": "spectra:brass_ingot",
     "L": "spectra:lens_blank",
     "R": "minecraft:redstone",
-    "C": "spectra:charged_resonance_crystal"
+    "C": "spectra:charged_resonance_crystal",
+    "G": "spectra:brass_gear"
   },
   "pattern": [
     "BLB",
     "RCR",
-    "BBB"
+    "BGB"
   ],
   "result": {
     "count": 1,

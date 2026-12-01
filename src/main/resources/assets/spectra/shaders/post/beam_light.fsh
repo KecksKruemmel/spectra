@@ -140,6 +140,39 @@ vec3 bounceLight(vec3 pos, vec3 normal, vec3 viewPos, vec2 pixel) {
     return sum / float(max(rays, 1));
 }
 
+// Indirect light for the whole scene: rays leaving the surface pick up the colour of whatever visible surface they hit.
+// Sunlit grass tints the shade under a tree, a lava pool lights the cave around it, and so on.
+vec3 globalBounce(vec3 normal, vec3 viewPos, vec2 pixel) {
+    int rays = int(Gi.x);
+    int steps = int(Gi.w);
+    float range = Gi.z;
+    vec3 sum = vec3(0.0);
+    vec3 start = viewPos + (View * vec4(normal * 0.05, 0.0)).xyz;
+    for (int r = 0; r < rays; r++) {
+        float u1 = fract(noise(pixel * 0.97 + float(r) * 11.13) + float(r) / float(rays));
+        float u2 = noise(pixel.yx * 1.71 + float(r) * 3.91);
+        vec3 viewDir = (View * vec4(cosineDirection(normal, u1, u2), 0.0)).xyz;
+        for (int s = 1; s <= steps; s++) {
+            float t = range * (float(s) - noise(pixel + float(s) * 3.0)) / float(steps);
+            vec3 p = start + viewDir * t;
+            vec2 uv;
+            if (!project(p, uv)) {
+                break;
+            }
+            float sceneDepth = texture(DepthSampler, uv).r;
+            if (isSky(sceneDepth)) {
+                continue;
+            }
+            float gap = (-p.z) - (-viewFromDepth(uv, sceneDepth).z);
+            if (gap > 0.0 && gap < 0.6) {
+                sum += texture(InSampler, uv).rgb * (1.0 - t / range);
+                break;
+            }
+        }
+    }
+    return sum / float(max(rays, 1));
+}
+
 void main() {
     float depth = texture(DepthSampler, texCoord).r;
     float mode = Quality.w;
@@ -164,5 +197,6 @@ void main() {
     if (Params.y > 0.5) {
         light += bounceLight(worldPos, normal, viewPos, pixel) * 0.9;
     }
-    fragColor = vec4(min(light * Params.w * STORE_SCALE, vec3(1.0)), 1.0);
+    vec3 indirect = Gi.x > 0.5 ? globalBounce(normal, viewPos, pixel) * Gi.y : vec3(0.0);
+    fragColor = vec4(min((light * Params.w + indirect) * STORE_SCALE, vec3(1.0)), 1.0);
 }

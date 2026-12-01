@@ -7,6 +7,7 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 ### Added
 
 * Beam light shader. A GPU post effect lights the surfaces around every beam end, with screen space shadows, colour bleeding from bounced light and a soft shaft of light around each beam. Five quality levels, gain, shadows and haze can be changed or switched off.
+* Global illumination for the whole game, not only for beams: rays leaving every surface pick up the colour of other visible surfaces, so sunlit grass tints the shade under a tree and lava lights a cave. Setting `shader.globalIllumination`.
 * Scene effects in the same shader: ambient occlusion, bloom and a light colour grade with a vignette. Each can be turned down or off.
 * Lit photon lamps and grow lamps act as coloured light sources in the shader. A photon lamp takes its colour from the wavelengths that reach it (infrared red, visible warm white, ultraviolet violet, mixtures in between).
 * Amplified beams can destroy blocks. The beam intensity can now go above 15 (every powered amplifier adds 3, up to 24). From `effects.laserThreshold` (default 18) the block at the end of the beam cracks and breaks, faster the stronger the beam and the softer the block. Obstructions that are too hard (`effects.laserMaxHardness`), blocks in `#spectra:laser_proof` and optical blocks are not affected.
@@ -20,7 +21,9 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 * Grow Lamp: speeds up plants within a few blocks while a beam reaches it.
 * Optical Glass and Block of Brass.
 * Light Meter: shows the infrared, visible and ultraviolet intensity of the beam that crosses or ends in the clicked block.
-* Brass Nugget, Prism Shard and Lens Blank as crafting items.
+* Brass Nugget, Brass Plate, Brass Gear, Prism Shard, Lens Blank, Optical Fibre and Resonance Dust as crafting items. Gate, amplifier and emitter recipes use them.
+* Cut Brass, Brass Pillar and blocks of both resonance crystals (they glow).
+* Tools for playtesting: `tools/make_mrpack.py` builds a Modrinth modpack, `tools/deploy.sh` and `tools/playtest-watch.sh` keep an instance up to date, and a workflow publishes a rolling `playtest` pre-release.
 * Server settings in `config/spectra.json` and the `/spectra` command.
 * Client settings in `config/spectra-client.json` and a settings screen (`/spectraclient`).
 * German translation for everything above.

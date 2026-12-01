@@ -19,6 +19,7 @@ FACING_Y = {"north": 0, "east": 90, "south": 180, "west": 270}
 BLOCKS = [
     "spectral_emitter", "beam_splitter", "dichroic_mirror", "beam_amplifier", "light_gate",
     "photon_lamp", "grow_lamp", "brass_block", "optical_glass",
+    "cut_brass", "brass_pillar", "resonance_block", "charged_resonance_block",
 ]
 
 ITEM_MODEL = {
@@ -31,6 +32,10 @@ ITEM_MODEL = {
     "grow_lamp": "grow_lamp_off",
     "brass_block": "brass_block",
     "optical_glass": "optical_glass",
+    "cut_brass": "cut_brass",
+    "brass_pillar": "brass_pillar",
+    "resonance_block": "resonance_block",
+    "charged_resonance_block": "charged_resonance_block",
 }
 
 FLAT_ITEMS = {
@@ -38,6 +43,10 @@ FLAT_ITEMS = {
     "prism_shard": "minecraft:item/generated",
     "lens_blank": "minecraft:item/generated",
     "light_meter": "minecraft:item/handheld",
+    "brass_plate": "minecraft:item/generated",
+    "brass_gear": "minecraft:item/generated",
+    "optical_fibre": "minecraft:item/generated",
+    "resonance_dust": "minecraft:item/generated",
 }
 
 
@@ -190,6 +199,20 @@ def directional():
         for facing, y in FACING_Y.items() for mode in ("all", "infrared", "visible", "ultraviolet")}})
 
 
+def decorative():
+    for name in ("cut_brass", "resonance_block", "charged_resonance_block"):
+        cube(name, name)
+        write(ASSETS / "blockstates" / f"{name}.json", {"variants": {"": variant(name)}})
+    model("brass_pillar", parent="minecraft:block/cube_column", textures={
+        "end": "spectra:block/brass_pillar_top", "side": "spectra:block/brass_pillar"})
+    model("brass_pillar_horizontal", parent="minecraft:block/cube_column_horizontal", textures={
+        "end": "spectra:block/brass_pillar_top", "side": "spectra:block/brass_pillar"})
+    write(ASSETS / "blockstates/brass_pillar.json", {"variants": {
+        "axis=y": variant("brass_pillar"),
+        "axis=z": {"model": "spectra:block/brass_pillar_horizontal", "x": 90},
+        "axis=x": {"model": "spectra:block/brass_pillar_horizontal", "x": 90, "y": 90}}})
+
+
 def item_definitions():
     for block, model_name in ITEM_MODEL.items():
         write(ASSETS / "items" / f"{block}.json", {"model": {"type": "minecraft:model", "model": f"spectra:block/{model_name}"}})
@@ -234,14 +257,23 @@ def recipes():
     shapeless("brass_ingot_from_nuggets", "misc", [nugget] * 9, "brass_ingot")
     shapeless("prism_shard", "misc", ["minecraft:quartz", "minecraft:amethyst_shard"], "prism_shard", 2)
     shaped("lens_blank", "misc", [" G ", "GNG", " G "], {"G": "minecraft:glass", "N": nugget}, "lens_blank", 2)
+    shapeless("brass_plate_from_ingot", "misc", [brass, brass], "brass_plate", 2)
+    shaped("brass_gear", "misc", [" P ", "PNP", " P "], {"P": "spectra:brass_plate", "N": nugget}, "brass_gear")
+    shapeless("optical_fibre", "misc", ["minecraft:glass_pane", shard], "optical_fibre", 4)
+    shapeless("resonance_dust", "misc", ["spectra:resonance_crystal"], "resonance_dust", 4)
+    shapeless("resonance_crystal_from_dust", "misc", ["spectra:resonance_dust"] * 4, "resonance_crystal")
+    shaped("cut_brass", "building", ["BB", "BB"], {"B": brass}, "cut_brass", 4)
+    shaped("brass_pillar", "building", ["C", "C"], {"C": "spectra:cut_brass"}, "brass_pillar", 2)
+    shaped("resonance_block", "building", ["RR", "RR"], {"R": "spectra:resonance_crystal"}, "resonance_block")
+    shaped("charged_resonance_block", "building", ["RR", "RR"], {"R": "spectra:charged_resonance_crystal"}, "charged_resonance_block")
     shaped("light_meter", "equipment", [" L ", "BRB", " B "], {"L": lens, "B": brass, "R": "minecraft:redstone"}, "light_meter")
-    shaped("spectral_emitter", "redstone", [" L ", "BCB", "BRB"],
-           {"L": lens, "B": brass, "C": "spectra:charged_resonance_crystal", "R": "minecraft:redstone_lamp"}, "spectral_emitter")
+    shaped("spectral_emitter", "redstone", [" F ", "BCB", "BRB"],
+           {"F": "spectra:optical_fibre", "B": brass, "C": "spectra:charged_resonance_crystal", "R": "minecraft:redstone_lamp"}, "spectral_emitter")
     shapeless("beam_splitter", "redstone", ["spectra:brass_mirror", shard, shard], "beam_splitter")
     shapeless("dichroic_mirror", "redstone", ["spectra:brass_mirror", lens, shard], "dichroic_mirror")
-    shaped("beam_amplifier", "redstone", ["BLB", "RCR", "BBB"],
-           {"B": brass, "L": lens, "R": "minecraft:redstone", "C": "spectra:charged_resonance_crystal"}, "beam_amplifier")
-    shaped("light_gate", "redstone", ["BBB", "LRL", "BBB"], {"B": brass, "L": lens, "R": "minecraft:redstone"}, "light_gate")
+    shaped("beam_amplifier", "redstone", ["BLB", "RCR", "BGB"],
+           {"B": brass, "L": lens, "R": "minecraft:redstone", "C": "spectra:charged_resonance_crystal", "G": "spectra:brass_gear"}, "beam_amplifier")
+    shaped("light_gate", "redstone", ["BPB", "LRL", "BPB"], {"B": brass, "P": "spectra:brass_plate", "L": lens, "R": "minecraft:redstone"}, "light_gate")
     shaped("photon_lamp", "redstone", ["GGG", "GDG", "BBB"],
            {"G": "minecraft:glass", "D": "minecraft:glowstone_dust", "B": brass}, "photon_lamp")
     shaped("grow_lamp", "redstone", ["GGG", "GRG", "BBB"],
@@ -276,6 +308,14 @@ ENGLISH = {
     "item.spectra.prism_shard": "Prism Shard",
     "item.spectra.lens_blank": "Lens Blank",
     "item.spectra.light_meter": "Light Meter",
+    "block.spectra.cut_brass": "Cut Brass",
+    "block.spectra.brass_pillar": "Brass Pillar",
+    "block.spectra.resonance_block": "Block of Resonance Crystal",
+    "block.spectra.charged_resonance_block": "Block of Charged Resonance Crystal",
+    "item.spectra.brass_plate": "Brass Plate",
+    "item.spectra.brass_gear": "Brass Gear",
+    "item.spectra.optical_fibre": "Optical Fibre",
+    "item.spectra.resonance_dust": "Resonance Dust",
     "spectra.calibration.dichroic": "Angle %s°, reflects %s",
     "spectra.calibration.emitter": "Output: %s, mode: %s",
     "spectra.emitter_mode.white": "White",
@@ -303,6 +343,14 @@ GERMAN = {
     "item.spectra.prism_shard": "Prismensplitter",
     "item.spectra.lens_blank": "Linsenrohling",
     "item.spectra.light_meter": "Lichtmesser",
+    "block.spectra.cut_brass": "Geschnittenes Messing",
+    "block.spectra.brass_pillar": "Messingsäule",
+    "block.spectra.resonance_block": "Resonanzkristallblock",
+    "block.spectra.charged_resonance_block": "Geladener Resonanzkristallblock",
+    "item.spectra.brass_plate": "Messingplatte",
+    "item.spectra.brass_gear": "Messingzahnrad",
+    "item.spectra.optical_fibre": "Glasfaser",
+    "item.spectra.resonance_dust": "Resonanzstaub",
     "spectra.calibration.dichroic": "Winkel %s°, reflektiert %s",
     "spectra.calibration.emitter": "Ausgang: %s, Modus: %s",
     "spectra.emitter_mode.white": "Weiß",
@@ -328,6 +376,7 @@ def languages():
 def main():
     models_and_states()
     directional()
+    decorative()
     item_definitions()
     loot_tables()
     recipes()

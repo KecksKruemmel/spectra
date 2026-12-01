@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "spectra:block/resonance_block"
+    }
+  }
+}

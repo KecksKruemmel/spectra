@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "spectra:resonance_crystal"
+  ],
+  "result": {
+    "count": 4,
+    "id": "spectra:resonance_dust"
+  }
+}

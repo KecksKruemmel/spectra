@@ -40,14 +40,14 @@ public final class BeamShader {
 	private static final String BLOCK = "BeamConfig";
 	private static final int MAX_SPOTS = 16;
 	private static final int MAX_SEGMENTS = 24;
-	private static final int BUFFER_SIZE = 4 * 64 + 2 * 16 + 3 * MAX_SPOTS * 16 + 3 * MAX_SEGMENTS * 16 + 16;
+	private static final int BUFFER_SIZE = 4 * 64 + 2 * 16 + 3 * MAX_SPOTS * 16 + 3 * MAX_SEGMENTS * 16 + 32;
 
 	private static GpuBuffer current;
 	private static boolean failed;
 	private static int missingFrames;
 	private static boolean active;
 
-	private record Quality(int bounceRays, int bounceSteps, int shadowSteps, float range) {
+	private record Quality(int bounceRays, int bounceSteps, int shadowSteps, float range, int giRays, int giSteps, float giRange) {
 	}
 
 	private BeamShader() {
@@ -97,7 +97,7 @@ public final class BeamShader {
 	}
 
 	private static boolean sceneEffects() {
-		return ClientConfig.SHADER_AO.get() > 0.0 || ClientConfig.SHADER_BLOOM.get() > 0.0 || ClientConfig.SHADER_GRADE.get() > 0.0;
+		return ClientConfig.SHADER_GI.get() > 0.0 || ClientConfig.SHADER_AO.get() > 0.0 || ClientConfig.SHADER_BLOOM.get() > 0.0 || ClientConfig.SHADER_GRADE.get() > 0.0;
 	}
 
 	public static boolean wanted() {
@@ -124,11 +124,11 @@ public final class BeamShader {
 
 	private static Quality quality() {
 		return switch (ClientConfig.SHADER_QUALITY.get()) {
-			case 1 -> new Quality(0, 6, 8, 10.0F);
-			case 2 -> new Quality(3, 8, 10, 12.0F);
-			case 3 -> new Quality(6, 12, 14, 16.0F);
-			case 4 -> new Quality(10, 16, 18, 20.0F);
-			default -> new Quality(16, 24, 24, 26.0F);
+			case 1 -> new Quality(0, 6, 8, 10.0F, 2, 6, 5.0F);
+			case 2 -> new Quality(3, 8, 10, 12.0F, 3, 8, 6.0F);
+			case 3 -> new Quality(6, 12, 14, 16.0F, 5, 10, 7.0F);
+			case 4 -> new Quality(10, 16, 18, 20.0F, 8, 14, 8.0F);
+			default -> new Quality(16, 24, 24, 26.0F, 14, 20, 10.0F);
 		};
 	}
 
@@ -223,6 +223,8 @@ public final class BeamShader {
 				data.putFloat(0).putFloat(0).putFloat(0).putFloat(0);
 			}
 		}
+		float giStrength = ClientConfig.SHADER_GI.getF();
+		data.putFloat(giStrength > 0 ? quality.giRays() : 0).putFloat(giStrength).putFloat(quality.giRange()).putFloat(quality.giSteps());
 		//#if modern
 		data.putFloat(1.0F).putFloat(ClientConfig.SHADER_AO.getF()).putFloat(ClientConfig.SHADER_BLOOM.getF()).putFloat(ClientConfig.SHADER_GRADE.getF());
 		//#else

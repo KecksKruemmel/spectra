@@ -15,6 +15,7 @@ layout(std140) uniform BeamConfig {
     vec4 SegA[24];        // xyz start, w intensity
     vec4 SegB[24];        // xyz end
     vec4 SegColors[24];
+    vec4 Gi;          // x rays, y strength, z range in blocks, w steps
     vec4 Misc;        // x 1 when the depth buffer is reversed with a zero to one range, y occlusion, z bloom, w grade
 };
 

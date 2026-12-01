@@ -47,5 +47,13 @@
   "spectra.meter.reading": "IR %s  |  Visible %s  |  UV %s",
   "spectra.config.title": "Spectra Settings",
   "spectra.config.done": "Done",
-  "spectra.config.reset": "Reset all"
+  "spectra.config.reset": "Reset all",
+  "block.spectra.cut_brass": "Cut Brass",
+  "block.spectra.brass_pillar": "Brass Pillar",
+  "block.spectra.resonance_block": "Block of Resonance Crystal",
+  "block.spectra.charged_resonance_block": "Block of Charged Resonance Crystal",
+  "item.spectra.brass_plate": "Brass Plate",
+  "item.spectra.brass_gear": "Brass Gear",
+  "item.spectra.optical_fibre": "Optical Fibre",
+  "item.spectra.resonance_dust": "Resonance Dust"
 }

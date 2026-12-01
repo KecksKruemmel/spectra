@@ -1,0 +1,39 @@
+name: playtest
+on:
+  push:
+    branches: [main]
+
+# Keeps a rolling GitHub pre-release called "playtest" up to date with one .mrpack per Minecraft version.
+# Add the link of an .mrpack to the Modrinth App (Add instance > From file or URL) to get the current build.
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: build all versions
+        run: |
+          chmod +x ./gradlew tools/build-all.sh
+          tools/build-all.sh
+      - name: build modpacks
+        run: |
+          for file in versions/*.properties; do
+            python tools/make_mrpack.py "$(basename "$file" .properties)"
+          done
+      - name: update playtest release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: playtest
+          name: Playtest build
+          prerelease: true
+          body: Rolling build of the latest main branch. Import an .mrpack into the Modrinth App to play it.
+          files: dist/*.mrpack

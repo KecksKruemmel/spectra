@@ -2,13 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "L": "spectra:lens_blank",
+    "F": "spectra:optical_fibre",
     "B": "spectra:brass_ingot",
     "C": "spectra:charged_resonance_crystal",
     "R": "minecraft:redstone_lamp"
   },
   "pattern": [
-    " L ",
+    " F ",
     "BCB",
     "BRB"
   ],

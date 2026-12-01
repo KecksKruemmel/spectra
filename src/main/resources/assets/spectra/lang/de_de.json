@@ -47,5 +47,13 @@
   "spectra.meter.reading": "IR %s  |  Sichtbar %s  |  UV %s",
   "spectra.config.title": "Spectra-Einstellungen",
   "spectra.config.done": "Fertig",
-  "spectra.config.reset": "Alles zurücksetzen"
+  "spectra.config.reset": "Alles zurücksetzen",
+  "block.spectra.cut_brass": "Geschnittenes Messing",
+  "block.spectra.brass_pillar": "Messingsäule",
+  "block.spectra.resonance_block": "Resonanzkristallblock",
+  "block.spectra.charged_resonance_block": "Geladener Resonanzkristallblock",
+  "item.spectra.brass_plate": "Messingplatte",
+  "item.spectra.brass_gear": "Messingzahnrad",
+  "item.spectra.optical_fibre": "Glasfaser",
+  "item.spectra.resonance_dust": "Resonanzstaub"
 }

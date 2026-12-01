@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_pane",
+    "spectra:prism_shard"
+  ],
+  "result": {
+    "count": 4,
+    "id": "spectra:optical_fibre"
+  }
+}
