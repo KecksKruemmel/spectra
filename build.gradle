@@ -25,7 +25,7 @@ base {
 
 loom {
 	splitEnvironmentSourceSets()
-	accessWidenerPath = file("access/spectra-${remap ? 'named' : 'official'}.accesswidener")
+	accessWidenerPath = file("access/${target.getProperty('access_widener')}.accesswidener")
 
 	mods {
 		"spectra" {
@@ -51,7 +51,7 @@ apply from: 'gradle/preprocess.gradle'
 def modern = !remap
 def processedRoot = layout.buildDirectory.dir("preprocessed/${mc}")
 
-['main', 'client'].each { name ->
+['main', 'client', 'gametest'].each { name ->
 	def task = tasks.register("preprocess${name.capitalize()}") {
 		def input = file("src/${name}/java")
 		def output = processedRoot.map { it.dir(name) }
@@ -86,15 +86,25 @@ dependencies {
 }
 
 processResources {
-	def props = [version: project.mod_version, minecraft_range: target.minecraft_range, java_level: javaLevel.toString()]
+	def props = [version: project.mod_version, minecraft_range: target.minecraft_range, java_level: javaLevel.toString(),
+			client_mixins: target.getProperty('client_mixins', '')]
 	inputs.properties props
 
 	from(loom.accessWidenerPath) {
 		rename { "spectra.accesswidener" }
 	}
 
-	filesMatching(["fabric.mod.json", "spectra.mixins.json"]) {
+	filesMatching(["fabric.mod.json", "spectra.mixins.json", "spectra.client.mixins.json"]) {
 		expand props
+	}
+
+	// Mods could not rely on shader includes: the directive is #moj_import up to 26.2 and #include from 26.3 on, and
+	// the namespaced lookup failed in a 26.1.2 dev run. The shared block is pasted into the shaders instead.
+	def common = file("src/main/resources/assets/spectra/shaders/include/beam_common.glsl").text
+	inputs.property("beamCommon", common)
+	exclude "assets/spectra/shaders/include/**"
+	filesMatching("assets/spectra/shaders/post/*.fsh") {
+		filter { line -> line.trim() == '#include <spectra:beam_common.glsl>' ? common : line }
 	}
 }
 

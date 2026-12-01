@@ -1,0 +1,243 @@
+package de.keckskruemmel.spectra.client.shader;
+
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelTargetBundle;
+import net.minecraft.client.renderer.PostChain;
+import net.minecraft.client.renderer.PostPass;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.Vec3;
+//#if mc>=26.3
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+//#else
+import com.mojang.blaze3d.buffers.GpuBuffer;
+//#endif
+
+import de.keckskruemmel.spectra.Spectra;
+import de.keckskruemmel.spectra.client.ClientBeamCache;
+import de.keckskruemmel.spectra.client.config.ClientConfig;
+import de.keckskruemmel.spectra.network.BeamUpdatePayload.Segment;
+
+/**
+ * Drives the post effect in assets/spectra/post_effect/beam_light.json.
+ *
+ * The effect is a normal vanilla post chain. Vanilla only fills its uniform blocks once, when the chain is loaded,
+ * so every frame this class packs the camera matrices and the nearby beams into a fresh buffer and swaps it into
+ * the pass under the name the shader expects.
+ */
+public final class BeamShader {
+	public static final Identifier EFFECT = Spectra.id("beam_light");
+	private static final String BLOCK = "BeamConfig";
+	private static final int MAX_SPOTS = 16;
+	private static final int MAX_SEGMENTS = 24;
+	private static final int BUFFER_SIZE = 4 * 64 + 2 * 16 + 3 * MAX_SPOTS * 16 + 3 * MAX_SEGMENTS * 16 + 16;
+
+	private static GpuBuffer current;
+	private static boolean failed;
+	private static int missingFrames;
+	private static boolean active;
+
+	private record Quality(int bounceRays, int bounceSteps, int shadowSteps, float range) {
+	}
+
+	private BeamShader() {
+	}
+
+	public static boolean isActive() {
+		return active;
+	}
+
+	/** Called once per frame from the world render event with the matrices of the camera that draws the level. */
+	public static void frame(Minecraft client, Matrix4f projection, Matrix4f viewRotation, Vec3 camera) {
+		if (!wanted()) {
+			release(client);
+			return;
+		}
+		//#if mc<26.3
+		request(client);
+		//#endif
+		PostChain chain = client.getShaderManager().getPostChain(EFFECT, LevelTargetBundle.MAIN_TARGETS);
+		if (chain == null) {
+			if (++missingFrames > 120) {
+				failed = true;
+				Spectra.LOGGER.warn("Beam shader did not load, falling back to the overlay lighting");
+				release(client);
+			}
+			return;
+		}
+		missingFrames = 0;
+		GpuBuffer buffer = pack(projection, viewRotation, camera);
+		for (PostPass pass : chain.passes) {
+			Map<String, GpuBuffer> uniforms = pass.customUniforms;
+			if (uniforms.containsKey(BLOCK)) {
+				uniforms.put(BLOCK, buffer);
+			}
+		}
+		if (current != null) {
+			current.close();
+		}
+		current = buffer;
+		active = true;
+	}
+
+	public static void reset() {
+		current = null;
+		active = false;
+		missingFrames = 0;
+	}
+
+	public static boolean wanted() {
+		return ClientConfig.SHADER.get() && !failed && !ClientBeamCache.beams().isEmpty();
+	}
+
+	//#if mc<26.3
+	private static void request(Minecraft client) {
+		if (client.gameRenderer.postEffectId == null) {
+			client.gameRenderer.postEffectId = EFFECT;
+			client.gameRenderer.effectActive = true;
+		}
+	}
+	//#endif
+
+	private static void release(Minecraft client) {
+		active = false;
+		//#if mc<26.3
+		if (EFFECT.equals(client.gameRenderer.postEffectId)) {
+			client.gameRenderer.postEffectId = null;
+		}
+		//#endif
+	}
+
+	private static Quality quality() {
+		return switch (ClientConfig.SHADER_QUALITY.get()) {
+			case 1 -> new Quality(0, 6, 8, 10.0F);
+			case 2 -> new Quality(3, 8, 10, 12.0F);
+			case 3 -> new Quality(6, 12, 14, 16.0F);
+			case 4 -> new Quality(10, 16, 18, 20.0F);
+			default -> new Quality(16, 24, 24, 26.0F);
+		};
+	}
+
+	private static GpuBuffer pack(Matrix4f projection, Matrix4f viewRotation, Vec3 camera) {
+		Quality quality = quality();
+		ByteBuffer data = ByteBuffer.allocateDirect(BUFFER_SIZE).order(ByteOrder.nativeOrder());
+
+		Matrix4f inverseProjection = new Matrix4f(projection).invert();
+		Matrix4f inverseView = new Matrix4f(viewRotation).invert();
+		projection.get(0, data);
+		inverseProjection.get(64, data);
+		viewRotation.get(128, data);
+		inverseView.get(192, data);
+
+		List<Segment> hits = new ArrayList<>();
+		List<Segment> lines = new ArrayList<>();
+		for (List<Segment> beam : ClientBeamCache.beams()) {
+			for (Segment segment : beam) {
+				lines.add(segment);
+				if (segment.hitsFace()) {
+					hits.add(segment);
+				}
+			}
+		}
+		hits.sort(Comparator.comparingDouble(s -> distanceSq(s.x2(), s.y2(), s.z2(), camera)));
+		lines.sort(Comparator.comparingDouble(s -> distanceSq((s.x1() + s.x2()) / 2, s.y1(), (s.z1() + s.z2()) / 2, camera)));
+		int spots = Math.min(MAX_SPOTS, hits.size());
+		int segments = ClientConfig.SHADER_HAZE.get() ? Math.min(MAX_SEGMENTS, lines.size()) : 0;
+
+		data.position(256);
+		data.putFloat(spots).putFloat(quality.bounceRays()).putFloat(segments).putFloat(ClientConfig.SHADER_GAIN.getF());
+		data.putFloat(quality.bounceSteps()).putFloat(ClientConfig.SHADER_SHADOWS.get() ? quality.shadowSteps() : 0)
+				.putFloat(quality.range()).putFloat(ClientConfig.SHADER_DEBUG.get());
+
+		float[][] spotData = new float[MAX_SPOTS][12];
+		for (int i = 0; i < spots; i++) {
+			Segment s = hits.get(i);
+			float dx = s.x2() - s.x1();
+			float dz = s.z2() - s.z1();
+			float nx = 0;
+			float nz = 0;
+			if (Math.abs(dx) > Math.abs(dz)) {
+				nx = dx > 0 ? -1 : 1;
+			} else {
+				nz = dz > 0 ? -1 : 1;
+			}
+			float[] rgb = rgb(s.color());
+			float[] d = spotData[i];
+			d[0] = (float) (s.x2() - camera.x) + nx * 0.1F;
+			d[1] = (float) (s.y2() - camera.y);
+			d[2] = (float) (s.z2() - camera.z) + nz * 0.1F;
+			d[3] = s.intensity() / 15.0F * 3.0F;
+			d[4] = nx;
+			d[6] = nz;
+			d[8] = rgb[0];
+			d[9] = rgb[1];
+			d[10] = rgb[2];
+		}
+		for (int i = 0; i < MAX_SPOTS; i++) {
+			data.putFloat(spotData[i][0]).putFloat(spotData[i][1]).putFloat(spotData[i][2]).putFloat(spotData[i][3]);
+		}
+		for (int i = 0; i < MAX_SPOTS; i++) {
+			data.putFloat(spotData[i][4]).putFloat(spotData[i][5]).putFloat(spotData[i][6]).putFloat(0.0F);
+		}
+		for (int i = 0; i < MAX_SPOTS; i++) {
+			data.putFloat(spotData[i][8]).putFloat(spotData[i][9]).putFloat(spotData[i][10]).putFloat(0.0F);
+		}
+
+		for (int i = 0; i < MAX_SEGMENTS; i++) {
+			if (i < segments) {
+				Segment s = lines.get(i);
+				data.putFloat((float) (s.x1() - camera.x)).putFloat((float) (s.y1() - camera.y)).putFloat((float) (s.z1() - camera.z)).putFloat(s.intensity() / 15.0F);
+			} else {
+				data.putFloat(0).putFloat(0).putFloat(0).putFloat(0);
+			}
+		}
+		for (int i = 0; i < MAX_SEGMENTS; i++) {
+			if (i < segments) {
+				Segment s = lines.get(i);
+				data.putFloat((float) (s.x2() - camera.x)).putFloat((float) (s.y2() - camera.y)).putFloat((float) (s.z2() - camera.z)).putFloat(0.0F);
+			} else {
+				data.putFloat(0).putFloat(0).putFloat(0).putFloat(0);
+			}
+		}
+		for (int i = 0; i < MAX_SEGMENTS; i++) {
+			if (i < segments) {
+				float[] rgb = rgb(lines.get(i).color());
+				data.putFloat(rgb[0]).putFloat(rgb[1]).putFloat(rgb[2]).putFloat(0.0F);
+			} else {
+				data.putFloat(0).putFloat(0).putFloat(0).putFloat(0);
+			}
+		}
+		//#if modern
+		data.putFloat(1.0F).putFloat(0).putFloat(0).putFloat(0);
+		//#else
+		data.putFloat(0.0F).putFloat(0).putFloat(0).putFloat(0);
+		//#endif
+		data.position(0).limit(BUFFER_SIZE);
+		return RenderSystem.getDevice().createBuffer(() -> "Spectra beam config", GpuBuffer.USAGE_UNIFORM, data);
+	}
+
+	public static Matrix4f viewRotation(Quaternionf cameraRotation) {
+		return new Matrix4f().rotation(cameraRotation.conjugate(new Quaternionf()));
+	}
+
+	private static double distanceSq(double x, double y, double z, Vec3 camera) {
+		double dx = x - camera.x;
+		double dy = y - camera.y;
+		double dz = z - camera.z;
+		return dx * dx + dy * dy + dz * dz;
+	}
+
+	private static float[] rgb(int color) {
+		return new float[] {(color >> 16 & 0xFF) / 255.0F, (color >> 8 & 0xFF) / 255.0F, (color & 0xFF) / 255.0F};
+	}
+}

@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import de.keckskruemmel.spectra.client.ClientBeamCache;
 import de.keckskruemmel.spectra.client.config.ClientConfig;
+import de.keckskruemmel.spectra.client.shader.BeamShader;
 import de.keckskruemmel.spectra.network.BeamUpdatePayload.Segment;
 import de.keckskruemmel.spectra.registry.SpectraTags;
 
@@ -88,7 +89,7 @@ public final class BounceLighting {
 
 	public static void tick(ClientLevel level) {
 		BounceSettings settings = BounceSettings.current();
-		if (!settings.enabled() || ClientConfig.BOUNCE_INTENSITY.get() <= 0.0) {
+		if (BeamShader.isActive() || !settings.enabled() || ClientConfig.BOUNCE_INTENSITY.get() <= 0.0) {
 			if (!LIGHT.isEmpty()) {
 				LIGHT.clear();
 			}

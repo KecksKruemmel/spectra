@@ -8,7 +8,11 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix4f;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
+//#if modern
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+//#endif
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +28,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 
 import de.keckskruemmel.spectra.client.config.ClientConfig;
 import de.keckskruemmel.spectra.client.light.BounceLighting;
+import de.keckskruemmel.spectra.client.shader.BeamShader;
 import de.keckskruemmel.spectra.network.BeamUpdatePayload.Segment;
 
 public final class BeamRenderer {
@@ -37,6 +42,8 @@ public final class BeamRenderer {
 	public static void register() {
 		//#if modern
 		LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
+			CameraRenderState state = context.levelState().cameraRenderState;
+			BeamShader.frame(Minecraft.getInstance(), state.projectionMatrix, state.viewRotationMatrix, state.pos);
 			if (!anythingToDraw()) {
 				return;
 			}
@@ -46,6 +53,11 @@ public final class BeamRenderer {
 		});
 		//#else
 		WorldRenderEvents.BEFORE_TRANSLUCENT.register(context -> {
+			Minecraft client = Minecraft.getInstance();
+			Camera view = client.gameRenderer.getMainCamera();
+			float fov = client.gameRenderer.getFov(view, client.getDeltaTracker().getGameTimeDeltaPartialTick(true), true);
+			BeamShader.frame(client, client.gameRenderer.getProjectionMatrix(fov), BeamShader.viewRotation(view.rotation()),
+					context.worldState().cameraRenderState.pos);
 			if (!anythingToDraw()) {
 				return;
 			}
@@ -96,7 +108,7 @@ public final class BeamRenderer {
 	}
 
 	private static void drawBounce(Matrix4f pose, VertexConsumer buffer, Vec3 camera) {
-		if (BounceLighting.layers().isEmpty()) {
+		if (BeamShader.isActive() || BounceLighting.layers().isEmpty()) {
 			return;
 		}
 		double reach = ClientConfig.BOUNCE_DISTANCE.get();

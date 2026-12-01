@@ -24,7 +24,11 @@
 		]
 	},
 	"mixins": [
-		"spectra.mixins.json"
+		"spectra.mixins.json",
+		{
+			"config": "spectra.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"accessWidener": "spectra.accesswidener",
 	"depends": {

@@ -1,8 +1,16 @@
 package de.keckskruemmel.spectra.test;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -20,16 +28,26 @@ public class SpectraClientTest implements FabricClientGameTest {
 			context.waitTicks(100);
 			checkLogic(context, server);
 			look(context, server, "4.5 102 2.5", "12 100.5 0");
-			context.takeScreenshot("bounce_high");
-
-			context.runOnClient(client -> ClientConfig.BOUNCE_QUALITY.set(4));
-			context.waitTicks(80);
-			context.takeScreenshot("bounce_ultra");
-
-			context.runOnClient(client -> ClientConfig.BOUNCE_QUALITY.set(0));
 			context.waitTicks(40);
-			context.takeScreenshot("bounce_off");
-			context.runOnClient(client -> ClientConfig.BOUNCE_QUALITY.set(3));
+			grab(context, "shader_default");
+
+			context.runOnClient(client -> ClientConfig.SHADER_DEBUG.set(3));
+			context.waitTicks(10);
+			grab(context, "shader_debug_world");
+			context.runOnClient(client -> ClientConfig.SHADER_DEBUG.set(2));
+			context.waitTicks(10);
+			grab(context, "shader_debug_depth");
+			context.runOnClient(client -> ClientConfig.SHADER_DEBUG.set(0));
+
+			context.runOnClient(client -> ClientConfig.SHADER_QUALITY.set(5));
+			context.waitTicks(20);
+			grab(context, "shader_ultra");
+			context.runOnClient(client -> ClientConfig.SHADER_QUALITY.set(3));
+
+			context.runOnClient(client -> ClientConfig.SHADER.set(false));
+			context.waitTicks(80);
+			context.takeScreenshot("overlay_fallback");
+			context.runOnClient(client -> ClientConfig.SHADER.set(true));
 
 			look(context, server, "7 102 17", "7 100.5 22");
 			context.takeScreenshot("showcase");
@@ -65,6 +83,27 @@ public class SpectraClientTest implements FabricClientGameTest {
 		if (level != expected) {
 			throw new AssertionError(what + ": expected lamp level " + expected + " but was " + level);
 		}
+	}
+
+	// The regular screenshot is taken before post effects run, so read the main target after the frame instead.
+	private static void grab(ClientGameTestContext context, String name) {
+		context.runOnClient(client -> {
+			//#if mc>=26.2
+			RenderTarget target = client.gameRenderer.mainRenderTarget();
+			//#else
+			RenderTarget target = client.getMainRenderTarget();
+			//#endif
+			Path file = FabricLoader.getInstance().getGameDir().resolve("screenshots").resolve("post_" + name + ".png");
+			Screenshot.takeScreenshot(target, image -> {
+				try (image) {
+					Files.createDirectories(file.getParent());
+					image.writeToFile(file);
+				} catch (IOException e) {
+					throw new UncheckedIOException(e);
+				}
+			});
+		});
+		context.waitTicks(5);
 	}
 
 	private static void look(ClientGameTestContext context, TestServerContext server, String from, String at) {

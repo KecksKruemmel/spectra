@@ -18,6 +18,13 @@ public final class ClientConfig {
 	public static final ConfigEntry.Int PARTICLE_DISTANCE = FILE.add(new ConfigEntry.Int("particles.distance", 48, 8, 128));
 	public static final ConfigEntry.Int PARTICLE_INTERVAL = FILE.add(new ConfigEntry.Int("particles.interval", 3, 1, 20));
 
+	public static final ConfigEntry.Bool SHADER = FILE.add(new ConfigEntry.Bool("shader.enabled", true));
+	public static final ConfigEntry.Int SHADER_QUALITY = FILE.add(new ConfigEntry.Int("shader.quality", 3, 1, 5));
+	public static final ConfigEntry.Dec SHADER_GAIN = FILE.add(new ConfigEntry.Dec("shader.gain", 1.6, 0.0, 4.0));
+	public static final ConfigEntry.Bool SHADER_SHADOWS = FILE.add(new ConfigEntry.Bool("shader.shadows", true));
+	public static final ConfigEntry.Bool SHADER_HAZE = FILE.add(new ConfigEntry.Bool("shader.haze", true));
+	public static final ConfigEntry.Int SHADER_DEBUG = FILE.add(new ConfigEntry.Int("shader.debugView", 0, 0, 3));
+
 	public static final ConfigEntry.Int BOUNCE_QUALITY = FILE.add(new ConfigEntry.Int("bounce.quality", 3, 0, 5));
 	public static final ConfigEntry.Int BOUNCE_BOUNCES = FILE.add(new ConfigEntry.Int("bounce.custom.bounces", 3, 1, 6));
 	public static final ConfigEntry.Int BOUNCE_RADIUS = FILE.add(new ConfigEntry.Int("bounce.custom.radius", 10, 3, 20));

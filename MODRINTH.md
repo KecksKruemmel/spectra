@@ -104,13 +104,17 @@ The heating rate of a furnace scales with the infrared intensity. At intensity 1
 4. Resonance Crystals are crafted from amethyst shards, quartz and redstone. Drop them into an ultraviolet beam to charge them.
 5. Spectral Lens, Optical Sensor, Spectral Emitter and Beam Amplifier require Charged Resonance Crystals.
 
-## Light bounce
+## Light bounce and shader
 
-Beams that end on a surface light up their surroundings. The mod traces where that light goes: every exposed block face the spot can see gets light that falls off with distance and angle, takes the colour of the block it lands on, and the brightest faces pass part of it on in the next bounce. A red wall tints the floor next to it red, a stone floor stays grey.
+Beams that end on a surface light up their surroundings, and the light bounces on from there. Spectra does this with its own GPU effect, no shader pack needed.
 
-This is a client side visual effect. It does not change light levels, spawning or anything else in the world, and it does not need a shader pack. It works next to Sodium and Iris.
+After the world is drawn, a post processing shader rebuilds the position and orientation of every visible surface from the depth buffer. Every spot where a beam ends acts as a light that faces away from its wall. The shader lights the surfaces around it with distance and angle falloff and checks for shadows with rays marched through the depth buffer. From every surface, more rays leave in random directions and gather the light that other visible surfaces received, so a red wall tints the floor next to it red while a stone floor stays grey. The result is blurred along edges to hide the noise, and each beam gets a soft shaft of light around it.
 
-The settings screen (`/spectraclient`) has quality presets from Off to Ultra and a Custom mode with the number of bounces, the gather radius and beam spill. The work is done in small slices on the client thread and only when a beam changes, so a beam that does not move costs nothing.
+Everything the effect knows comes from the screen, so light that bounces off something outside the picture is missing, and shadows from things that are not on screen are ignored. It is a visual effect only: it does not change light levels, mob spawning or anything else in the world.
+
+The settings screen (`/spectraclient`) has quality levels from Low to Ultra (number of bounce rays and ray steps, range), a gain setting, switches for shadows and beam haze, and a debug view. If the shader cannot be loaded, or you turn it off, Spectra falls back to a cheaper overlay that is calculated on the CPU in small slices and only when a beam changes.
+
+I have not tested the effect together with Sodium or Iris. If you run an Iris shader pack, turn `shader.enabled` off in `config/spectra-client.json`.
 
 ## Configuration
 
@@ -134,7 +138,7 @@ Clients receive beam geometry only when it changes. All beams are drawn in one b
 
 * Minecraft 1.21.11, 26.1 to 26.1.2, 26.2 and 26.3 with Fabric Loader 0.18.1 or newer and Fabric API. Pick the file that matches your Minecraft version.
 * Required on client and server.
-* Sodium and Iris: Spectra does not modify chunk rendering and registers no shaders. Beams and the bounce overlay are submitted through Fabric's rendering events and a vanilla render type.
+* Sodium and Iris: Spectra does not modify chunk rendering. Not tested together with either. Beams and the fallback overlay are submitted through Fabric's rendering events and a vanilla render type. The shader is a regular vanilla post effect.
 * Modpacks can adjust beam behaviour with block tags: `spectra:beam_transparent`, `spectra:beam_opaque` and `spectra:light_growable`.
 
 ## License

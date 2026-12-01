@@ -6,7 +6,8 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 
 ### Added
 
-* Light bounce effect. Where a beam hits a wall, the light now spreads over nearby surfaces, picks up the colour of the blocks it lands on and bounces a few more times. Quality presets from Off to Ultra, everything adjustable.
+* Beam light shader. A GPU post effect lights the surfaces around every beam end, with screen space shadows, colour bleeding from bounced light and a soft shaft of light around each beam. Five quality levels, gain, shadows and haze can be changed or switched off.
+* A CPU overlay with the same idea takes over when the shader is turned off or cannot load.
 * Spectral Emitter: a redstone powered light source. The signal strength sets the intensity, the wrench switches between white, infrared, visible and ultraviolet.
 * Beam Splitter: sends half of a beam straight on and half around the corner.
 * Dichroic Mirror: reflects one wavelength and lets the others through.

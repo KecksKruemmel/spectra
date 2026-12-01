@@ -1,6 +1,6 @@
 # Spectra
 
-Fabric mod that adds a light optics system to Minecraft: solar collectors, quartz prisms, mirrors, lenses and sensors, plus a client side light bounce effect that makes the beams light up the world around them. Gameplay documentation is in [MODRINTH.md](MODRINTH.md), release notes are in [CHANGELOG.md](CHANGELOG.md).
+Fabric mod that adds a light optics system to Minecraft: solar collectors, quartz prisms, mirrors, lenses and sensors, plus a GPU shader that makes the beams light up the world around them with bouncing, coloured light. Gameplay documentation is in [MODRINTH.md](MODRINTH.md), release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Supported versions
 
@@ -52,7 +52,7 @@ To add a version: create `versions/<version>.properties`, run `./gradlew -Pmc=<v
 
 ## Testing
 
-`src/gametest` holds a Fabric client game test. It starts a real client, builds a small scene with commands, checks the redstone driven blocks (emitter, light gate, lamp) and takes screenshots of the beams, the bounce lighting, every block and the settings screen.
+`src/gametest` holds a Fabric client game test. It starts a real client, builds a small scene with commands, checks the redstone driven blocks (emitter, light gate, lamp) and takes screenshots of the beams, the shader (read from the main framebuffer, because the normal screenshot is taken before post effects run), the overlay, every block and the settings screen.
 
 ```
 tools/run-gametest.sh 26.3
@@ -77,12 +77,16 @@ src/main/java/de/keckskruemmel/spectra
   registry/                    blocks, items, block entities, tags
 src/client/java/de/keckskruemmel/spectra/client
   SpectraClient.java           client entrypoint, /spectraclient
-  BeamRenderer.java            beams, reflection particles, bounce light overlay
+  BeamRenderer.java            beams, reflection particles, fallback overlay
   ClientBeamCache.java         beam geometry received from the server
   config/                      ClientConfig (spectra-client.json)
   gui/                         ClientConfigScreen
-  light/                       BounceLighting, BounceSettings
+  light/                       BounceLighting, BounceSettings (CPU overlay)
+  shader/                      BeamShader (drives the post effect)
+  mixin/                       GameRendererMixin (26.3 only)
 src/gametest                   client game test
+assets/spectra/post_effect     post chain of the beam shader
+assets/spectra/shaders         its GLSL
 versions/                      per Minecraft version build settings
 access/                        access wideners (named and official namespace)
 gradle/preprocess.gradle       the //#if filter
@@ -105,7 +109,9 @@ tools/                         build scripts, texture and asset generators
 
 **Rendering.** `BeamRenderer` submits all segments through the vanilla `lightning` render type (`LevelRenderEvents` on 26.x, `WorldRenderEvents` on 1.21.11).
 
-**Bounce lighting.** `BounceLighting` runs on the client, on the main thread with a 2 ms budget per tick, and only for beams that changed. Every beam that stops on a surface becomes a small light source facing away from that wall. All exposed block faces within the gather radius that the spot can see (one DDA shadow ray per face) get light by cosine and distance falloff, tinted by the map colour of the face. The brightest faces become relays for the next bounce. Beams also leak a little light onto walls beside them. The result is stored in 8x8 cells per block face and drawn as translucent quads slightly above the surface. It is an overlay, not a replacement for the vanilla light engine, so it does not change what mobs spawn or what shaders do.
+**Beam shader.** `BeamShader` drives a vanilla post chain (`assets/spectra/post_effect/beam_light.json`, shaders in `assets/spectra/shaders/post`). The chain has five passes: `beam_light` computes irradiance per pixel, two `beam_blur` passes smooth it along depth edges, `beam_composite` multiplies it with the scene colour and adds the beam haze, and vanilla's `blit` copies the result back. Vanilla only fills uniform blocks once when a chain loads, so every frame `BeamShader` packs the camera matrices, the nearest 16 beam end spots and 24 beam segments into a new std140 buffer and swaps it into `PostPass.customUniforms` (access widener). Positions come from the depth buffer and the inverse projection, surface normals from `dFdx`/`dFdy` of the reconstructed position. Light from each spot is Lambert with distance falloff and a shadow ray marched through the depth buffer. Bounce light comes from cosine weighted rays marched through the depth buffer that sample the scene colour at the hit and light that point the same way. 26.3 uses a reversed, zero to one depth buffer and the older versions the classic layout (`Misc.x` in the uniform block). How the effect is requested changed too: up to 26.2 `GameRenderer.postEffectId` is set directly (access widener), 26.3 rebuilds a list every frame, so `GameRendererMixin` adds the effect to it after `update`. The shared block of GLSL (`include/beam_common.glsl`) is pasted into the shaders at build time.
+
+**Overlay fallback.** `BounceLighting` is the older CPU version of the same idea. It runs on the client thread with a 2 ms budget per tick and only for beams that changed: beam end spots light the exposed block faces they can see (one DDA shadow ray per face, 8x8 cells per face), the brightest faces relay the light for the next bounce, and the cells are drawn as translucent quads. It is used while the shader is off or failed to load.
 
 ## Configuration
 
