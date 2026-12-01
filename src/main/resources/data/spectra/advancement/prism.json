@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:quartz_prism"
+    },
+    "title": {
+      "translate": "advancements.spectra.prism.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.prism.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:quartz_prism"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:root"
+}

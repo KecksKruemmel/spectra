@@ -102,8 +102,24 @@ public final class BeamShader {
 		return ClientConfig.SHADER_GI.get() > 0.0 || ClientConfig.SHADER_AO.get() > 0.0 || ClientConfig.SHADER_BLOOM.get() > 0.0 || ClientConfig.SHADER_GRADE.get() > 0.0;
 	}
 
+	/**
+	 * Iris takes over the frame, and in testing the post chain only half applied next to it on 1.21.11. So with Iris
+	 * installed the effect stays off unless shader.runWithIris is switched on.
+	 */
+	private static boolean shaderPackActive() {
+		if (ClientConfig.SHADER_WITH_IRIS.get()) {
+			return false;
+		}
+		try {
+			Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+			return true;
+		} catch (ClassNotFoundException | LinkageError e) {
+			return false;
+		}
+	}
+
 	public static boolean wanted() {
-		return ClientConfig.SHADER.get() && !failed && (!ClientBeamCache.beams().isEmpty() || !LampScanner.lamps().isEmpty() || sceneEffects());
+		return ClientConfig.SHADER.get() && !failed && !shaderPackActive() && (!ClientBeamCache.beams().isEmpty() || !LampScanner.lamps().isEmpty() || sceneEffects());
 	}
 
 	//#if mc<26.3

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:charged_resonance_block"
+    },
+    "title": {
+      "translate": "advancements.spectra.resonance.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.resonance.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:charged_resonance_block"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:amplifier"
+}

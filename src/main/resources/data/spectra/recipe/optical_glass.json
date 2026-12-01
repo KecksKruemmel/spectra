@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "minecraft:glass",
-    "minecraft:quartz"
+    "#c:glass_blocks/colorless",
+    "#c:gems/quartz"
   ],
   "result": {
     "count": 2,

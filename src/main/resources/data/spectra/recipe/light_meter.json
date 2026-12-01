@@ -3,8 +3,8 @@
   "category": "equipment",
   "key": {
     "L": "spectra:lens_blank",
-    "B": "spectra:brass_ingot",
-    "R": "minecraft:redstone"
+    "B": "#c:ingots/brass",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     " L ",

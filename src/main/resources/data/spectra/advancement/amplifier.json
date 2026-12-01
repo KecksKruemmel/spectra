@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:beam_amplifier"
+    },
+    "title": {
+      "translate": "advancements.spectra.amplifier.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.amplifier.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:beam_amplifier"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:sensor"
+}

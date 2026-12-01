@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "B": "spectra:brass_ingot",
+    "B": "#c:ingots/brass",
     "L": "spectra:lens_blank",
-    "R": "minecraft:redstone",
+    "R": "#c:dusts/redstone",
     "C": "spectra:charged_resonance_crystal",
     "G": "spectra:brass_gear"
   },

@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:light_meter"
+    },
+    "title": {
+      "translate": "advancements.spectra.meter.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.meter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:light_meter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:root"
+}

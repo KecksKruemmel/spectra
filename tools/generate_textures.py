@@ -130,7 +130,8 @@ def window(canvas, color, glow, name, bright=True):
             dx, dy = x - 7.5, y - 7.5
             radial = 1.0 - min(1.0, (dx * dx + dy * dy) ** 0.5 / 6.5)
             value = glow * (0.3 + 0.7 * radial)
-            canvas.put(x, y, dithered(ramp, value, x, y))
+            # unlit glass is a flat two step gradient, dithering only reads as noise there
+            canvas.put(x, y, ramp[1 if value > 0.11 else 0] if glow < 0.3 else dithered(ramp, value, x, y))
     for i in range(3, 13):
         canvas.put(i, 2, BRASS[0])
         canvas.put(2, i, BRASS[0])

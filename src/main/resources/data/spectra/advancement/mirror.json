@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:brass_mirror"
+    },
+    "title": {
+      "translate": "advancements.spectra.mirror.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.mirror.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:brass_mirror"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:prism"
+}

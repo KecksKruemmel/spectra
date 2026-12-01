@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:quartz",
-    "minecraft:amethyst_shard"
+    "#c:gems/quartz",
+    "#c:gems/amethyst"
   ],
   "result": {
     "count": 2,

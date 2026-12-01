@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "G": "minecraft:glass",
+    "G": "#c:glass_blocks/colorless",
     "D": "minecraft:daylight_detector",
-    "B": "spectra:brass_ingot"
+    "B": "#c:ingots/brass"
   },
   "pattern": [
     "GGG",

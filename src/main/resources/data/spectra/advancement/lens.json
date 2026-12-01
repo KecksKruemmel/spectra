@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:spectral_lens"
+    },
+    "title": {
+      "translate": "advancements.spectra.lens.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.lens.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:spectral_lens"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:mirror"
+}

@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "P": "minecraft:glass_pane",
-    "B": "spectra:brass_ingot"
+    "P": "#c:glass_panes/colorless",
+    "B": "#c:ingots/brass"
   },
   "pattern": [
     "BPB",

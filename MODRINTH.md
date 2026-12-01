@@ -153,7 +153,9 @@ Clients receive beam geometry only when it changes. All beams are drawn in one b
 
 * Minecraft 1.21.11, 26.1 to 26.1.2, 26.2 and 26.3 with Fabric Loader 0.18.1 or newer and Fabric API. Pick the file that matches your Minecraft version.
 * Required on client and server.
-* Sodium and Iris: Spectra does not modify chunk rendering. Not tested together with either. The same shader also adds ambient occlusion, bloom and a light colour grade; each has its own setting. Beams and the fallback overlay are submitted through Fabric's rendering events and a vanilla render type. The shader is a regular vanilla post effect.
+* Sodium: the shader was tested together with it on 26.3 and 1.21.11. Iris: the effect stays off while Iris is installed (`shader.runWithIris` turns it on) because it only half applied next to Iris in testing. Beams, blocks and everything else work as usual.
+* Mod Menu: the settings screen opens from its list.
+* Recipes accept convention tags, so copper, gold, quartz, glass and brass from other mods work. The same shader also adds ambient occlusion, bloom and a light colour grade; each has its own setting. Beams and the fallback overlay are submitted through Fabric's rendering events and a vanilla render type. The shader is a regular vanilla post effect.
 * Modpacks can adjust beam behaviour with block tags: `spectra:beam_transparent`, `spectra:beam_opaque` and `spectra:light_growable`.
 
 ## License

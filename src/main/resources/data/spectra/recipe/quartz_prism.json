@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "Q": "minecraft:quartz",
-    "A": "minecraft:amethyst_shard",
-    "B": "spectra:brass_ingot"
+    "Q": "#c:gems/quartz",
+    "A": "#c:gems/amethyst",
+    "B": "#c:ingots/brass"
   },
   "pattern": [
     " Q ",

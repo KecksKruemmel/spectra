@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:glass_pane",
+    "#c:glass_panes/colorless",
     "spectra:prism_shard"
   ],
   "result": {

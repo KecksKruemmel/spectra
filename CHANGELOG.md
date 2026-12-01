@@ -30,8 +30,13 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 * Client settings in `config/spectra-client.json` and a settings screen (`/spectraclient`).
 * German translation for everything above.
 
+* Advancements: a short tree from the first solar collector to the charged resonance block.
+* Recipes take the shared convention tags (`#c:ingots/copper`, `#c:ingots/brass`, `#c:gems/quartz`, `#c:glass_blocks/colorless` and so on), so copper, gold, quartz, glass and brass from other mods work as ingredients. Spectra's brass ingot, nugget and block are in the brass tags.
+* Mod Menu entry that opens the settings screen.
+
 ### Changed
 
+* With Iris installed the beam shader stays off unless `shader.runWithIris` is on. Next to Iris the effect only half applied in testing. Sodium works with it (tested on 26.3 and 1.21.11).
 * Optical Sensor, Photon Lamp, Grow Lamp, Light Gate and Beam Amplifier have a facing now. Sensor and lamps only take light that hits their front, the gate and the amplifier only let light through along their direction and swallow it from any other side. Existing 1.0.0 sensors keep working but face north after the update.
 * Sensor redstone output and lamp light are still capped at 15 even when the beam is stronger.
 * The wrench handles the new blocks as well. Sneak and use switches the secondary setting (mode of the emitter, filter of the dichroic mirror).

@@ -21,6 +21,9 @@
 		],
 		"client": [
 			"de.keckskruemmel.spectra.client.SpectraClient"
+		],
+		"modmenu": [
+			"de.keckskruemmel.spectra.client.SpectraModMenu"
 		]
 	},
 	"mixins": [

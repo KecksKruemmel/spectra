@@ -3,7 +3,7 @@
   "category": "redstone",
   "key": {
     "F": "spectra:optical_fibre",
-    "B": "spectra:brass_ingot",
+    "B": "#c:ingots/brass",
     "C": "spectra:charged_resonance_crystal",
     "R": "minecraft:redstone_lamp"
   },

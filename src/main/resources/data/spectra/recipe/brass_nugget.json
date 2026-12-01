@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "spectra:brass_ingot"
+    "#c:ingots/brass"
   ],
   "result": {
     "count": 9,

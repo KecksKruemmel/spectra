@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:spectral_emitter"
+    },
+    "title": {
+      "translate": "advancements.spectra.emitter.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.emitter.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:spectral_emitter"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:amplifier"
+}

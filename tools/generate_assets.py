@@ -250,35 +250,35 @@ def shapeless(name, category, ingredients, result, count=1):
 
 
 def recipes():
-    brass, nugget, shard, lens = "spectra:brass_ingot", "spectra:brass_nugget", "spectra:prism_shard", "spectra:lens_blank"
+    brass, nugget, shard, lens = "#c:ingots/brass", "spectra:brass_nugget", "spectra:prism_shard", "spectra:lens_blank"
     shapeless("brass_block", "building", [brass] * 9, "brass_block")
     shapeless("brass_ingot_from_block", "misc", ["spectra:brass_block"], "brass_ingot", 9)
     shapeless("brass_nugget", "misc", [brass], "brass_nugget", 9)
     shapeless("brass_ingot_from_nuggets", "misc", [nugget] * 9, "brass_ingot")
-    shapeless("prism_shard", "misc", ["minecraft:quartz", "minecraft:amethyst_shard"], "prism_shard", 2)
-    shaped("lens_blank", "misc", [" G ", "GNG", " G "], {"G": "minecraft:glass", "N": nugget}, "lens_blank", 2)
+    shapeless("prism_shard", "misc", ["#c:gems/quartz", "#c:gems/amethyst"], "prism_shard", 2)
+    shaped("lens_blank", "misc", [" G ", "GNG", " G "], {"G": "#c:glass_blocks/colorless", "N": nugget}, "lens_blank", 2)
     shapeless("brass_plate_from_ingot", "misc", [brass, brass], "brass_plate", 2)
     shaped("brass_gear", "misc", [" P ", "PNP", " P "], {"P": "spectra:brass_plate", "N": nugget}, "brass_gear")
-    shapeless("optical_fibre", "misc", ["minecraft:glass_pane", shard], "optical_fibre", 4)
+    shapeless("optical_fibre", "misc", ["#c:glass_panes/colorless", shard], "optical_fibre", 4)
     shapeless("resonance_dust", "misc", ["spectra:resonance_crystal"], "resonance_dust", 4)
     shapeless("resonance_crystal_from_dust", "misc", ["spectra:resonance_dust"] * 4, "resonance_crystal")
     shaped("cut_brass", "building", ["BB", "BB"], {"B": brass}, "cut_brass", 4)
     shaped("brass_pillar", "building", ["C", "C"], {"C": "spectra:cut_brass"}, "brass_pillar", 2)
     shaped("resonance_block", "building", ["RR", "RR"], {"R": "spectra:resonance_crystal"}, "resonance_block")
     shaped("charged_resonance_block", "building", ["RR", "RR"], {"R": "spectra:charged_resonance_crystal"}, "charged_resonance_block")
-    shaped("light_meter", "equipment", [" L ", "BRB", " B "], {"L": lens, "B": brass, "R": "minecraft:redstone"}, "light_meter")
+    shaped("light_meter", "equipment", [" L ", "BRB", " B "], {"L": lens, "B": brass, "R": "#c:dusts/redstone"}, "light_meter")
     shaped("spectral_emitter", "redstone", [" F ", "BCB", "BRB"],
            {"F": "spectra:optical_fibre", "B": brass, "C": "spectra:charged_resonance_crystal", "R": "minecraft:redstone_lamp"}, "spectral_emitter")
     shapeless("beam_splitter", "redstone", ["spectra:brass_mirror", shard, shard], "beam_splitter")
     shapeless("dichroic_mirror", "redstone", ["spectra:brass_mirror", lens, shard], "dichroic_mirror")
     shaped("beam_amplifier", "redstone", ["BLB", "RCR", "BGB"],
-           {"B": brass, "L": lens, "R": "minecraft:redstone", "C": "spectra:charged_resonance_crystal", "G": "spectra:brass_gear"}, "beam_amplifier")
-    shaped("light_gate", "redstone", ["BPB", "LRL", "BPB"], {"B": brass, "P": "spectra:brass_plate", "L": lens, "R": "minecraft:redstone"}, "light_gate")
+           {"B": brass, "L": lens, "R": "#c:dusts/redstone", "C": "spectra:charged_resonance_crystal", "G": "spectra:brass_gear"}, "beam_amplifier")
+    shaped("light_gate", "redstone", ["BPB", "LRL", "BPB"], {"B": brass, "P": "spectra:brass_plate", "L": lens, "R": "#c:dusts/redstone"}, "light_gate")
     shaped("photon_lamp", "redstone", ["GGG", "GDG", "BBB"],
-           {"G": "minecraft:glass", "D": "minecraft:glowstone_dust", "B": brass}, "photon_lamp")
+           {"G": "#c:glass_blocks/colorless", "D": "minecraft:glowstone_dust", "B": brass}, "photon_lamp")
     shaped("grow_lamp", "redstone", ["GGG", "GRG", "BBB"],
-           {"G": "minecraft:glass", "R": "spectra:resonance_crystal", "B": brass}, "grow_lamp")
-    shapeless("optical_glass", "building", ["minecraft:glass", "minecraft:quartz"], "optical_glass", 2)
+           {"G": "#c:glass_blocks/colorless", "R": "spectra:resonance_crystal", "B": brass}, "grow_lamp")
+    shapeless("optical_glass", "building", ["#c:glass_blocks/colorless", "#c:gems/quartz"], "optical_glass", 2)
 
 
 def merge_tag(path, additions):

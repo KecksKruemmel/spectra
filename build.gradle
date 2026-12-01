@@ -73,15 +73,40 @@ def processedRoot = layout.buildDirectory.dir("preprocessed/${mc}")
 	tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn task }
 }
 
+repositories {
+	exclusiveContent {
+		forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+		filter { includeGroup 'maven.modrinth' }
+	}
+}
+
+// -Pcompat=sodium adds Sodium to the development runtime, -Pcompat=true adds Iris as well, to check that the shader works next to them.
+def compat = findProperty('compat') in ['true', 'sodium']
+def compatIris = findProperty('compat') == 'true'
+
 dependencies {
 	minecraft "com.mojang:minecraft:${target.minecraft_version}"
 	if (remap) {
 		mappings loom.officialMojangMappings()
 		modImplementation "net.fabricmc:fabric-loader:${target.loader_version}"
 		modImplementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+		modCompileOnly "maven.modrinth:modmenu:${target.modmenu_version}"
+		if (compat) {
+			modLocalRuntime "maven.modrinth:sodium:${target.sodium_version}"
+			if (compatIris) {
+				modLocalRuntime "maven.modrinth:iris:${target.iris_version}"
+			}
+		}
 	} else {
 		implementation "net.fabricmc:fabric-loader:${target.loader_version}"
 		implementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+		compileOnly "maven.modrinth:modmenu:${target.modmenu_version}"
+		if (compat) {
+			localRuntime "maven.modrinth:sodium:${target.sodium_version}"
+			if (compatIris) {
+				localRuntime "maven.modrinth:iris:${target.iris_version}"
+			}
+		}
 	}
 }
 

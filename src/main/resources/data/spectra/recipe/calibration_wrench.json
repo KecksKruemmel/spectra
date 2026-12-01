@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "B": "spectra:brass_ingot"
+    "B": "#c:ingots/brass"
   },
   "pattern": [
     "B B",

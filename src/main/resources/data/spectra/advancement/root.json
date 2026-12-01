@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:solar_collector"
+    },
+    "title": {
+      "translate": "advancements.spectra.root.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "background": "spectra:textures/block/brass_block.png"
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:solar_collector"
+          }
+        ]
+      }
+    }
+  }
+}

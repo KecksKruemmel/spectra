@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "spectra:optical_sensor"
+    },
+    "title": {
+      "translate": "advancements.spectra.sensor.title"
+    },
+    "description": {
+      "translate": "advancements.spectra.sensor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "have_it": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "spectra:optical_sensor"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "spectra:lens"
+}
