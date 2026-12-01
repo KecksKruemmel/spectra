@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": "minecraft:glass_pane",
+    "B": "spectra:brass_ingot"
+  },
+  "pattern": [
+    "BPB",
+    "BPB",
+    " B "
+  ],
+  "result": {
+    "count": 2,
+    "id": "spectra:brass_mirror"
+  }
+}

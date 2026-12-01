@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "spectra:brass_ingot",
+    "L": "spectra:lens_blank",
+    "R": "minecraft:redstone",
+    "C": "spectra:charged_resonance_crystal"
+  },
+  "pattern": [
+    "BLB",
+    "RCR",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:beam_amplifier"
+  }
+}

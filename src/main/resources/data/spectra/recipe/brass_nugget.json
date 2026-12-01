@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "spectra:brass_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "spectra:brass_nugget"
+  }
+}

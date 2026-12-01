@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "spectra-gametest",
+	"version": "1.0.0",
+	"name": "Spectra game tests",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"de.keckskruemmel.spectra.test.SpectraClientTest"
+		]
+	},
+	"depends": {
+		"spectra": "*"
+	}
+}

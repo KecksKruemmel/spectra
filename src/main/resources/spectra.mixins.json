@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "de.keckskruemmel.spectra.mixin",
+	"compatibilityLevel": "JAVA_${java_level}",
+	"mixins": [
+		"ServerLevelMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

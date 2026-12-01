@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:glass",
+    "R": "spectra:resonance_crystal",
+    "B": "spectra:brass_ingot"
+  },
+  "pattern": [
+    "GGG",
+    "GRG",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:grow_lamp"
+  }
+}

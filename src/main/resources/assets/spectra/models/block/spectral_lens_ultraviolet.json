@@ -1,0 +1,6 @@
+{
+  "parent": "spectra:block/spectral_lens",
+  "textures": {
+    "lens": "spectra:block/lens_ultraviolet"
+  }
+}

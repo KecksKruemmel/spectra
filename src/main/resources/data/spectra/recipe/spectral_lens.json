@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": "minecraft:glass",
+    "C": "spectra:charged_resonance_crystal",
+    "B": "spectra:brass_ingot"
+  },
+  "pattern": [
+    " B ",
+    "GCG",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:spectral_lens"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "spectra:block/light_gate_open"
+    },
+    "powered=true": {
+      "model": "spectra:block/light_gate_closed"
+    }
+  }
+}

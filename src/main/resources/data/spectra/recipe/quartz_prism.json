@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "Q": "minecraft:quartz",
+    "A": "minecraft:amethyst_shard",
+    "B": "spectra:brass_ingot"
+  },
+  "pattern": [
+    " Q ",
+    "QAQ",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:quartz_prism"
+  }
+}

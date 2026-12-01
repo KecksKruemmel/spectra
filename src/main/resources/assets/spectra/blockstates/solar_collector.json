@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "spectra:block/solar_collector"
+    },
+    "facing=east": {
+      "model": "spectra:block/solar_collector",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "spectra:block/solar_collector",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "spectra:block/solar_collector",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "spectra:block/beam_amplifier_off"
+    },
+    "powered=true": {
+      "model": "spectra:block/beam_amplifier_on"
+    }
+  }
+}

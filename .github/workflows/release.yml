@@ -1,0 +1,64 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+
+# Publishes one jar per Minecraft version to GitHub Releases and Modrinth.
+# Needs the repository secret MODRINTH_TOKEN and the repository variable MODRINTH_ID.
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: '1.21.11'
+            game-versions: '1.21.11'
+          - minecraft: '26.1.2'
+            game-versions: |
+              26.1
+              26.1.1
+              26.1.2
+          - minecraft: '26.2'
+            game-versions: '26.2'
+          - minecraft: '26.3'
+            game-versions: '26.3'
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew -Pmc=${{ matrix.minecraft }} build
+      - name: read mod version
+        id: meta
+        run: echo "version=$(sed -n 's/^mod_version=//p' gradle.properties)" >> "$GITHUB_OUTPUT"
+      - name: extract changelog
+        run: |
+          awk -v v="${{ steps.meta.outputs.version }}" '
+            $1 == "##" && $2 == v { found = 1; next }
+            $1 == "##" && found { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+      - name: publish
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: Spectra ${{ steps.meta.outputs.version }} for ${{ matrix.minecraft }}
+          version: ${{ steps.meta.outputs.version }}+${{ matrix.minecraft }}
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: ${{ matrix.game-versions }}
+          dependencies: |
+            fabric-api(required)
+          files: |
+            build/libs/spectra-${{ steps.meta.outputs.version }}+${{ matrix.minecraft }}.jar
+            build/libs/spectra-${{ steps.meta.outputs.version }}+${{ matrix.minecraft }}-sources.jar

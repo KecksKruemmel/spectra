@@ -1,0 +1,6 @@
+{
+  "parent": "spectra:block/brass_mirror",
+  "textures": {
+    "mirror": "spectra:block/splitter_surface"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "mode=all": {
+      "model": "spectra:block/optical_sensor_all"
+    },
+    "mode=infrared": {
+      "model": "spectra:block/optical_sensor_infrared"
+    },
+    "mode=visible": {
+      "model": "spectra:block/optical_sensor_visible"
+    },
+    "mode=ultraviolet": {
+      "model": "spectra:block/optical_sensor_ultraviolet"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+buildscript {
+	repositories {
+		maven { url = 'https://maven.fabricmc.net/' }
+		mavenCentral()
+	}
+	dependencies {
+		classpath "net.fabricmc:fabric-loom:${loom_version}"
+	}
+}
+
+def target = new Properties()
+file("versions/${mc}.properties").withInputStream { target.load(it) }
+def remap = target.getProperty('remap').toBoolean()
+def javaLevel = target.getProperty('java').toInteger()
+def targetMc = target.getProperty('minecraft_version')
+
+apply plugin: remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "${project.mod_version}+${target.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	splitEnvironmentSourceSets()
+	accessWidenerPath = file("access/spectra-${remap ? 'named' : 'official'}.accesswidener")
+
+	mods {
+		"spectra" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "spectra-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+		clearRunDirectory = true
+	}
+}
+
+apply from: 'gradle/preprocess.gradle'
+
+def modern = !remap
+def processedRoot = layout.buildDirectory.dir("preprocessed/${mc}")
+
+['main', 'client'].each { name ->
+	def task = tasks.register("preprocess${name.capitalize()}") {
+		def input = file("src/${name}/java")
+		def output = processedRoot.map { it.dir(name) }
+		inputs.dir(input)
+		inputs.property('mc', mc)
+		outputs.dir(output)
+		doLast {
+			def dest = output.get().asFile
+			dest.deleteDir()
+			fileTree(input).visit { details ->
+				if (!details.isDirectory()) {
+					preprocessFile(details.file, new File(dest, details.relativePath.pathString), targetMc, modern)
+				}
+			}
+		}
+	}
+	sourceSets[name].java.setSrcDirs([processedRoot.map { it.dir(name) }])
+	tasks.named(sourceSets[name].compileJavaTaskName) { dependsOn task }
+	tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn task }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${target.minecraft_version}"
+	if (remap) {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${target.loader_version}"
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+	} else {
+		implementation "net.fabricmc:fabric-loader:${target.loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${target.fabric_api_version}"
+	}
+}
+
+processResources {
+	def props = [version: project.mod_version, minecraft_range: target.minecraft_range, java_level: javaLevel.toString()]
+	inputs.properties props
+
+	from(loom.accessWidenerPath) {
+		rename { "spectra.accesswidener" }
+	}
+
+	filesMatching(["fabric.mod.json", "spectra.mixins.json"]) {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaLevel
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(javaLevel)
+	targetCompatibility = JavaVersion.toVersion(javaLevel)
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_${projectName}" }
+	}
+}

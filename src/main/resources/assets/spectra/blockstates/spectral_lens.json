@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "axis=x,filter=infrared": {
+      "model": "spectra:block/spectral_lens_infrared",
+      "y": 90
+    },
+    "axis=x,filter=visible": {
+      "model": "spectra:block/spectral_lens_visible",
+      "y": 90
+    },
+    "axis=x,filter=ultraviolet": {
+      "model": "spectra:block/spectral_lens_ultraviolet",
+      "y": 90
+    },
+    "axis=z,filter=infrared": {
+      "model": "spectra:block/spectral_lens_infrared"
+    },
+    "axis=z,filter=visible": {
+      "model": "spectra:block/spectral_lens_visible"
+    },
+    "axis=z,filter=ultraviolet": {
+      "model": "spectra:block/spectral_lens_ultraviolet"
+    }
+  }
+}

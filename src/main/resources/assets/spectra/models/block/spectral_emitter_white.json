@@ -1,0 +1,7 @@
+{
+  "parent": "spectra:block/solar_collector",
+  "textures": {
+    "cell": "spectra:block/emitter_top",
+    "lens": "spectra:block/sensor_eye_all"
+  }
+}

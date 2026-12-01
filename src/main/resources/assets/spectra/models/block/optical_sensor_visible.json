@@ -1,0 +1,6 @@
+{
+  "parent": "spectra:block/optical_sensor",
+  "textures": {
+    "eye": "spectra:block/sensor_eye_visible"
+  }
+}

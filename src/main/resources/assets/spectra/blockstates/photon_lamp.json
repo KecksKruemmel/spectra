@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "spectra:block/photon_lamp_off"
+    },
+    "level=1": {
+      "model": "spectra:block/photon_lamp_dim"
+    },
+    "level=2": {
+      "model": "spectra:block/photon_lamp_dim"
+    },
+    "level=3": {
+      "model": "spectra:block/photon_lamp_dim"
+    },
+    "level=4": {
+      "model": "spectra:block/photon_lamp_dim"
+    },
+    "level=5": {
+      "model": "spectra:block/photon_lamp_dim"
+    },
+    "level=6": {
+      "model": "spectra:block/photon_lamp_dim"
+    },
+    "level=7": {
+      "model": "spectra:block/photon_lamp_dim"
+    },
+    "level=8": {
+      "model": "spectra:block/photon_lamp_bright"
+    },
+    "level=9": {
+      "model": "spectra:block/photon_lamp_bright"
+    },
+    "level=10": {
+      "model": "spectra:block/photon_lamp_bright"
+    },
+    "level=11": {
+      "model": "spectra:block/photon_lamp_bright"
+    },
+    "level=12": {
+      "model": "spectra:block/photon_lamp_bright"
+    },
+    "level=13": {
+      "model": "spectra:block/photon_lamp_bright"
+    },
+    "level=14": {
+      "model": "spectra:block/photon_lamp_bright"
+    },
+    "level=15": {
+      "model": "spectra:block/photon_lamp_bright"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "spectra",
+	"version": "${version}",
+	"name": "Spectra",
+	"description": "Light optics for Minecraft. Solar collectors and redstone emitters create beams that prisms split into infrared, visible and ultraviolet, mirrors, lenses, amplifiers and gates shape, and sensors and lamps put to use. Beams light up the surfaces they hit with bouncing, coloured light.",
+	"authors": [
+		"KecksKruemmel"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/spectra",
+		"sources": "https://github.com/KecksKruemmel/Spectra",
+		"issues": "https://github.com/KecksKruemmel/Spectra/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/spectra/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"de.keckskruemmel.spectra.Spectra"
+		],
+		"client": [
+			"de.keckskruemmel.spectra.client.SpectraClient"
+		]
+	},
+	"mixins": [
+		"spectra.mixins.json"
+	],
+	"accessWidener": "spectra.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "${minecraft_range}",
+		"java": ">=${java_level}",
+		"fabric-api": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.modrinth": "https://modrinth.com/mod/spectra",
+				"modmenu.github_releases": "https://github.com/KecksKruemmel/Spectra/releases"
+			}
+		}
+	}
+}

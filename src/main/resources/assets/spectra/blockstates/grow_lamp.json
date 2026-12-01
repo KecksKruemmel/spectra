@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "spectra:block/grow_lamp_off"
+    },
+    "lit=true": {
+      "model": "spectra:block/grow_lamp_on"
+    }
+  }
+}

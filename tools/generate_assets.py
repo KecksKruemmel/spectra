@@ -1,0 +1,277 @@
+"""Writes the model, blockstate, loot, recipe and language files for the blocks and items added after 1.0.0.
+
+Run from the repository root:  python tools/generate_assets.py
+Hand-written files from 1.0.0 are left alone, except the shared tag lists and the language files,
+which are merged in place.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / "src/main/resources"
+ASSETS = ROOT / "assets/spectra"
+DATA = ROOT / "data/spectra"
+
+WAVELENGTHS = ["infrared", "visible", "ultraviolet"]
+MODES = ["white", "infrared", "visible", "ultraviolet"]
+EYE = {"white": "sensor_eye_all", "infrared": "sensor_eye_infrared", "visible": "sensor_eye_visible", "ultraviolet": "sensor_eye_ultraviolet"}
+FACING_Y = {"north": 0, "east": 90, "south": 180, "west": 270}
+
+BLOCKS = [
+    "spectral_emitter", "beam_splitter", "dichroic_mirror", "beam_amplifier", "light_gate",
+    "photon_lamp", "grow_lamp", "brass_block", "optical_glass",
+]
+
+ITEM_MODEL = {
+    "spectral_emitter": "spectral_emitter_white",
+    "beam_splitter": "beam_splitter",
+    "dichroic_mirror": "dichroic_mirror_visible",
+    "beam_amplifier": "beam_amplifier_off",
+    "light_gate": "light_gate_open",
+    "photon_lamp": "photon_lamp_off",
+    "grow_lamp": "grow_lamp_off",
+    "brass_block": "brass_block",
+    "optical_glass": "optical_glass",
+}
+
+FLAT_ITEMS = {
+    "brass_nugget": "minecraft:item/generated",
+    "prism_shard": "minecraft:item/generated",
+    "lens_blank": "minecraft:item/generated",
+    "light_meter": "minecraft:item/handheld",
+}
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def model(name, **fields):
+    write(ASSETS / "models/block" / f"{name}.json", fields)
+
+
+def cube(name, texture):
+    model(name, parent="minecraft:block/cube_all", textures={"all": f"spectra:block/{texture}"})
+
+
+def variant(model_name, y=0):
+    entry = {"model": f"spectra:block/{model_name}"}
+    if y:
+        entry["y"] = y
+    return entry
+
+
+def mirror_variants(straight, diagonal):
+    result = {}
+    for rotation in range(8):
+        y = (rotation // 2) * 90
+        result[f"rotation={rotation}"] = variant(diagonal if rotation % 2 else straight, y)
+    return result
+
+
+def models_and_states():
+    for mode in MODES:
+        model(f"spectral_emitter_{mode}", parent="spectra:block/solar_collector",
+              textures={"cell": "spectra:block/emitter_top", "lens": f"spectra:block/{EYE[mode]}"})
+    write(ASSETS / "blockstates/spectral_emitter.json", {"variants": {
+        f"facing={facing},mode={mode}": variant(f"spectral_emitter_{mode}", y)
+        for facing, y in FACING_Y.items() for mode in MODES
+    }})
+
+    for suffix in ("", "_diagonal"):
+        model(f"beam_splitter{suffix}", parent=f"spectra:block/brass_mirror{suffix}",
+              textures={"mirror": "spectra:block/splitter_surface"})
+        for wavelength in WAVELENGTHS:
+            model(f"dichroic_mirror_{wavelength}{suffix}", parent=f"spectra:block/brass_mirror{suffix}",
+                  textures={"mirror": f"spectra:block/dichroic_{wavelength}"})
+    write(ASSETS / "blockstates/beam_splitter.json", {"variants": mirror_variants("beam_splitter", "beam_splitter_diagonal")})
+    dichroic = {}
+    for wavelength in WAVELENGTHS:
+        for rotation in range(8):
+            y = (rotation // 2) * 90
+            name = f"dichroic_mirror_{wavelength}" + ("_diagonal" if rotation % 2 else "")
+            dichroic[f"filter={wavelength},rotation={rotation}"] = variant(name, y)
+    write(ASSETS / "blockstates/dichroic_mirror.json", {"variants": dichroic})
+
+    cube("beam_amplifier_off", "amplifier_off")
+    cube("beam_amplifier_on", "amplifier_on")
+    write(ASSETS / "blockstates/beam_amplifier.json", {"variants": {
+        "powered=false": variant("beam_amplifier_off"),
+        "powered=true": variant("beam_amplifier_on"),
+    }})
+
+    cube("light_gate_open", "gate_open")
+    cube("light_gate_closed", "gate_closed")
+    write(ASSETS / "blockstates/light_gate.json", {"variants": {
+        "powered=false": variant("light_gate_open"),
+        "powered=true": variant("light_gate_closed"),
+    }})
+
+    cube("photon_lamp_off", "photon_lamp_off")
+    cube("photon_lamp_dim", "photon_lamp_dim")
+    cube("photon_lamp_bright", "photon_lamp_bright")
+    lamp = {}
+    for level in range(16):
+        name = "photon_lamp_off" if level == 0 else "photon_lamp_dim" if level < 8 else "photon_lamp_bright"
+        lamp[f"level={level}"] = variant(name)
+    write(ASSETS / "blockstates/photon_lamp.json", {"variants": lamp})
+
+    cube("grow_lamp_off", "grow_lamp_off")
+    cube("grow_lamp_on", "grow_lamp_on")
+    write(ASSETS / "blockstates/grow_lamp.json", {"variants": {
+        "lit=false": variant("grow_lamp_off"),
+        "lit=true": variant("grow_lamp_on"),
+    }})
+
+    cube("brass_block", "brass_block")
+    write(ASSETS / "blockstates/brass_block.json", {"variants": {"": variant("brass_block")}})
+    cube("optical_glass", "optical_glass")
+    write(ASSETS / "blockstates/optical_glass.json", {"variants": {"": variant("optical_glass")}})
+
+
+def item_definitions():
+    for block, model_name in ITEM_MODEL.items():
+        write(ASSETS / "items" / f"{block}.json", {"model": {"type": "minecraft:model", "model": f"spectra:block/{model_name}"}})
+    for item, parent in FLAT_ITEMS.items():
+        write(ASSETS / "items" / f"{item}.json", {"model": {"type": "minecraft:model", "model": f"spectra:item/{item}"}})
+        write(ASSETS / "models/item" / f"{item}.json", {"parent": parent, "textures": {"layer0": f"spectra:item/{item}"}})
+
+
+def loot_tables():
+    for block in BLOCKS:
+        write(DATA / "loot_table/blocks" / f"{block}.json", {
+            "type": "minecraft:block",
+            "pools": [{
+                "rolls": 1.0,
+                "bonus_rolls": 0.0,
+                "entries": [{"type": "minecraft:item", "name": f"spectra:{block}"}],
+                "conditions": [{"condition": "minecraft:survives_explosion"}],
+            }],
+            "random_sequence": f"spectra:blocks/{block}",
+        })
+
+
+def shaped(name, category, pattern, key, result, count=1):
+    write(DATA / "recipe" / f"{name}.json", {
+        "type": "minecraft:crafting_shaped", "category": category, "key": key, "pattern": pattern,
+        "result": {"count": count, "id": f"spectra:{result}"},
+    })
+
+
+def shapeless(name, category, ingredients, result, count=1):
+    write(DATA / "recipe" / f"{name}.json", {
+        "type": "minecraft:crafting_shapeless", "category": category, "ingredients": ingredients,
+        "result": {"count": count, "id": f"spectra:{result}"},
+    })
+
+
+def recipes():
+    brass, nugget, shard, lens = "spectra:brass_ingot", "spectra:brass_nugget", "spectra:prism_shard", "spectra:lens_blank"
+    shapeless("brass_block", "building", [brass] * 9, "brass_block")
+    shapeless("brass_ingot_from_block", "misc", ["spectra:brass_block"], "brass_ingot", 9)
+    shapeless("brass_nugget", "misc", [brass], "brass_nugget", 9)
+    shapeless("brass_ingot_from_nuggets", "misc", [nugget] * 9, "brass_ingot")
+    shapeless("prism_shard", "misc", ["minecraft:quartz", "minecraft:amethyst_shard"], "prism_shard", 2)
+    shaped("lens_blank", "misc", [" G ", "GNG", " G "], {"G": "minecraft:glass", "N": nugget}, "lens_blank", 2)
+    shaped("light_meter", "equipment", [" L ", "BRB", " B "], {"L": lens, "B": brass, "R": "minecraft:redstone"}, "light_meter")
+    shaped("spectral_emitter", "redstone", [" L ", "BCB", "BRB"],
+           {"L": lens, "B": brass, "C": "spectra:charged_resonance_crystal", "R": "minecraft:redstone_lamp"}, "spectral_emitter")
+    shapeless("beam_splitter", "redstone", ["spectra:brass_mirror", shard, shard], "beam_splitter")
+    shapeless("dichroic_mirror", "redstone", ["spectra:brass_mirror", lens, shard], "dichroic_mirror")
+    shaped("beam_amplifier", "redstone", ["BLB", "RCR", "BBB"],
+           {"B": brass, "L": lens, "R": "minecraft:redstone", "C": "spectra:charged_resonance_crystal"}, "beam_amplifier")
+    shaped("light_gate", "redstone", ["BBB", "LRL", "BBB"], {"B": brass, "L": lens, "R": "minecraft:redstone"}, "light_gate")
+    shaped("photon_lamp", "redstone", ["GGG", "GDG", "BBB"],
+           {"G": "minecraft:glass", "D": "minecraft:glowstone_dust", "B": brass}, "photon_lamp")
+    shaped("grow_lamp", "redstone", ["GGG", "GRG", "BBB"],
+           {"G": "minecraft:glass", "R": "spectra:resonance_crystal", "B": brass}, "grow_lamp")
+    shapeless("optical_glass", "building", ["minecraft:glass", "minecraft:quartz"], "optical_glass", 2)
+
+
+def merge_tag(path, additions):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for value in additions:
+        if value not in data["values"]:
+            data["values"].append(value)
+    write(path, data)
+
+
+def tags():
+    merge_tag(ROOT / "data/minecraft/tags/block/mineable/pickaxe.json", [f"spectra:{b}" for b in BLOCKS])
+    merge_tag(DATA / "tags/block/beam_transparent.json", ["spectra:optical_glass"])
+
+
+ENGLISH = {
+    "block.spectra.spectral_emitter": "Spectral Emitter",
+    "block.spectra.beam_splitter": "Beam Splitter",
+    "block.spectra.dichroic_mirror": "Dichroic Mirror",
+    "block.spectra.beam_amplifier": "Beam Amplifier",
+    "block.spectra.light_gate": "Light Gate",
+    "block.spectra.photon_lamp": "Photon Lamp",
+    "block.spectra.grow_lamp": "Grow Lamp",
+    "block.spectra.brass_block": "Block of Brass",
+    "block.spectra.optical_glass": "Optical Glass",
+    "item.spectra.brass_nugget": "Brass Nugget",
+    "item.spectra.prism_shard": "Prism Shard",
+    "item.spectra.lens_blank": "Lens Blank",
+    "item.spectra.light_meter": "Light Meter",
+    "spectra.calibration.dichroic": "Angle %s°, reflects %s",
+    "spectra.calibration.emitter": "Output: %s, mode: %s",
+    "spectra.emitter_mode.white": "White",
+    "spectra.emitter_mode.infrared": "Infrared",
+    "spectra.emitter_mode.visible": "Visible",
+    "spectra.emitter_mode.ultraviolet": "Ultraviolet",
+    "spectra.meter.dark": "No light here",
+    "spectra.meter.reading": "IR %s  |  Visible %s  |  UV %s",
+    "spectra.config.title": "Spectra Settings",
+    "spectra.config.done": "Done",
+    "spectra.config.reset": "Reset all",
+}
+
+GERMAN = {
+    "block.spectra.spectral_emitter": "Spektralemitter",
+    "block.spectra.beam_splitter": "Strahlteiler",
+    "block.spectra.dichroic_mirror": "Dichroitischer Spiegel",
+    "block.spectra.beam_amplifier": "Strahlverstärker",
+    "block.spectra.light_gate": "Lichtschranke",
+    "block.spectra.photon_lamp": "Photonenlampe",
+    "block.spectra.grow_lamp": "Pflanzenlampe",
+    "block.spectra.brass_block": "Messingblock",
+    "block.spectra.optical_glass": "Optisches Glas",
+    "item.spectra.brass_nugget": "Messingklumpen",
+    "item.spectra.prism_shard": "Prismensplitter",
+    "item.spectra.lens_blank": "Linsenrohling",
+    "item.spectra.light_meter": "Lichtmesser",
+    "spectra.calibration.dichroic": "Winkel %s°, reflektiert %s",
+    "spectra.calibration.emitter": "Ausgang: %s, Modus: %s",
+    "spectra.emitter_mode.white": "Weiß",
+    "spectra.emitter_mode.infrared": "Infrarot",
+    "spectra.emitter_mode.visible": "Sichtbar",
+    "spectra.emitter_mode.ultraviolet": "Ultraviolett",
+    "spectra.meter.dark": "Hier ist kein Licht",
+    "spectra.meter.reading": "IR %s  |  Sichtbar %s  |  UV %s",
+    "spectra.config.title": "Spectra-Einstellungen",
+    "spectra.config.done": "Fertig",
+    "spectra.config.reset": "Alles zurücksetzen",
+}
+
+
+def languages():
+    for code, additions in (("en_us", ENGLISH), ("de_de", GERMAN)):
+        path = ASSETS / "lang" / f"{code}.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data.update(additions)
+        write(path, data)
+
+
+def main():
+    models_and_states()
+    item_definitions()
+    loot_tables()
+    recipes()
+    tags()
+    languages()
+
+
+if __name__ == "__main__":
+    main()

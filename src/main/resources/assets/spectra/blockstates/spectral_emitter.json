@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,mode=white": {
+      "model": "spectra:block/spectral_emitter_white"
+    },
+    "facing=north,mode=infrared": {
+      "model": "spectra:block/spectral_emitter_infrared"
+    },
+    "facing=north,mode=visible": {
+      "model": "spectra:block/spectral_emitter_visible"
+    },
+    "facing=north,mode=ultraviolet": {
+      "model": "spectra:block/spectral_emitter_ultraviolet"
+    },
+    "facing=east,mode=white": {
+      "model": "spectra:block/spectral_emitter_white",
+      "y": 90
+    },
+    "facing=east,mode=infrared": {
+      "model": "spectra:block/spectral_emitter_infrared",
+      "y": 90
+    },
+    "facing=east,mode=visible": {
+      "model": "spectra:block/spectral_emitter_visible",
+      "y": 90
+    },
+    "facing=east,mode=ultraviolet": {
+      "model": "spectra:block/spectral_emitter_ultraviolet",
+      "y": 90
+    },
+    "facing=south,mode=white": {
+      "model": "spectra:block/spectral_emitter_white",
+      "y": 180
+    },
+    "facing=south,mode=infrared": {
+      "model": "spectra:block/spectral_emitter_infrared",
+      "y": 180
+    },
+    "facing=south,mode=visible": {
+      "model": "spectra:block/spectral_emitter_visible",
+      "y": 180
+    },
+    "facing=south,mode=ultraviolet": {
+      "model": "spectra:block/spectral_emitter_ultraviolet",
+      "y": 180
+    },
+    "facing=west,mode=white": {
+      "model": "spectra:block/spectral_emitter_white",
+      "y": 270
+    },
+    "facing=west,mode=infrared": {
+      "model": "spectra:block/spectral_emitter_infrared",
+      "y": 270
+    },
+    "facing=west,mode=visible": {
+      "model": "spectra:block/spectral_emitter_visible",
+      "y": 270
+    },
+    "facing=west,mode=ultraviolet": {
+      "model": "spectra:block/spectral_emitter_ultraviolet",
+      "y": 270
+    }
+  }
+}

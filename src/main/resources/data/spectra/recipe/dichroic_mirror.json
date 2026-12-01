@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "spectra:brass_mirror",
+    "spectra:lens_blank",
+    "spectra:prism_shard"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:dichroic_mirror"
+  }
+}

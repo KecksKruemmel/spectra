@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "spectra:lens_blank",
+    "B": "spectra:brass_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    " L ",
+    "BRB",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:light_meter"
+  }
+}

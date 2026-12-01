@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "filter=infrared,rotation=0": {
+      "model": "spectra:block/dichroic_mirror_infrared"
+    },
+    "filter=infrared,rotation=1": {
+      "model": "spectra:block/dichroic_mirror_infrared_diagonal"
+    },
+    "filter=infrared,rotation=2": {
+      "model": "spectra:block/dichroic_mirror_infrared",
+      "y": 90
+    },
+    "filter=infrared,rotation=3": {
+      "model": "spectra:block/dichroic_mirror_infrared_diagonal",
+      "y": 90
+    },
+    "filter=infrared,rotation=4": {
+      "model": "spectra:block/dichroic_mirror_infrared",
+      "y": 180
+    },
+    "filter=infrared,rotation=5": {
+      "model": "spectra:block/dichroic_mirror_infrared_diagonal",
+      "y": 180
+    },
+    "filter=infrared,rotation=6": {
+      "model": "spectra:block/dichroic_mirror_infrared",
+      "y": 270
+    },
+    "filter=infrared,rotation=7": {
+      "model": "spectra:block/dichroic_mirror_infrared_diagonal",
+      "y": 270
+    },
+    "filter=visible,rotation=0": {
+      "model": "spectra:block/dichroic_mirror_visible"
+    },
+    "filter=visible,rotation=1": {
+      "model": "spectra:block/dichroic_mirror_visible_diagonal"
+    },
+    "filter=visible,rotation=2": {
+      "model": "spectra:block/dichroic_mirror_visible",
+      "y": 90
+    },
+    "filter=visible,rotation=3": {
+      "model": "spectra:block/dichroic_mirror_visible_diagonal",
+      "y": 90
+    },
+    "filter=visible,rotation=4": {
+      "model": "spectra:block/dichroic_mirror_visible",
+      "y": 180
+    },
+    "filter=visible,rotation=5": {
+      "model": "spectra:block/dichroic_mirror_visible_diagonal",
+      "y": 180
+    },
+    "filter=visible,rotation=6": {
+      "model": "spectra:block/dichroic_mirror_visible",
+      "y": 270
+    },
+    "filter=visible,rotation=7": {
+      "model": "spectra:block/dichroic_mirror_visible_diagonal",
+      "y": 270
+    },
+    "filter=ultraviolet,rotation=0": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet"
+    },
+    "filter=ultraviolet,rotation=1": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet_diagonal"
+    },
+    "filter=ultraviolet,rotation=2": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet",
+      "y": 90
+    },
+    "filter=ultraviolet,rotation=3": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet_diagonal",
+      "y": 90
+    },
+    "filter=ultraviolet,rotation=4": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet",
+      "y": 180
+    },
+    "filter=ultraviolet,rotation=5": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet_diagonal",
+      "y": 180
+    },
+    "filter=ultraviolet,rotation=6": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet",
+      "y": 270
+    },
+    "filter=ultraviolet,rotation=7": {
+      "model": "spectra:block/dichroic_mirror_ultraviolet_diagonal",
+      "y": 270
+    }
+  }
+}
