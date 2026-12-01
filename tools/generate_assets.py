@@ -129,6 +129,67 @@ def models_and_states():
     write(ASSETS / "blockstates/optical_glass.json", {"variants": {"": variant("optical_glass")}})
 
 
+LAMP_COLORS = ["white", "infrared", "visible", "ultraviolet", "warm", "cold", "magenta"]
+
+
+def orientable(name, front):
+    model(name, parent="minecraft:block/orientable", textures={
+        "front": f"spectra:block/{front}", "side": "spectra:block/brass", "top": "spectra:block/brass"})
+
+
+def both_ends(name, texture):
+    model(name, parent="minecraft:block/cube", textures={
+        "particle": "spectra:block/brass", "front": f"spectra:block/{texture}", "side": "spectra:block/brass",
+        "north": "#front", "south": "#front", "east": "#side", "west": "#side", "up": "#side", "down": "#side"})
+
+
+def directional():
+    orientable("photon_lamp_off", "photon_lamp_off")
+    for color in LAMP_COLORS:
+        orientable(f"photon_lamp_{color}_dim", f"photon_{color}_dim")
+        orientable(f"photon_lamp_{color}_bright", f"photon_{color}_bright")
+    lamp = {}
+    for facing, y in FACING_Y.items():
+        for color in LAMP_COLORS:
+            for level in range(16):
+                name = "photon_lamp_off" if level == 0 else f"photon_lamp_{color}_" + ("dim" if level < 8 else "bright")
+                lamp[f"color={color},facing={facing},level={level}"] = variant(name, y)
+    write(ASSETS / "blockstates/photon_lamp.json", {"variants": lamp})
+
+    orientable("grow_lamp_off", "grow_lamp_off")
+    orientable("grow_lamp_on", "grow_lamp_on")
+    write(ASSETS / "blockstates/grow_lamp.json", {"variants": {
+        f"facing={facing},lit={lit}": variant("grow_lamp_on" if lit == "true" else "grow_lamp_off", y)
+        for facing, y in FACING_Y.items() for lit in ("false", "true")}})
+
+    both_ends("beam_amplifier_off", "amplifier_off")
+    both_ends("beam_amplifier_on", "amplifier_on")
+    write(ASSETS / "blockstates/beam_amplifier.json", {"variants": {
+        f"facing={facing},powered={powered}": variant("beam_amplifier_on" if powered == "true" else "beam_amplifier_off", y)
+        for facing, y in FACING_Y.items() for powered in ("false", "true")}})
+    both_ends("light_gate_open", "gate_open")
+    both_ends("light_gate_closed", "gate_closed")
+    write(ASSETS / "blockstates/light_gate.json", {"variants": {
+        f"facing={facing},powered={powered}": variant("light_gate_closed" if powered == "true" else "light_gate_open", y)
+        for facing, y in FACING_Y.items() for powered in ("false", "true")}})
+
+    face = {side: {"texture": "#brass"} for side in ("north", "east", "south", "west", "up", "down")}
+    write(ASSETS / "models/block/optical_sensor.json", {
+        "parent": "minecraft:block/block",
+        "textures": {"particle": "spectra:block/sensor_side", "brass": "spectra:block/brass",
+                     "side": "spectra:block/sensor_side", "top": "spectra:block/sensor_top",
+                     "eye": "spectra:block/sensor_eye_all"},
+        "elements": [
+            {"from": [0, 0, 0], "to": [16, 4, 16], "faces": {
+                "north": {"texture": "#side"}, "east": {"texture": "#side"}, "south": {"texture": "#side"},
+                "west": {"texture": "#side"}, "up": {"texture": "#top"}, "down": {"texture": "#brass"}}},
+            {"from": [3, 4, 3], "to": [13, 12, 13], "faces": dict(face, north={"texture": "#eye"})},
+        ]})
+    write(ASSETS / "blockstates/optical_sensor.json", {"variants": {
+        f"facing={facing},mode={mode}": variant(f"optical_sensor_{mode}", y)
+        for facing, y in FACING_Y.items() for mode in ("all", "infrared", "visible", "ultraviolet")}})
+
+
 def item_definitions():
     for block, model_name in ITEM_MODEL.items():
         write(ASSETS / "items" / f"{block}.json", {"model": {"type": "minecraft:model", "model": f"spectra:block/{model_name}"}})
@@ -266,6 +327,7 @@ def languages():
 
 def main():
     models_and_states()
+    directional()
     item_definitions()
     loot_tables()
     recipes()

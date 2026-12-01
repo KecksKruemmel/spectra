@@ -53,17 +53,21 @@ Adds intensity to every wavelength in the beam while it has redstone power. With
 
 ### Light Gate
 
-Lets the beam through while it has no redstone power and swallows it while it does.
+Lets the beam through while it has no redstone power and swallows it while it does. Like the amplifier it only works along the direction it faces (the way you looked when placing it); beams from other sides are absorbed.
+
+### Strong beams
+
+Beam intensity can climb above 15. Every powered amplifier adds 3, up to 24. From intensity 18 on (`effects.laserThreshold`) the block at the end of the beam cracks and breaks, the faster the stronger the beam and the softer the block. Obsidian, bedrock, optical blocks and everything in `#spectra:laser_proof` are safe, and so is anything harder than `effects.laserMaxHardness`. Redstone outputs and lamps stay capped at 15.
 
 ## Using the beam
 
 ### Optical Sensor
 
-Absorbs incoming beams and outputs a redstone signal equal to the received intensity. The sensor mode selects which part of the spectrum is measured: all wavelengths (strongest component), infrared, visible or ultraviolet.
+Place it with its eye facing the beam. It only takes light that hits its front. Absorbs incoming beams and outputs a redstone signal equal to the received intensity. The sensor mode selects which part of the spectrum is measured: all wavelengths (strongest component), infrared, visible or ultraviolet.
 
 ### Photon Lamp
 
-Gives off light equal to the visible intensity that reaches it.
+Place it facing the beam. It gives off light equal to the strongest part of the beam that reaches its front and takes the colour of that light: infrared glows red, visible light warm white, ultraviolet violet, mixtures in between. With the shader on, a lit lamp lights its surroundings in that colour.
 
 ### Grow Lamp
 
@@ -138,7 +142,7 @@ Clients receive beam geometry only when it changes. All beams are drawn in one b
 
 * Minecraft 1.21.11, 26.1 to 26.1.2, 26.2 and 26.3 with Fabric Loader 0.18.1 or newer and Fabric API. Pick the file that matches your Minecraft version.
 * Required on client and server.
-* Sodium and Iris: Spectra does not modify chunk rendering. Not tested together with either. Beams and the fallback overlay are submitted through Fabric's rendering events and a vanilla render type. The shader is a regular vanilla post effect.
+* Sodium and Iris: Spectra does not modify chunk rendering. Not tested together with either. The same shader also adds ambient occlusion, bloom and a light colour grade; each has its own setting. Beams and the fallback overlay are submitted through Fabric's rendering events and a vanilla render type. The shader is a regular vanilla post effect.
 * Modpacks can adjust beam behaviour with block tags: `spectra:beam_transparent`, `spectra:beam_opaque` and `spectra:light_growable`.
 
 ## License

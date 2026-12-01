@@ -1,52 +1,1684 @@
 {
   "variants": {
-    "level=0": {
+    "color=white,facing=north,level=0": {
       "model": "spectra:block/photon_lamp_off"
     },
-    "level=1": {
-      "model": "spectra:block/photon_lamp_dim"
+    "color=white,facing=north,level=1": {
+      "model": "spectra:block/photon_lamp_white_dim"
     },
-    "level=2": {
-      "model": "spectra:block/photon_lamp_dim"
+    "color=white,facing=north,level=2": {
+      "model": "spectra:block/photon_lamp_white_dim"
     },
-    "level=3": {
-      "model": "spectra:block/photon_lamp_dim"
+    "color=white,facing=north,level=3": {
+      "model": "spectra:block/photon_lamp_white_dim"
     },
-    "level=4": {
-      "model": "spectra:block/photon_lamp_dim"
+    "color=white,facing=north,level=4": {
+      "model": "spectra:block/photon_lamp_white_dim"
     },
-    "level=5": {
-      "model": "spectra:block/photon_lamp_dim"
+    "color=white,facing=north,level=5": {
+      "model": "spectra:block/photon_lamp_white_dim"
     },
-    "level=6": {
-      "model": "spectra:block/photon_lamp_dim"
+    "color=white,facing=north,level=6": {
+      "model": "spectra:block/photon_lamp_white_dim"
     },
-    "level=7": {
-      "model": "spectra:block/photon_lamp_dim"
+    "color=white,facing=north,level=7": {
+      "model": "spectra:block/photon_lamp_white_dim"
     },
-    "level=8": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=8": {
+      "model": "spectra:block/photon_lamp_white_bright"
     },
-    "level=9": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=9": {
+      "model": "spectra:block/photon_lamp_white_bright"
     },
-    "level=10": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=10": {
+      "model": "spectra:block/photon_lamp_white_bright"
     },
-    "level=11": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=11": {
+      "model": "spectra:block/photon_lamp_white_bright"
     },
-    "level=12": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=12": {
+      "model": "spectra:block/photon_lamp_white_bright"
     },
-    "level=13": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=13": {
+      "model": "spectra:block/photon_lamp_white_bright"
     },
-    "level=14": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=14": {
+      "model": "spectra:block/photon_lamp_white_bright"
     },
-    "level=15": {
-      "model": "spectra:block/photon_lamp_bright"
+    "color=white,facing=north,level=15": {
+      "model": "spectra:block/photon_lamp_white_bright"
+    },
+    "color=infrared,facing=north,level=0": {
+      "model": "spectra:block/photon_lamp_off"
+    },
+    "color=infrared,facing=north,level=1": {
+      "model": "spectra:block/photon_lamp_infrared_dim"
+    },
+    "color=infrared,facing=north,level=2": {
+      "model": "spectra:block/photon_lamp_infrared_dim"
+    },
+    "color=infrared,facing=north,level=3": {
+      "model": "spectra:block/photon_lamp_infrared_dim"
+    },
+    "color=infrared,facing=north,level=4": {
+      "model": "spectra:block/photon_lamp_infrared_dim"
+    },
+    "color=infrared,facing=north,level=5": {
+      "model": "spectra:block/photon_lamp_infrared_dim"
+    },
+    "color=infrared,facing=north,level=6": {
+      "model": "spectra:block/photon_lamp_infrared_dim"
+    },
+    "color=infrared,facing=north,level=7": {
+      "model": "spectra:block/photon_lamp_infrared_dim"
+    },
+    "color=infrared,facing=north,level=8": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=infrared,facing=north,level=9": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=infrared,facing=north,level=10": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=infrared,facing=north,level=11": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=infrared,facing=north,level=12": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=infrared,facing=north,level=13": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=infrared,facing=north,level=14": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=infrared,facing=north,level=15": {
+      "model": "spectra:block/photon_lamp_infrared_bright"
+    },
+    "color=visible,facing=north,level=0": {
+      "model": "spectra:block/photon_lamp_off"
+    },
+    "color=visible,facing=north,level=1": {
+      "model": "spectra:block/photon_lamp_visible_dim"
+    },
+    "color=visible,facing=north,level=2": {
+      "model": "spectra:block/photon_lamp_visible_dim"
+    },
+    "color=visible,facing=north,level=3": {
+      "model": "spectra:block/photon_lamp_visible_dim"
+    },
+    "color=visible,facing=north,level=4": {
+      "model": "spectra:block/photon_lamp_visible_dim"
+    },
+    "color=visible,facing=north,level=5": {
+      "model": "spectra:block/photon_lamp_visible_dim"
+    },
+    "color=visible,facing=north,level=6": {
+      "model": "spectra:block/photon_lamp_visible_dim"
+    },
+    "color=visible,facing=north,level=7": {
+      "model": "spectra:block/photon_lamp_visible_dim"
+    },
+    "color=visible,facing=north,level=8": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=visible,facing=north,level=9": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=visible,facing=north,level=10": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=visible,facing=north,level=11": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=visible,facing=north,level=12": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=visible,facing=north,level=13": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=visible,facing=north,level=14": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=visible,facing=north,level=15": {
+      "model": "spectra:block/photon_lamp_visible_bright"
+    },
+    "color=ultraviolet,facing=north,level=0": {
+      "model": "spectra:block/photon_lamp_off"
+    },
+    "color=ultraviolet,facing=north,level=1": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim"
+    },
+    "color=ultraviolet,facing=north,level=2": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim"
+    },
+    "color=ultraviolet,facing=north,level=3": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim"
+    },
+    "color=ultraviolet,facing=north,level=4": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim"
+    },
+    "color=ultraviolet,facing=north,level=5": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim"
+    },
+    "color=ultraviolet,facing=north,level=6": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim"
+    },
+    "color=ultraviolet,facing=north,level=7": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim"
+    },
+    "color=ultraviolet,facing=north,level=8": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=ultraviolet,facing=north,level=9": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=ultraviolet,facing=north,level=10": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=ultraviolet,facing=north,level=11": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=ultraviolet,facing=north,level=12": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=ultraviolet,facing=north,level=13": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=ultraviolet,facing=north,level=14": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=ultraviolet,facing=north,level=15": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright"
+    },
+    "color=warm,facing=north,level=0": {
+      "model": "spectra:block/photon_lamp_off"
+    },
+    "color=warm,facing=north,level=1": {
+      "model": "spectra:block/photon_lamp_warm_dim"
+    },
+    "color=warm,facing=north,level=2": {
+      "model": "spectra:block/photon_lamp_warm_dim"
+    },
+    "color=warm,facing=north,level=3": {
+      "model": "spectra:block/photon_lamp_warm_dim"
+    },
+    "color=warm,facing=north,level=4": {
+      "model": "spectra:block/photon_lamp_warm_dim"
+    },
+    "color=warm,facing=north,level=5": {
+      "model": "spectra:block/photon_lamp_warm_dim"
+    },
+    "color=warm,facing=north,level=6": {
+      "model": "spectra:block/photon_lamp_warm_dim"
+    },
+    "color=warm,facing=north,level=7": {
+      "model": "spectra:block/photon_lamp_warm_dim"
+    },
+    "color=warm,facing=north,level=8": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=warm,facing=north,level=9": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=warm,facing=north,level=10": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=warm,facing=north,level=11": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=warm,facing=north,level=12": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=warm,facing=north,level=13": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=warm,facing=north,level=14": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=warm,facing=north,level=15": {
+      "model": "spectra:block/photon_lamp_warm_bright"
+    },
+    "color=cold,facing=north,level=0": {
+      "model": "spectra:block/photon_lamp_off"
+    },
+    "color=cold,facing=north,level=1": {
+      "model": "spectra:block/photon_lamp_cold_dim"
+    },
+    "color=cold,facing=north,level=2": {
+      "model": "spectra:block/photon_lamp_cold_dim"
+    },
+    "color=cold,facing=north,level=3": {
+      "model": "spectra:block/photon_lamp_cold_dim"
+    },
+    "color=cold,facing=north,level=4": {
+      "model": "spectra:block/photon_lamp_cold_dim"
+    },
+    "color=cold,facing=north,level=5": {
+      "model": "spectra:block/photon_lamp_cold_dim"
+    },
+    "color=cold,facing=north,level=6": {
+      "model": "spectra:block/photon_lamp_cold_dim"
+    },
+    "color=cold,facing=north,level=7": {
+      "model": "spectra:block/photon_lamp_cold_dim"
+    },
+    "color=cold,facing=north,level=8": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=cold,facing=north,level=9": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=cold,facing=north,level=10": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=cold,facing=north,level=11": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=cold,facing=north,level=12": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=cold,facing=north,level=13": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=cold,facing=north,level=14": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=cold,facing=north,level=15": {
+      "model": "spectra:block/photon_lamp_cold_bright"
+    },
+    "color=magenta,facing=north,level=0": {
+      "model": "spectra:block/photon_lamp_off"
+    },
+    "color=magenta,facing=north,level=1": {
+      "model": "spectra:block/photon_lamp_magenta_dim"
+    },
+    "color=magenta,facing=north,level=2": {
+      "model": "spectra:block/photon_lamp_magenta_dim"
+    },
+    "color=magenta,facing=north,level=3": {
+      "model": "spectra:block/photon_lamp_magenta_dim"
+    },
+    "color=magenta,facing=north,level=4": {
+      "model": "spectra:block/photon_lamp_magenta_dim"
+    },
+    "color=magenta,facing=north,level=5": {
+      "model": "spectra:block/photon_lamp_magenta_dim"
+    },
+    "color=magenta,facing=north,level=6": {
+      "model": "spectra:block/photon_lamp_magenta_dim"
+    },
+    "color=magenta,facing=north,level=7": {
+      "model": "spectra:block/photon_lamp_magenta_dim"
+    },
+    "color=magenta,facing=north,level=8": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=magenta,facing=north,level=9": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=magenta,facing=north,level=10": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=magenta,facing=north,level=11": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=magenta,facing=north,level=12": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=magenta,facing=north,level=13": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=magenta,facing=north,level=14": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=magenta,facing=north,level=15": {
+      "model": "spectra:block/photon_lamp_magenta_bright"
+    },
+    "color=white,facing=east,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 90
+    },
+    "color=white,facing=east,level=1": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 90
+    },
+    "color=white,facing=east,level=2": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 90
+    },
+    "color=white,facing=east,level=3": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 90
+    },
+    "color=white,facing=east,level=4": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 90
+    },
+    "color=white,facing=east,level=5": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 90
+    },
+    "color=white,facing=east,level=6": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 90
+    },
+    "color=white,facing=east,level=7": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 90
+    },
+    "color=white,facing=east,level=8": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=white,facing=east,level=9": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=white,facing=east,level=10": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=white,facing=east,level=11": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=white,facing=east,level=12": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=white,facing=east,level=13": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=white,facing=east,level=14": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=white,facing=east,level=15": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=1": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=2": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=3": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=4": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=5": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=6": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=7": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=8": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=9": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=10": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=11": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=12": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=13": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=14": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=infrared,facing=east,level=15": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 90
+    },
+    "color=visible,facing=east,level=1": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 90
+    },
+    "color=visible,facing=east,level=2": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 90
+    },
+    "color=visible,facing=east,level=3": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 90
+    },
+    "color=visible,facing=east,level=4": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 90
+    },
+    "color=visible,facing=east,level=5": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 90
+    },
+    "color=visible,facing=east,level=6": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 90
+    },
+    "color=visible,facing=east,level=7": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 90
+    },
+    "color=visible,facing=east,level=8": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=9": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=10": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=11": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=12": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=13": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=14": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=visible,facing=east,level=15": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=1": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=2": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=3": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=4": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=5": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=6": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=7": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=8": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=9": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=10": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=11": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=12": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=13": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=14": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=ultraviolet,facing=east,level=15": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 90
+    },
+    "color=warm,facing=east,level=1": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 90
+    },
+    "color=warm,facing=east,level=2": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 90
+    },
+    "color=warm,facing=east,level=3": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 90
+    },
+    "color=warm,facing=east,level=4": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 90
+    },
+    "color=warm,facing=east,level=5": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 90
+    },
+    "color=warm,facing=east,level=6": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 90
+    },
+    "color=warm,facing=east,level=7": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 90
+    },
+    "color=warm,facing=east,level=8": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=9": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=10": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=11": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=12": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=13": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=14": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=warm,facing=east,level=15": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 90
+    },
+    "color=cold,facing=east,level=1": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 90
+    },
+    "color=cold,facing=east,level=2": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 90
+    },
+    "color=cold,facing=east,level=3": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 90
+    },
+    "color=cold,facing=east,level=4": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 90
+    },
+    "color=cold,facing=east,level=5": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 90
+    },
+    "color=cold,facing=east,level=6": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 90
+    },
+    "color=cold,facing=east,level=7": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 90
+    },
+    "color=cold,facing=east,level=8": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=9": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=10": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=11": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=12": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=13": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=14": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=cold,facing=east,level=15": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=1": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=2": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=3": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=4": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=5": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=6": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=7": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=8": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=9": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=10": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=11": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=12": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=13": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=14": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=magenta,facing=east,level=15": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 90
+    },
+    "color=white,facing=south,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 180
+    },
+    "color=white,facing=south,level=1": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 180
+    },
+    "color=white,facing=south,level=2": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 180
+    },
+    "color=white,facing=south,level=3": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 180
+    },
+    "color=white,facing=south,level=4": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 180
+    },
+    "color=white,facing=south,level=5": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 180
+    },
+    "color=white,facing=south,level=6": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 180
+    },
+    "color=white,facing=south,level=7": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 180
+    },
+    "color=white,facing=south,level=8": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=white,facing=south,level=9": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=white,facing=south,level=10": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=white,facing=south,level=11": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=white,facing=south,level=12": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=white,facing=south,level=13": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=white,facing=south,level=14": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=white,facing=south,level=15": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=1": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=2": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=3": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=4": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=5": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=6": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=7": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=8": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=9": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=10": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=11": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=12": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=13": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=14": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=infrared,facing=south,level=15": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 180
+    },
+    "color=visible,facing=south,level=1": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 180
+    },
+    "color=visible,facing=south,level=2": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 180
+    },
+    "color=visible,facing=south,level=3": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 180
+    },
+    "color=visible,facing=south,level=4": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 180
+    },
+    "color=visible,facing=south,level=5": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 180
+    },
+    "color=visible,facing=south,level=6": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 180
+    },
+    "color=visible,facing=south,level=7": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 180
+    },
+    "color=visible,facing=south,level=8": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=9": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=10": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=11": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=12": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=13": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=14": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=visible,facing=south,level=15": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=1": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=2": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=3": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=4": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=5": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=6": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=7": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=8": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=9": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=10": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=11": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=12": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=13": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=14": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=ultraviolet,facing=south,level=15": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 180
+    },
+    "color=warm,facing=south,level=1": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 180
+    },
+    "color=warm,facing=south,level=2": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 180
+    },
+    "color=warm,facing=south,level=3": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 180
+    },
+    "color=warm,facing=south,level=4": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 180
+    },
+    "color=warm,facing=south,level=5": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 180
+    },
+    "color=warm,facing=south,level=6": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 180
+    },
+    "color=warm,facing=south,level=7": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 180
+    },
+    "color=warm,facing=south,level=8": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=9": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=10": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=11": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=12": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=13": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=14": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=warm,facing=south,level=15": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 180
+    },
+    "color=cold,facing=south,level=1": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 180
+    },
+    "color=cold,facing=south,level=2": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 180
+    },
+    "color=cold,facing=south,level=3": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 180
+    },
+    "color=cold,facing=south,level=4": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 180
+    },
+    "color=cold,facing=south,level=5": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 180
+    },
+    "color=cold,facing=south,level=6": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 180
+    },
+    "color=cold,facing=south,level=7": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 180
+    },
+    "color=cold,facing=south,level=8": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=9": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=10": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=11": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=12": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=13": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=14": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=cold,facing=south,level=15": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=1": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=2": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=3": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=4": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=5": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=6": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=7": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=8": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=9": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=10": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=11": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=12": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=13": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=14": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=magenta,facing=south,level=15": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 180
+    },
+    "color=white,facing=west,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 270
+    },
+    "color=white,facing=west,level=1": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 270
+    },
+    "color=white,facing=west,level=2": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 270
+    },
+    "color=white,facing=west,level=3": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 270
+    },
+    "color=white,facing=west,level=4": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 270
+    },
+    "color=white,facing=west,level=5": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 270
+    },
+    "color=white,facing=west,level=6": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 270
+    },
+    "color=white,facing=west,level=7": {
+      "model": "spectra:block/photon_lamp_white_dim",
+      "y": 270
+    },
+    "color=white,facing=west,level=8": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=white,facing=west,level=9": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=white,facing=west,level=10": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=white,facing=west,level=11": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=white,facing=west,level=12": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=white,facing=west,level=13": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=white,facing=west,level=14": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=white,facing=west,level=15": {
+      "model": "spectra:block/photon_lamp_white_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=1": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=2": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=3": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=4": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=5": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=6": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=7": {
+      "model": "spectra:block/photon_lamp_infrared_dim",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=8": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=9": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=10": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=11": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=12": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=13": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=14": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=infrared,facing=west,level=15": {
+      "model": "spectra:block/photon_lamp_infrared_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 270
+    },
+    "color=visible,facing=west,level=1": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 270
+    },
+    "color=visible,facing=west,level=2": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 270
+    },
+    "color=visible,facing=west,level=3": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 270
+    },
+    "color=visible,facing=west,level=4": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 270
+    },
+    "color=visible,facing=west,level=5": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 270
+    },
+    "color=visible,facing=west,level=6": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 270
+    },
+    "color=visible,facing=west,level=7": {
+      "model": "spectra:block/photon_lamp_visible_dim",
+      "y": 270
+    },
+    "color=visible,facing=west,level=8": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=9": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=10": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=11": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=12": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=13": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=14": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=visible,facing=west,level=15": {
+      "model": "spectra:block/photon_lamp_visible_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=1": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=2": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=3": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=4": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=5": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=6": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=7": {
+      "model": "spectra:block/photon_lamp_ultraviolet_dim",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=8": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=9": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=10": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=11": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=12": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=13": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=14": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=ultraviolet,facing=west,level=15": {
+      "model": "spectra:block/photon_lamp_ultraviolet_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 270
+    },
+    "color=warm,facing=west,level=1": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 270
+    },
+    "color=warm,facing=west,level=2": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 270
+    },
+    "color=warm,facing=west,level=3": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 270
+    },
+    "color=warm,facing=west,level=4": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 270
+    },
+    "color=warm,facing=west,level=5": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 270
+    },
+    "color=warm,facing=west,level=6": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 270
+    },
+    "color=warm,facing=west,level=7": {
+      "model": "spectra:block/photon_lamp_warm_dim",
+      "y": 270
+    },
+    "color=warm,facing=west,level=8": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=9": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=10": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=11": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=12": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=13": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=14": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=warm,facing=west,level=15": {
+      "model": "spectra:block/photon_lamp_warm_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 270
+    },
+    "color=cold,facing=west,level=1": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 270
+    },
+    "color=cold,facing=west,level=2": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 270
+    },
+    "color=cold,facing=west,level=3": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 270
+    },
+    "color=cold,facing=west,level=4": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 270
+    },
+    "color=cold,facing=west,level=5": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 270
+    },
+    "color=cold,facing=west,level=6": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 270
+    },
+    "color=cold,facing=west,level=7": {
+      "model": "spectra:block/photon_lamp_cold_dim",
+      "y": 270
+    },
+    "color=cold,facing=west,level=8": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=9": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=10": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=11": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=12": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=13": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=14": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=cold,facing=west,level=15": {
+      "model": "spectra:block/photon_lamp_cold_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=0": {
+      "model": "spectra:block/photon_lamp_off",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=1": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=2": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=3": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=4": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=5": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=6": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=7": {
+      "model": "spectra:block/photon_lamp_magenta_dim",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=8": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=9": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=10": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=11": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=12": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=13": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=14": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
+    },
+    "color=magenta,facing=west,level=15": {
+      "model": "spectra:block/photon_lamp_magenta_bright",
+      "y": 270
     }
   }
 }

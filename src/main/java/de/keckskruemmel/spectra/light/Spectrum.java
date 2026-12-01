@@ -1,6 +1,8 @@
 package de.keckskruemmel.spectra.light;
 
 public record Spectrum(int infrared, int visible, int ultraviolet) {
+	public static final int MAX = 24;
+	public static final int REDSTONE_MAX = 15;
 	public static final Spectrum DARK = new Spectrum(0, 0, 0);
 
 	public Spectrum {
@@ -84,6 +86,6 @@ public record Spectrum(int infrared, int visible, int ultraviolet) {
 	}
 
 	private static int clamp(int value) {
-		return Math.max(0, Math.min(15, value));
+		return Math.max(0, Math.min(MAX, value));
 	}
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "spectra:block/photon_cold_dim",
+    "side": "spectra:block/brass",
+    "top": "spectra:block/brass"
+  }
+}

@@ -142,6 +142,25 @@ def lamps():
     frame((196, 128, 255, 255), "grow_lamp_on")
 
 
+LAMP_COLORS = {
+    "white": (255, 248, 240),
+    "infrared": (255, 74, 46),
+    "visible": (255, 233, 184),
+    "ultraviolet": (155, 92, 255),
+    "warm": (255, 156, 116),
+    "cold": (205, 166, 220),
+    "magenta": (205, 83, 152),
+}
+
+
+def lamp_colors():
+    for name, rgb in LAMP_COLORS.items():
+        dim = tuple(round(c * 0.62) for c in rgb) + (255,)
+        bright = tuple(min(255, round(c * 0.8 + 60)) for c in rgb) + (255,)
+        frame(dim, f"photon_{name}_dim")
+        frame(bright, f"photon_{name}_bright")
+
+
 def emitter_top():
     image = load("brass_plate")
     px = image.load()
@@ -244,6 +263,7 @@ def main():
     amplifier()
     gate()
     lamps()
+    lamp_colors()
     emitter_top()
     brass_nugget()
     prism_shard()

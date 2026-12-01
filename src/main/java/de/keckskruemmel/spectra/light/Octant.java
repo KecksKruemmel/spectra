@@ -30,6 +30,11 @@ public enum Octant {
 		return dz;
 	}
 
+	/** Positive when the beam travels in the direction of the given facing, negative when it travels against it. */
+	public int along(Direction facing) {
+		return dx * facing.getStepX() + dz * facing.getStepZ();
+	}
+
 	public boolean diagonal() {
 		return dx != 0 && dz != 0;
 	}

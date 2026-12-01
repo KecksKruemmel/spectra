@@ -1,6 +1,14 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "all": "spectra:block/gate_open"
+    "particle": "spectra:block/brass",
+    "front": "spectra:block/gate_open",
+    "side": "spectra:block/brass",
+    "north": "#front",
+    "south": "#front",
+    "east": "#side",
+    "west": "#side",
+    "up": "#side",
+    "down": "#side"
   }
 }

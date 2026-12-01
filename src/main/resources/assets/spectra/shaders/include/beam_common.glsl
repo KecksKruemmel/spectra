@@ -15,7 +15,7 @@ layout(std140) uniform BeamConfig {
     vec4 SegA[24];        // xyz start, w intensity
     vec4 SegB[24];        // xyz end
     vec4 SegColors[24];
-    vec4 Misc;        // x 1 when the depth buffer is reversed with a zero to one range
+    vec4 Misc;        // x 1 when the depth buffer is reversed with a zero to one range, y occlusion, z bloom, w grade
 };
 
 bool isSky(float depth) {

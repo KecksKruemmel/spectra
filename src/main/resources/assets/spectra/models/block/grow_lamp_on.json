@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/orientable",
   "textures": {
-    "all": "spectra:block/grow_lamp_on"
+    "front": "spectra:block/grow_lamp_on",
+    "side": "spectra:block/brass",
+    "top": "spectra:block/brass"
   }
 }

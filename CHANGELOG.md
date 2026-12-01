@@ -7,6 +7,9 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 ### Added
 
 * Beam light shader. A GPU post effect lights the surfaces around every beam end, with screen space shadows, colour bleeding from bounced light and a soft shaft of light around each beam. Five quality levels, gain, shadows and haze can be changed or switched off.
+* Scene effects in the same shader: ambient occlusion, bloom and a light colour grade with a vignette. Each can be turned down or off.
+* Lit photon lamps and grow lamps act as coloured light sources in the shader. A photon lamp takes its colour from the wavelengths that reach it (infrared red, visible warm white, ultraviolet violet, mixtures in between).
+* Amplified beams can destroy blocks. The beam intensity can now go above 15 (every powered amplifier adds 3, up to 24). From `effects.laserThreshold` (default 18) the block at the end of the beam cracks and breaks, faster the stronger the beam and the softer the block. Obstructions that are too hard (`effects.laserMaxHardness`), blocks in `#spectra:laser_proof` and optical blocks are not affected.
 * A CPU overlay with the same idea takes over when the shader is turned off or cannot load.
 * Spectral Emitter: a redstone powered light source. The signal strength sets the intensity, the wrench switches between white, infrared, visible and ultraviolet.
 * Beam Splitter: sends half of a beam straight on and half around the corner.
@@ -24,6 +27,8 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 
 ### Changed
 
+* Optical Sensor, Photon Lamp, Grow Lamp, Light Gate and Beam Amplifier have a facing now. Sensor and lamps only take light that hits their front, the gate and the amplifier only let light through along their direction and swallow it from any other side. Existing 1.0.0 sensors keep working but face north after the update.
+* Sensor redstone output and lamp light are still capped at 15 even when the beam is stronger.
 * The wrench handles the new blocks as well. Sneak and use switches the secondary setting (mode of the emitter, filter of the dichroic mirror).
 * Beam length, falloff, segment limit, prism and mirror losses, sunlight penalties and every world effect can be changed or switched off.
 * Build system: one source tree for all supported versions, see the README.

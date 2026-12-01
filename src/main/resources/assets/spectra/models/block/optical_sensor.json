@@ -4,7 +4,8 @@
     "particle": "spectra:block/sensor_side",
     "brass": "spectra:block/brass",
     "side": "spectra:block/sensor_side",
-    "top": "spectra:block/sensor_top"
+    "top": "spectra:block/sensor_top",
+    "eye": "spectra:block/sensor_eye_all"
   },
   "elements": [
     {
@@ -41,18 +42,18 @@
     },
     {
       "from": [
+        3,
         4,
-        4,
-        4
+        3
       ],
       "to": [
+        13,
         12,
-        7,
-        12
+        13
       ],
       "faces": {
         "north": {
-          "texture": "#brass"
+          "texture": "#eye"
         },
         "east": {
           "texture": "#brass"
@@ -64,13 +65,10 @@
           "texture": "#brass"
         },
         "up": {
-          "texture": "#eye",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
+          "texture": "#brass"
+        },
+        "down": {
+          "texture": "#brass"
         }
       }
     }

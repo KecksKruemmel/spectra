@@ -20,7 +20,7 @@ public enum SensorMode implements StringRepresentable {
 	}
 
 	public int signal(Spectrum spectrum) {
-		return wavelength == null ? spectrum.peak() : spectrum.get(wavelength);
+		return Math.min(Spectrum.REDSTONE_MAX, wavelength == null ? spectrum.peak() : spectrum.get(wavelength));
 	}
 
 	public SensorMode next(boolean reverse) {

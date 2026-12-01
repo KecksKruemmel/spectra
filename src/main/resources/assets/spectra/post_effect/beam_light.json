@@ -2,7 +2,9 @@
     "targets": {
         "light": {},
         "light_blur": {},
-        "swap": {}
+        "swap": {},
+        "bloom_a": {},
+        "bloom_b": {}
     },
     "passes": [
         {
@@ -131,28 +133,101 @@
         },
         {
             "vertex_shader": "minecraft:core/screenquad",
-            "fragment_shader": "minecraft:post/blit",
+            "fragment_shader": "spectra:post/beam_bright",
             "inputs": [
                 {
                     "sampler_name": "In",
                     "target": "swap"
+                },
+                {
+                    "sampler_name": "Depth",
+                    "target": "minecraft:main",
+                    "use_depth_buffer": true
                 }
             ],
+            "output": "bloom_a",
             "uniforms": {
-                "BlitConfig": [
+                "BeamConfig": [
                     {
-                        "name": "ColorModulate",
-                        "type": "vec4",
+                        "name": "Placeholder",
+                        "type": "float",
+                        "value": 0.0
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "spectra:post/beam_bloom_blur",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "bloom_a",
+                    "bilinear": true
+                }
+            ],
+            "output": "bloom_b",
+            "uniforms": {
+                "BlurConfig": [
+                    {
+                        "name": "BlurDir",
+                        "type": "vec2",
                         "value": [
                             1.0,
-                            1.0,
-                            1.0,
+                            0.0
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "spectra:post/beam_bloom_blur",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "bloom_b",
+                    "bilinear": true
+                }
+            ],
+            "output": "bloom_a",
+            "uniforms": {
+                "BlurConfig": [
+                    {
+                        "name": "BlurDir",
+                        "type": "vec2",
+                        "value": [
+                            0.0,
                             1.0
                         ]
                     }
                 ]
-            },
-            "output": "minecraft:main"
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "spectra:post/beam_final",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap"
+                },
+                {
+                    "sampler_name": "Bloom",
+                    "target": "bloom_a",
+                    "bilinear": true
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "BeamConfig": [
+                    {
+                        "name": "Placeholder",
+                        "type": "float",
+                        "value": 0.0
+                    }
+                ]
+            }
         }
     ]
 }

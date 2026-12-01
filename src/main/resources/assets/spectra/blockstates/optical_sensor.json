@@ -1,16 +1,64 @@
 {
   "variants": {
-    "mode=all": {
+    "facing=north,mode=all": {
       "model": "spectra:block/optical_sensor_all"
     },
-    "mode=infrared": {
+    "facing=north,mode=infrared": {
       "model": "spectra:block/optical_sensor_infrared"
     },
-    "mode=visible": {
+    "facing=north,mode=visible": {
       "model": "spectra:block/optical_sensor_visible"
     },
-    "mode=ultraviolet": {
+    "facing=north,mode=ultraviolet": {
       "model": "spectra:block/optical_sensor_ultraviolet"
+    },
+    "facing=east,mode=all": {
+      "model": "spectra:block/optical_sensor_all",
+      "y": 90
+    },
+    "facing=east,mode=infrared": {
+      "model": "spectra:block/optical_sensor_infrared",
+      "y": 90
+    },
+    "facing=east,mode=visible": {
+      "model": "spectra:block/optical_sensor_visible",
+      "y": 90
+    },
+    "facing=east,mode=ultraviolet": {
+      "model": "spectra:block/optical_sensor_ultraviolet",
+      "y": 90
+    },
+    "facing=south,mode=all": {
+      "model": "spectra:block/optical_sensor_all",
+      "y": 180
+    },
+    "facing=south,mode=infrared": {
+      "model": "spectra:block/optical_sensor_infrared",
+      "y": 180
+    },
+    "facing=south,mode=visible": {
+      "model": "spectra:block/optical_sensor_visible",
+      "y": 180
+    },
+    "facing=south,mode=ultraviolet": {
+      "model": "spectra:block/optical_sensor_ultraviolet",
+      "y": 180
+    },
+    "facing=west,mode=all": {
+      "model": "spectra:block/optical_sensor_all",
+      "y": 270
+    },
+    "facing=west,mode=infrared": {
+      "model": "spectra:block/optical_sensor_infrared",
+      "y": 270
+    },
+    "facing=west,mode=visible": {
+      "model": "spectra:block/optical_sensor_visible",
+      "y": 270
+    },
+    "facing=west,mode=ultraviolet": {
+      "model": "spectra:block/optical_sensor_ultraviolet",
+      "y": 270
     }
   }
 }

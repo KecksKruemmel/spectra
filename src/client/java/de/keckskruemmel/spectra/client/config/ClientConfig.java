@@ -21,6 +21,9 @@ public final class ClientConfig {
 	public static final ConfigEntry.Bool SHADER = FILE.add(new ConfigEntry.Bool("shader.enabled", true));
 	public static final ConfigEntry.Int SHADER_QUALITY = FILE.add(new ConfigEntry.Int("shader.quality", 3, 1, 5));
 	public static final ConfigEntry.Dec SHADER_GAIN = FILE.add(new ConfigEntry.Dec("shader.gain", 1.6, 0.0, 4.0));
+	public static final ConfigEntry.Dec SHADER_AO = FILE.add(new ConfigEntry.Dec("shader.ambientOcclusion", 0.6, 0.0, 2.0));
+	public static final ConfigEntry.Dec SHADER_BLOOM = FILE.add(new ConfigEntry.Dec("shader.bloom", 0.5, 0.0, 2.0));
+	public static final ConfigEntry.Dec SHADER_GRADE = FILE.add(new ConfigEntry.Dec("shader.colorGrade", 0.4, 0.0, 1.0));
 	public static final ConfigEntry.Bool SHADER_SHADOWS = FILE.add(new ConfigEntry.Bool("shader.shadows", true));
 	public static final ConfigEntry.Bool SHADER_HAZE = FILE.add(new ConfigEntry.Bool("shader.haze", true));
 	public static final ConfigEntry.Int SHADER_DEBUG = FILE.add(new ConfigEntry.Int("shader.debugView", 0, 0, 3));

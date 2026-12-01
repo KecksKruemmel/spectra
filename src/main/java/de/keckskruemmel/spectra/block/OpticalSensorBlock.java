@@ -7,8 +7,11 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -30,14 +33,15 @@ public class OpticalSensorBlock extends Block implements OpticalBlock, BeamRecei
 	//#endif
 	public static final EnumProperty<SensorMode> MODE = EnumProperty.create("mode", SensorMode.class);
 	public static final IntegerProperty POWER = BlockStateProperties.POWER;
+	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 	private static final VoxelShape SHAPE = Shapes.or(
 			Block.box(0, 0, 0, 16, 4, 16),
-			Block.box(4, 4, 4, 12, 7, 12)
+			Block.box(3, 4, 3, 13, 12, 13)
 	);
 
 	public OpticalSensorBlock(Properties properties) {
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(MODE, SensorMode.ALL).setValue(POWER, 0));
+		registerDefaultState(stateDefinition.any().setValue(MODE, SensorMode.ALL).setValue(POWER, 0).setValue(FACING, Direction.NORTH));
 	}
 
 	//#if legacy
@@ -49,7 +53,22 @@ public class OpticalSensorBlock extends Block implements OpticalBlock, BeamRecei
 	//#endif
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(MODE, POWER);
+		builder.add(MODE, POWER, FACING);
+	}
+
+	@Override
+	public BlockState getStateForPlacement(BlockPlaceContext context) {
+		return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+	}
+
+	@Override
+	protected BlockState rotate(BlockState state, Rotation rotation) {
+		return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+	}
+
+	@Override
+	protected BlockState mirror(BlockState state, Mirror mirror) {
+		return state.rotate(mirror.getRotation(state.getValue(FACING)));
 	}
 
 	@Override
@@ -69,7 +88,7 @@ public class OpticalSensorBlock extends Block implements OpticalBlock, BeamRecei
 
 	@Override
 	public void interact(BlockState state, Octant incoming, Spectrum spectrum, BeamSink sink) {
-		sink.absorb(spectrum);
+		sink.absorb(incoming.along(state.getValue(FACING)) < 0 ? spectrum : Spectrum.DARK);
 	}
 
 	@Override

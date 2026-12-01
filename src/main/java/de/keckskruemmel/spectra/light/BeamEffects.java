@@ -2,7 +2,11 @@ package de.keckskruemmel.spectra.light;
 
 import java.util.Collection;
 
+import it.unimi.dsi.fastutil.longs.Long2FloatMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import it.unimi.dsi.fastutil.longs.LongIterator;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -30,8 +34,9 @@ final class BeamEffects {
 	private BeamEffects() {
 	}
 
-	static void apply(ServerLevel level, Collection<LightNetworkManager.Emitter> emitters) {
+	static void apply(ServerLevel level, Collection<LightNetworkManager.Emitter> emitters, Long2FloatMap damage) {
 		RandomSource random = level.getRandom();
+		LongSet burning = new LongOpenHashSet();
 		for (LightNetworkManager.Emitter emitter : emitters) {
 			BeamTrace trace = emitter.trace;
 			if (trace == null) {
@@ -49,7 +54,46 @@ final class BeamEffects {
 				BlockPos pos = BlockPos.of(hit.getLongKey());
 				if (level.isLoaded(pos)) {
 					strike(level, pos, hit.getValue(), random);
+					if (SpectraConfig.LASER_BREAK.get() && burn(level, pos, hit.getValue().peak(), damage)) {
+						burning.add(hit.getLongKey());
+					}
 				}
+			}
+		}
+		cool(level, damage, burning);
+	}
+
+	private static boolean burn(ServerLevel level, BlockPos pos, int peak, Long2FloatMap damage) {
+		int excess = peak - SpectraConfig.LASER_THRESHOLD.get() + 1;
+		BlockState state = level.getBlockState(pos);
+		float hardness = state.getDestroySpeed(level, pos);
+		if (excess <= 0 || hardness < 0 || hardness > SpectraConfig.LASER_MAX_HARDNESS.get() || state.getBlock() instanceof OpticalBlock || state.is(SpectraTags.LASER_PROOF)) {
+			return false;
+		}
+		long key = pos.asLong();
+		float progress = damage.get(key) + excess / (hardness * 2.0F + 1.0F);
+		if (progress >= 1.0F) {
+			damage.remove(key);
+			level.destroyBlockProgress(pos.hashCode(), pos, -1);
+			level.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 14, 0.3, 0.3, 0.3, 0.04);
+			level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7F, 0.6F);
+			level.destroyBlock(pos, true);
+			return false;
+		}
+		damage.put(key, progress);
+		level.destroyBlockProgress(pos.hashCode(), pos, (int) (progress * 10.0F));
+		level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 2, 0.3, 0.3, 0.3, 0.01);
+		return true;
+	}
+
+	private static void cool(ServerLevel level, Long2FloatMap damage, LongSet burning) {
+		LongIterator iterator = damage.keySet().iterator();
+		while (iterator.hasNext()) {
+			long key = iterator.nextLong();
+			if (!burning.contains(key)) {
+				BlockPos pos = BlockPos.of(key);
+				level.destroyBlockProgress(pos.hashCode(), pos, -1);
+				iterator.remove();
 			}
 		}
 	}

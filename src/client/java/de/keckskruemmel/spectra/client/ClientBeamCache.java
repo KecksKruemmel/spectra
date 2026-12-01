@@ -8,6 +8,7 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongSet;
 
 import de.keckskruemmel.spectra.client.light.BounceLighting;
+import de.keckskruemmel.spectra.client.shader.LampScanner;
 import de.keckskruemmel.spectra.network.BeamUpdatePayload;
 
 public final class ClientBeamCache {
@@ -36,6 +37,7 @@ public final class ClientBeamCache {
 	}
 
 	public static void clear() {
+		LampScanner.clear();
 		BEAMS.clear();
 		BounceLighting.clear();
 	}

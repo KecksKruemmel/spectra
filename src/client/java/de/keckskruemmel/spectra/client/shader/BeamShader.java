@@ -96,8 +96,12 @@ public final class BeamShader {
 		missingFrames = 0;
 	}
 
+	private static boolean sceneEffects() {
+		return ClientConfig.SHADER_AO.get() > 0.0 || ClientConfig.SHADER_BLOOM.get() > 0.0 || ClientConfig.SHADER_GRADE.get() > 0.0;
+	}
+
 	public static boolean wanted() {
-		return ClientConfig.SHADER.get() && !failed && !ClientBeamCache.beams().isEmpty();
+		return ClientConfig.SHADER.get() && !failed && (!ClientBeamCache.beams().isEmpty() || !LampScanner.lamps().isEmpty() || sceneEffects());
 	}
 
 	//#if mc<26.3
@@ -149,19 +153,12 @@ public final class BeamShader {
 				}
 			}
 		}
-		hits.sort(Comparator.comparingDouble(s -> distanceSq(s.x2(), s.y2(), s.z2(), camera)));
 		lines.sort(Comparator.comparingDouble(s -> distanceSq((s.x1() + s.x2()) / 2, s.y1(), (s.z1() + s.z2()) / 2, camera)));
-		int spots = Math.min(MAX_SPOTS, hits.size());
 		int segments = ClientConfig.SHADER_HAZE.get() ? Math.min(MAX_SEGMENTS, lines.size()) : 0;
 
-		data.position(256);
-		data.putFloat(spots).putFloat(quality.bounceRays()).putFloat(segments).putFloat(ClientConfig.SHADER_GAIN.getF());
-		data.putFloat(quality.bounceSteps()).putFloat(ClientConfig.SHADER_SHADOWS.get() ? quality.shadowSteps() : 0)
-				.putFloat(quality.range()).putFloat(ClientConfig.SHADER_DEBUG.get());
-
-		float[][] spotData = new float[MAX_SPOTS][12];
-		for (int i = 0; i < spots; i++) {
-			Segment s = hits.get(i);
+		// Each spot: x, y, z, intensity, normal x, normal y, normal z, unused, r, g, b, unused. A zero normal lights in all directions.
+		List<float[]> candidates = new ArrayList<>();
+		for (Segment s : hits) {
 			float dx = s.x2() - s.x1();
 			float dz = s.z2() - s.z1();
 			float nx = 0;
@@ -172,16 +169,25 @@ public final class BeamShader {
 				nz = dz > 0 ? -1 : 1;
 			}
 			float[] rgb = rgb(s.color());
-			float[] d = spotData[i];
-			d[0] = (float) (s.x2() - camera.x) + nx * 0.1F;
-			d[1] = (float) (s.y2() - camera.y);
-			d[2] = (float) (s.z2() - camera.z) + nz * 0.1F;
-			d[3] = s.intensity() / 15.0F * 3.0F;
-			d[4] = nx;
-			d[6] = nz;
-			d[8] = rgb[0];
-			d[9] = rgb[1];
-			d[10] = rgb[2];
+			candidates.add(new float[] {(float) (s.x2() - camera.x) + nx * 0.1F, (float) (s.y2() - camera.y), (float) (s.z2() - camera.z) + nz * 0.1F,
+					s.intensity() / 15.0F * 3.0F, nx, 0, nz, 0, rgb[0], rgb[1], rgb[2], 0});
+		}
+		for (LampScanner.Lamp lamp : LampScanner.lamps()) {
+			float[] rgb = rgb(lamp.rgb());
+			candidates.add(new float[] {(float) (lamp.x() - camera.x), (float) (lamp.y() - camera.y), (float) (lamp.z() - camera.z),
+					lamp.intensity(), 0, 0, 0, 0, rgb[0], rgb[1], rgb[2], 0});
+		}
+		candidates.sort(Comparator.comparingDouble(d -> d[0] * d[0] + d[1] * d[1] + d[2] * d[2]));
+		int spots = Math.min(MAX_SPOTS, candidates.size());
+
+		data.position(256);
+		data.putFloat(spots).putFloat(spots == 0 ? 0 : quality.bounceRays()).putFloat(segments).putFloat(ClientConfig.SHADER_GAIN.getF());
+		data.putFloat(quality.bounceSteps()).putFloat(ClientConfig.SHADER_SHADOWS.get() ? quality.shadowSteps() : 0)
+				.putFloat(quality.range()).putFloat(ClientConfig.SHADER_DEBUG.get());
+
+		float[][] spotData = new float[MAX_SPOTS][12];
+		for (int i = 0; i < spots; i++) {
+			spotData[i] = candidates.get(i);
 		}
 		for (int i = 0; i < MAX_SPOTS; i++) {
 			data.putFloat(spotData[i][0]).putFloat(spotData[i][1]).putFloat(spotData[i][2]).putFloat(spotData[i][3]);
@@ -218,9 +224,9 @@ public final class BeamShader {
 			}
 		}
 		//#if modern
-		data.putFloat(1.0F).putFloat(0).putFloat(0).putFloat(0);
+		data.putFloat(1.0F).putFloat(ClientConfig.SHADER_AO.getF()).putFloat(ClientConfig.SHADER_BLOOM.getF()).putFloat(ClientConfig.SHADER_GRADE.getF());
 		//#else
-		data.putFloat(0.0F).putFloat(0).putFloat(0).putFloat(0);
+		data.putFloat(0.0F).putFloat(ClientConfig.SHADER_AO.getF()).putFloat(ClientConfig.SHADER_BLOOM.getF()).putFloat(ClientConfig.SHADER_GRADE.getF());
 		//#endif
 		data.position(0).limit(BUFFER_SIZE);
 		return RenderSystem.getDevice().createBuffer(() -> "Spectra beam config", GpuBuffer.USAGE_UNIFORM, data);

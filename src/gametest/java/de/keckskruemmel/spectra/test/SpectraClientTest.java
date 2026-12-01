@@ -75,6 +75,15 @@ public class SpectraClientTest implements FabricClientGameTest {
 		server.runCommand("setblock 0 99 30 minecraft:redstone_block");
 		context.waitTicks(40);
 		expectLamp(context, server, 15, "emitter works again when powered");
+		context.waitTicks(100);
+		boolean stoneLeft = server.computeOnServer(minecraft -> !minecraft.overworld().getBlockState(new BlockPos(6, 100, 34)).isAir());
+		if (stoneLeft) {
+			throw new AssertionError("amplified beam did not break the stone block");
+		}
+		boolean control = server.computeOnServer(minecraft -> !minecraft.overworld().getBlockState(new BlockPos(6, 100, 36)).isAir());
+		if (!control) {
+			throw new AssertionError("block outside the beam disappeared");
+		}
 	}
 
 	private static void expectLamp(ClientGameTestContext context, TestServerContext server, int expected, String what) {
@@ -140,8 +149,14 @@ public class SpectraClientTest implements FabricClientGameTest {
 				"setblock 12 100 22 spectra:solar_collector",
 				"setblock 0 100 30 spectra:spectral_emitter[facing=east,mode=white]",
 				"setblock 0 99 30 minecraft:redstone_block",
-				"setblock 3 100 30 spectra:light_gate",
-				"setblock 6 100 30 spectra:photon_lamp",
+				"setblock 3 100 30 spectra:light_gate[facing=east]",
+				"setblock 6 100 30 spectra:photon_lamp[facing=west]",
+				"setblock 0 100 34 spectra:spectral_emitter[facing=east,mode=white]",
+				"setblock 0 99 34 minecraft:redstone_block",
+				"setblock 2 100 34 spectra:beam_amplifier[facing=east]",
+				"setblock 2 101 34 minecraft:redstone_block",
+				"setblock 6 100 34 minecraft:stone",
+				"setblock 6 100 36 minecraft:stone",
 		};
 		for (String command : commands) {
 			server.runCommand(command);

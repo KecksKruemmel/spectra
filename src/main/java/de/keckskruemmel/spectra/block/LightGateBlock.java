@@ -28,7 +28,7 @@ public class LightGateBlock extends RedstoneOpticalBlock {
 	//#endif
 	@Override
 	public void interact(BlockState state, Octant incoming, Spectrum spectrum, BeamSink sink) {
-		if (state.getValue(POWERED)) {
+		if (!passes(state, incoming) || state.getValue(POWERED)) {
 			sink.absorb(spectrum);
 		} else {
 			sink.emit(incoming, spectrum, false);

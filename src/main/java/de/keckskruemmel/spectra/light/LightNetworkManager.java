@@ -5,6 +5,8 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
+import it.unimi.dsi.fastutil.longs.Long2FloatMap;
+import it.unimi.dsi.fastutil.longs.Long2FloatOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
@@ -33,6 +35,7 @@ public final class LightNetworkManager {
 	private final LongSet dirty = new LongOpenHashSet();
 	private final LongList removed = new LongArrayList();
 	private final Long2ObjectMap<Spectrum> receiverInput = new Long2ObjectOpenHashMap<>();
+	private final Long2FloatMap damage = new Long2FloatOpenHashMap();
 	private long ticks;
 
 	static final class Emitter {
@@ -146,7 +149,7 @@ public final class LightNetworkManager {
 			rebuild();
 		}
 		if (SpectraConfig.EFFECTS.get() && ticks % SpectraConfig.EFFECT_INTERVAL.get() == 0 && !emitters.isEmpty()) {
-			BeamEffects.apply(level, emitters.values());
+			BeamEffects.apply(level, emitters.values(), damage);
 		}
 	}
 

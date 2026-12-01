@@ -9,6 +9,7 @@ import de.keckskruemmel.spectra.Spectra;
 public final class SpectraTags {
 	public static final TagKey<Block> BEAM_TRANSPARENT = block("beam_transparent");
 	public static final TagKey<Block> BEAM_OPAQUE = block("beam_opaque");
+	public static final TagKey<Block> LASER_PROOF = block("laser_proof");
 	public static final TagKey<Block> LIGHT_GROWABLE = block("light_growable");
 
 	private SpectraTags() {

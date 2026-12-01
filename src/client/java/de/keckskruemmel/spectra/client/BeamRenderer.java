@@ -29,6 +29,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import de.keckskruemmel.spectra.client.config.ClientConfig;
 import de.keckskruemmel.spectra.client.light.BounceLighting;
 import de.keckskruemmel.spectra.client.shader.BeamShader;
+import de.keckskruemmel.spectra.client.shader.LampScanner;
 import de.keckskruemmel.spectra.network.BeamUpdatePayload.Segment;
 
 public final class BeamRenderer {
@@ -95,12 +96,14 @@ public final class BeamRenderer {
 				if (distanceSq(segment, camera.x, camera.y, camera.z) > reachSq) {
 					continue;
 				}
-				float strength = (0.35F + 0.65F * segment.intensity() / 15.0F) * brightness;
-				layer(buffer, pose, segment, core, argb(strength * 0.9F, lighten(segment.color(), 0.6F)));
+				float over = Math.max(0, segment.intensity() - 15) / 9.0F;
+				float strength = (0.35F + 0.65F * Math.min(segment.intensity(), 15) / 15.0F + over * 0.5F) * brightness;
+				float width = core * (1.0F + over * 1.5F);
+				layer(buffer, pose, segment, width, argb(Math.min(1.0F, strength * 0.9F), lighten(segment.color(), 0.6F)));
 				if (glow) {
-					layer(buffer, pose, segment, core * GLOW_RATIO, argb(strength * 0.32F * pulse, segment.color()));
+					layer(buffer, pose, segment, width * GLOW_RATIO, argb(strength * 0.32F * pulse, segment.color()));
 					if (haze > 0.0F) {
-						layer(buffer, pose, segment, core * HAZE_RATIO, argb(strength * 0.1F * haze, segment.color()));
+						layer(buffer, pose, segment, width * HAZE_RATIO, argb(strength * 0.1F * haze, segment.color()));
 					}
 				}
 			}
@@ -165,6 +168,7 @@ public final class BeamRenderer {
 			return;
 		}
 		BounceLighting.tick(level);
+		LampScanner.tick(level, client.player.blockPosition());
 		if (!ClientConfig.PARTICLES.get() || level.getGameTime() % ClientConfig.PARTICLE_INTERVAL.get() != 0) {
 			return;
 		}

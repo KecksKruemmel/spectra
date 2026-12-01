@@ -42,6 +42,33 @@ vec3 beamHaze(vec3 rayDir, float maxDistance) {
     return sum;
 }
 
+// Darkens corners and creases by checking how much geometry sits in front of nearby samples.
+float ambientOcclusion(vec3 viewPos, vec2 pixel) {
+    float strength = Misc.y;
+    if (strength <= 0.0) {
+        return 1.0;
+    }
+    float occluded = 0.0;
+    float radius = 0.7;
+    for (int i = 0; i < 8; i++) {
+        float angle = (float(i) + fract(52.9829189 * fract(dot(pixel, vec2(0.06711056, 0.00583715))))) * 0.785398 * 3.0;
+        vec3 offset = vec3(cos(angle), sin(angle), 0.0) * radius * (0.35 + 0.65 * float(i + 1) / 8.0);
+        vec2 uv;
+        if (!project(viewPos + offset, uv)) {
+            continue;
+        }
+        float sampleDepth = texture(DepthSampler, uv).r;
+        if (isSky(sampleDepth)) {
+            continue;
+        }
+        float gap = (-viewPos.z) - (-viewFromDepth(uv, sampleDepth).z) - offset.z;
+        if (gap > 0.04 && gap < radius) {
+            occluded += 1.0 - gap / radius;
+        }
+    }
+    return 1.0 - strength * occluded / 8.0;
+}
+
 void main() {
     vec4 scene = texture(InSampler, texCoord);
     float depth = texture(DepthSampler, texCoord).r;
@@ -62,5 +89,6 @@ void main() {
     vec3 albedo = clamp(scene.rgb * 2.0, 0.05, 1.0);
     vec3 light = texture(LightSampler, texCoord).rgb * 4.0;
     vec3 haze = Params.z > 0.5 ? beamHaze(rayDir, surfaceDistance) : vec3(0.0);
-    fragColor = vec4(scene.rgb + albedo * light + haze, 1.0);
+    float ao = sky ? 1.0 : ambientOcclusion(viewFromDepth(texCoord, depth), gl_FragCoord.xy);
+    fragColor = vec4(scene.rgb * ao + albedo * light + haze, 1.0);
 }

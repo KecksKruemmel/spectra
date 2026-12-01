@@ -21,7 +21,12 @@ float noise(vec2 p) {
     return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
 }
 
-// Light that reaches a point from every beam spot, without any occlusion test.
+float spotEmission(int i, vec3 dirToLight) {
+    vec3 n = SpotNormals[i].xyz;
+    return dot(n, n) < 0.1 ? 1.0 : max(dot(n, -dirToLight), 0.0);
+}
+
+// Light that reaches a point from every spot, without any occlusion test.
 vec3 spotLight(vec3 pos, vec3 normal, float maxRange) {
     vec3 sum = vec3(0.0);
     int count = int(Params.x);
@@ -33,7 +38,7 @@ vec3 spotLight(vec3 pos, vec3 normal, float maxRange) {
         }
         vec3 dir = toLight / dist;
         float lambert = max(dot(normal, dir), 0.0);
-        float emit = max(dot(SpotNormals[i].xyz, -dir), 0.0);
+        float emit = spotEmission(i, dir);
         float falloff = 1.0 / (1.0 + 0.16 * dist * dist);
         sum += SpotColors[i].rgb * Spots[i].w * lambert * emit * falloff;
     }
@@ -41,10 +46,14 @@ vec3 spotLight(vec3 pos, vec3 normal, float maxRange) {
 }
 
 // Walks from the surface towards a light in view space and checks the depth buffer on the way.
-float visibility(vec3 fromView, vec3 toView, float jitter) {
+// Spots without a facing (lamps) sit inside a block, so the last stretch of the ray is not tested.
+float visibility(vec3 fromView, vec3 toView, float jitter, float lightDistance, float margin) {
     int steps = int(Quality.y);
     for (int s = 1; s <= steps; s++) {
         float t = (float(s) - jitter) / float(steps + 1);
+        if ((1.0 - t) * lightDistance < margin) {
+            break;
+        }
         vec3 p = mix(fromView, toView, t);
         vec2 uv;
         if (!project(p, uv)) {
@@ -75,12 +84,13 @@ vec3 directLight(vec3 pos, vec3 normal, vec3 viewPos, float jitter) {
         }
         vec3 dir = toLight / dist;
         float lambert = max(dot(normal, dir), 0.0);
-        float emit = max(dot(SpotNormals[i].xyz, -dir), 0.0);
+        float emit = spotEmission(i, dir);
         if (lambert * emit <= 0.0) {
             continue;
         }
         float falloff = 1.0 / (1.0 + 0.16 * dist * dist);
-        float seen = visibility(origin, worldToView(Spots[i].xyz), jitter);
+        float margin = dot(SpotNormals[i].xyz, SpotNormals[i].xyz) < 0.1 ? 0.95 : 0.0;
+        float seen = visibility(origin, worldToView(Spots[i].xyz), jitter, dist, margin);
         sum += SpotColors[i].rgb * Spots[i].w * lambert * emit * falloff * seen;
     }
     return sum;
