@@ -17,6 +17,8 @@ layout(std140) uniform BeamConfig {
     vec4 SegColors[24];
     vec4 Gi;          // x rays, y strength, z range in blocks, w steps
     vec4 Misc;        // x 1 when the depth buffer is reversed with a zero to one range, y occlusion, z bloom, w grade
+    mat4 PrevViewProj;  // previous frame: projection * view rotation
+    vec4 CamDelta;      // xyz camera movement since the previous frame, w 1 when history must be dropped
 };
 
 bool isSky(float depth) {

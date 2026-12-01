@@ -80,6 +80,15 @@ public class SpectraClientTest implements FabricClientGameTest {
 		if (stoneLeft) {
 			throw new AssertionError("amplified beam did not break the stone block");
 		}
+		boolean weakStoneLeft = server.computeOnServer(minecraft -> !minecraft.overworld().getBlockState(new BlockPos(6, 100, 38)).isAir());
+		if (!weakStoneLeft) {
+			throw new AssertionError("a single amplifier is too weak to cut stone");
+		}
+		boolean pigUnhurt = server.computeOnServer(minecraft -> minecraft.overworld().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+				new net.minecraft.world.phys.AABB(4, 99, 33, 7, 102, 36)).stream().anyMatch(pig -> net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(pig.getType()).getPath().equals("pig") && pig.getHealth() >= 20.0F));
+		if (pigUnhurt) {
+			throw new AssertionError("a tier 3 beam did not hurt the pig");
+		}
 		boolean control = server.computeOnServer(minecraft -> !minecraft.overworld().getBlockState(new BlockPos(6, 100, 36)).isAir());
 		if (!control) {
 			throw new AssertionError("block outside the beam disappeared");
@@ -155,7 +164,15 @@ public class SpectraClientTest implements FabricClientGameTest {
 				"setblock 0 99 34 minecraft:redstone_block",
 				"setblock 2 100 34 spectra:beam_amplifier[facing=east]",
 				"setblock 2 101 34 minecraft:redstone_block",
+				"setblock 4 100 34 spectra:beam_amplifier[facing=east]",
+				"setblock 4 101 34 minecraft:redstone_block",
+				"summon minecraft:pig 5.5 100 34.5 {NoAI:1b,Health:20f}",
 				"setblock 6 100 34 minecraft:stone",
+				"setblock 0 100 38 spectra:spectral_emitter[facing=east,mode=white]",
+				"setblock 0 99 38 minecraft:redstone_block",
+				"setblock 2 100 38 spectra:beam_amplifier[facing=east]",
+				"setblock 2 101 38 minecraft:redstone_block",
+				"setblock 6 100 38 minecraft:stone",
 				"setblock 6 100 36 minecraft:stone",
 		};
 		for (String command : commands) {

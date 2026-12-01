@@ -35,7 +35,7 @@ void main() {
         if (i == 0) {
             continue;
         }
-        vec2 uv = texCoord + step * float(i) * 2.4;
+        vec2 uv = texCoord + step * float(i) * 1.5;
         float d = texture(DepthSampler, uv).r;
         if (isSky(d)) {
             continue;

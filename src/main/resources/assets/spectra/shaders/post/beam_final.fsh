@@ -14,6 +14,8 @@ layout(location = 0) out vec4 fragColor;
 void main() {
     vec3 color = texture(InSampler, texCoord).rgb;
     color += texture(BloomSampler, texCoord).rgb * Misc.z * 1.4;
+    // soft shoulder so strong light rolls off instead of clipping
+    color = color / (1.0 + max(color - 0.8, 0.0) * 0.55);
 
     float grade = Misc.w;
     float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));

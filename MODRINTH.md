@@ -57,7 +57,18 @@ Lets the beam through while it has no redstone power and swallows it while it do
 
 ### Strong beams
 
-Beam intensity can climb above 15. Every powered amplifier adds 3, up to 24. From intensity 18 on (`effects.laserThreshold`) the block at the end of the beam cracks and breaks, the faster the stronger the beam and the softer the block. Obsidian, bedrock, optical blocks and everything in `#spectra:laser_proof` are safe, and so is anything harder than `effects.laserMaxHardness`. Redstone outputs and lamps stay capped at 15.
+Beam intensity can climb above 15. Every powered amplifier adds 3, up to 24, so the stages are climbed one amplifier at a time.
+
+| Intensity | Stage | What it does |
+|---|---|---|
+| up to 15 | 0 | Nothing. This is every beam without an amplifier. |
+| 16 and 17 | 1 | Warm, still harmless. |
+| 18 and 19 | 2 | Cuts soft blocks (wool, leaves, dirt, hardness up to 0.8) and hurts living things a little. |
+| 20 and 21 | 3 | Cuts wood, sand and stone slowly. Sets what it hits on fire if the beam contains infrared. |
+| 22 and 23 | 4 | Cuts stone and ores, hurts properly. |
+| 24 | 5 | Cuts almost everything up to hardness 10. |
+
+Infrared (red) cuts and burns fastest, ultraviolet does the most damage to living things, visible light sits in between. Obsidian, bedrock, optical blocks and everything in `#spectra:laser_proof` are never cut. Redstone outputs and lamps stay capped at 15. `effects.laserBreaksBlocks`, `effects.laserHurtsEntities`, `effects.laserDamageScale`, `effects.laserThreshold` and `effects.laserMaxHardness` change all of this.
 
 ## Using the beam
 
@@ -112,7 +123,7 @@ The heating rate of a furnace scales with the infrared intensity. At intensity 1
 
 Beams that end on a surface light up their surroundings, and the light bounces on from there. Spectra does this with its own GPU effect, no shader pack needed.
 
-After the world is drawn, a post processing shader rebuilds the position and orientation of every visible surface from the depth buffer. Every spot where a beam ends acts as a light that faces away from its wall. The shader lights the surfaces around it with distance and angle falloff and checks for shadows with rays marched through the depth buffer. From every surface, more rays leave in random directions and gather the light that other visible surfaces received, so a red wall tints the floor next to it red while a stone floor stays grey. The result is blurred along edges to hide the noise, and each beam gets a soft shaft of light around it.
+After the world is drawn, a post processing shader rebuilds the position and orientation of every visible surface from the depth buffer. Every spot where a beam ends acts as a light that faces away from its wall. The shader lights the surfaces around it with distance and angle falloff and checks for shadows with rays marched through the depth buffer. From every surface, more rays leave in random directions and gather the light that other visible surfaces received, so a red wall tints the floor next to it red while a stone floor stays grey. The light buffer is accumulated over several frames (every pixel is reprojected into the previous frame, the history is clamped to the neighbourhood so nothing smears) and then blurred along edges, which is what keeps a handful of rays per pixel from looking grainy. Each beam gets a soft shaft of light around it, and a gentle shoulder keeps strong light from clipping.
 
 Everything the effect knows comes from the screen, so light that bounces off something outside the picture is missing, and shadows from things that are not on screen are ignored. It is a visual effect only: it does not change light levels, mob spawning or anything else in the world.
 

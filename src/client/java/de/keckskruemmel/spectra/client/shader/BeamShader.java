@@ -40,12 +40,14 @@ public final class BeamShader {
 	private static final String BLOCK = "BeamConfig";
 	private static final int MAX_SPOTS = 16;
 	private static final int MAX_SEGMENTS = 24;
-	private static final int BUFFER_SIZE = 4 * 64 + 2 * 16 + 3 * MAX_SPOTS * 16 + 3 * MAX_SEGMENTS * 16 + 32;
+	private static final int BUFFER_SIZE = 4 * 64 + 2 * 16 + 3 * MAX_SPOTS * 16 + 3 * MAX_SEGMENTS * 16 + 32 + 80;
 
 	private static GpuBuffer current;
 	private static boolean failed;
 	private static int missingFrames;
 	private static boolean active;
+	private static Matrix4f previousViewProjection;
+	private static Vec3 previousCamera;
 
 	private record Quality(int bounceRays, int bounceSteps, int shadowSteps, float range, int giRays, int giSteps, float giRange) {
 	}
@@ -230,6 +232,15 @@ public final class BeamShader {
 		//#else
 		data.putFloat(0.0F).putFloat(ClientConfig.SHADER_AO.getF()).putFloat(ClientConfig.SHADER_BLOOM.getF()).putFloat(ClientConfig.SHADER_GRADE.getF());
 		//#endif
+		Matrix4f viewProjection = new Matrix4f(projection).mul(viewRotation);
+		Matrix4f history = previousViewProjection != null ? previousViewProjection : viewProjection;
+		history.get(data.position(), data);
+		data.position(data.position() + 64);
+		Vec3 moved = previousCamera == null ? Vec3.ZERO : camera.subtract(previousCamera);
+		boolean reset = previousCamera == null || moved.lengthSqr() > 64.0;
+		data.putFloat((float) moved.x).putFloat((float) moved.y).putFloat((float) moved.z).putFloat(reset ? 1.0F : 0.0F);
+		previousViewProjection = viewProjection;
+		previousCamera = camera;
 		data.position(0).limit(BUFFER_SIZE);
 		return RenderSystem.getDevice().createBuffer(() -> "Spectra beam config", GpuBuffer.USAGE_UNIFORM, data);
 	}

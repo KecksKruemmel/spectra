@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -43,6 +44,9 @@ final class BeamEffects {
 				continue;
 			}
 			for (BeamSegment segment : trace.segments()) {
+				if (SpectraConfig.LASER_HURTS.get()) {
+					scorch(level, segment);
+				}
 				if (SpectraConfig.CROP_GROWTH.get() && segment.spectrum().visible() > 0) {
 					grow(level, segment, random);
 				}
@@ -54,7 +58,7 @@ final class BeamEffects {
 				BlockPos pos = BlockPos.of(hit.getLongKey());
 				if (level.isLoaded(pos)) {
 					strike(level, pos, hit.getValue(), random);
-					if (SpectraConfig.LASER_BREAK.get() && burn(level, pos, hit.getValue().peak(), damage)) {
+					if (SpectraConfig.LASER_BREAK.get() && burn(level, pos, hit.getValue(), damage)) {
 						burning.add(hit.getLongKey());
 					}
 				}
@@ -63,15 +67,16 @@ final class BeamEffects {
 		cool(level, damage, burning);
 	}
 
-	private static boolean burn(ServerLevel level, BlockPos pos, int peak, Long2FloatMap damage) {
-		int excess = peak - SpectraConfig.LASER_THRESHOLD.get() + 1;
+	private static boolean burn(ServerLevel level, BlockPos pos, Spectrum spectrum, Long2FloatMap damage) {
+		int tier = DamageTier.of(spectrum.peak(), SpectraConfig.LASER_THRESHOLD.get());
 		BlockState state = level.getBlockState(pos);
 		float hardness = state.getDestroySpeed(level, pos);
-		if (excess <= 0 || hardness < 0 || hardness > SpectraConfig.LASER_MAX_HARDNESS.get() || state.getBlock() instanceof OpticalBlock || state.is(SpectraTags.LASER_PROOF)) {
+		float limit = Math.min(DamageTier.hardnessLimit(tier), SpectraConfig.LASER_MAX_HARDNESS.get().floatValue());
+		if (tier < 2 || hardness < 0 || hardness > limit || state.getBlock() instanceof OpticalBlock || state.is(SpectraTags.LASER_PROOF)) {
 			return false;
 		}
 		long key = pos.asLong();
-		float progress = damage.get(key) + excess / (hardness * 2.0F + 1.0F);
+		float progress = damage.get(key) + DamageTier.cutSpeed(tier) * DamageTier.heatFactor(spectrum) / (hardness * 1.5F + 1.0F);
 		if (progress >= 1.0F) {
 			damage.remove(key);
 			level.destroyBlockProgress(pos.hashCode(), pos, -1);
@@ -84,6 +89,35 @@ final class BeamEffects {
 		level.destroyBlockProgress(pos.hashCode(), pos, (int) (progress * 10.0F));
 		level.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 2, 0.3, 0.3, 0.3, 0.01);
 		return true;
+	}
+
+	private static void scorch(ServerLevel level, BeamSegment segment) {
+		Spectrum spectrum = segment.spectrum();
+		int tier = DamageTier.of(spectrum.peak(), SpectraConfig.LASER_THRESHOLD.get());
+		float hearts = DamageTier.damage(tier) * SpectraConfig.LASER_DAMAGE.get().floatValue();
+		if (tier < 2 || hearts <= 0.0F) {
+			return;
+		}
+		float[] line = segment.endpoints();
+		AABB box = new AABB(line[0], line[1] - 0.5, line[2], line[3], line[4] + 0.5, line[5]).inflate(0.7, 0.4, 0.7);
+		float amount = hearts * DamageTier.lifeFactor(spectrum) * 0.5F;
+		for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, box)) {
+			if (distanceToLine(entity.getX(), entity.getZ(), line) > 0.7) {
+				continue;
+			}
+			entity.hurtServer(level, tier >= 3 && spectrum.infrared() > 0 ? level.damageSources().inFire() : level.damageSources().magic(), amount);
+			if (tier >= 3 && spectrum.infrared() > 0) {
+				entity.igniteForSeconds(2.0F * (tier - 2));
+			}
+		}
+	}
+
+	private static double distanceToLine(double x, double z, float[] line) {
+		double dx = line[3] - line[0];
+		double dz = line[5] - line[2];
+		double lengthSq = dx * dx + dz * dz;
+		double t = lengthSq == 0 ? 0 : Math.max(0, Math.min(1, ((x - line[0]) * dx + (z - line[2]) * dz) / lengthSq));
+		return Math.hypot(x - (line[0] + t * dx), z - (line[2] + t * dz));
 	}
 
 	private static void cool(ServerLevel level, Long2FloatMap damage, LongSet burning) {

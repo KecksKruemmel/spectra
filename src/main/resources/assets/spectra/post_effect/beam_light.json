@@ -4,7 +4,11 @@
         "light_blur": {},
         "swap": {},
         "bloom_a": {},
-        "bloom_b": {}
+        "bloom_b": {},
+        "accum": {},
+        "history": {
+            "persistent": true
+        }
     },
     "passes": [
         {
@@ -34,11 +38,66 @@
         },
         {
             "vertex_shader": "minecraft:core/screenquad",
-            "fragment_shader": "spectra:post/beam_blur",
+            "fragment_shader": "spectra:post/beam_temporal",
             "inputs": [
                 {
                     "sampler_name": "In",
                     "target": "light"
+                },
+                {
+                    "sampler_name": "History",
+                    "target": "history",
+                    "bilinear": true
+                },
+                {
+                    "sampler_name": "Depth",
+                    "target": "minecraft:main",
+                    "use_depth_buffer": true
+                }
+            ],
+            "output": "accum",
+            "uniforms": {
+                "BeamConfig": [
+                    {
+                        "name": "Placeholder",
+                        "type": "float",
+                        "value": 0.0
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "accum"
+                }
+            ],
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                ]
+            },
+            "output": "history"
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "spectra:post/beam_blur",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "accum"
                 },
                 {
                     "sampler_name": "Depth",

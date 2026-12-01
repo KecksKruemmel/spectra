@@ -27,6 +27,8 @@ public final class SpectraConfig {
 	public static final ConfigEntry.Bool LASER_BREAK = FILE.add(new ConfigEntry.Bool("effects.laserBreaksBlocks", true));
 	public static final ConfigEntry.Int LASER_THRESHOLD = FILE.add(new ConfigEntry.Int("effects.laserThreshold", 18, 16, 24));
 	public static final ConfigEntry.Dec LASER_MAX_HARDNESS = FILE.add(new ConfigEntry.Dec("effects.laserMaxHardness", 10.0, 0.0, 100.0));
+	public static final ConfigEntry.Bool LASER_HURTS = FILE.add(new ConfigEntry.Bool("effects.laserHurtsEntities", true));
+	public static final ConfigEntry.Dec LASER_DAMAGE = FILE.add(new ConfigEntry.Dec("effects.laserDamageScale", 1.0, 0.0, 5.0));
 	public static final ConfigEntry.Int GROW_LAMP_RADIUS = FILE.add(new ConfigEntry.Int("effects.growLampRadius", 3, 1, 8));
 
 	private SpectraConfig() {

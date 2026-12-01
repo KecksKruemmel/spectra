@@ -8,8 +8,10 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 
 * Beam light shader. A GPU post effect lights the surfaces around every beam end, with screen space shadows, colour bleeding from bounced light and a soft shaft of light around each beam. Five quality levels, gain, shadows and haze can be changed or switched off.
 * Global illumination for the whole game, not only for beams: rays leaving every surface pick up the colour of other visible surfaces, so sunlit grass tints the shade under a tree and lava lights a cave. Setting `shader.globalIllumination`.
+* The light buffer of the shader is accumulated over frames, which removes most of the noise.
 * Scene effects in the same shader: ambient occlusion, bloom and a light colour grade with a vignette. Each can be turned down or off.
 * Lit photon lamps and grow lamps act as coloured light sources in the shader. A photon lamp takes its colour from the wavelengths that reach it (infrared red, visible warm white, ultraviolet violet, mixtures in between).
+* Damage comes in six stages that follow the beam intensity: harmless up to 16 and 17, hurts and cuts soft blocks from 18, and gets stronger with every two levels up to 24. Infrared cuts and burns best, ultraviolet hurts living things most. See the stage table in the description.
 * Amplified beams can destroy blocks. The beam intensity can now go above 15 (every powered amplifier adds 3, up to 24). From `effects.laserThreshold` (default 18) the block at the end of the beam cracks and breaks, faster the stronger the beam and the softer the block. Obstructions that are too hard (`effects.laserMaxHardness`), blocks in `#spectra:laser_proof` and optical blocks are not affected.
 * A CPU overlay with the same idea takes over when the shader is turned off or cannot load.
 * Spectral Emitter: a redstone powered light source. The signal strength sets the intensity, the wrench switches between white, infrared, visible and ultraviolet.
