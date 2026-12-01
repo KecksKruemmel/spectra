@@ -14,9 +14,8 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 
-import net.fabricmc.loader.api.FabricLoader;
-
 import de.keckskruemmel.spectra.Spectra;
+import de.keckskruemmel.spectra.compat.Platform;
 
 public final class ConfigFile {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -42,7 +41,7 @@ public final class ConfigFile {
 	}
 
 	private Path path() {
-		return FabricLoader.getInstance().getConfigDir().resolve(fileName);
+		return Platform.configDir().resolve(fileName);
 	}
 
 	public void load() {

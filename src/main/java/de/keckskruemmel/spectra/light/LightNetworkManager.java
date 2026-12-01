@@ -19,8 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-
 import de.keckskruemmel.spectra.compat.Platform;
 import de.keckskruemmel.spectra.config.SpectraConfig;
 import de.keckskruemmel.spectra.network.BeamUpdatePayload;
@@ -246,7 +244,7 @@ public final class LightNetworkManager {
 		BeamUpdatePayload payload = new BeamUpdatePayload(false, changed, removed.toLongArray());
 		removed.clear();
 		for (ServerPlayer player : Platform.players(level)) {
-			ServerPlayNetworking.send(player, payload);
+			Platform.send(player, payload);
 		}
 	}
 
@@ -257,6 +255,6 @@ public final class LightNetworkManager {
 				beams.add(new BeamUpdatePayload.Beam(entry.getLongKey(), entry.getValue().synced));
 			}
 		}
-		ServerPlayNetworking.send(player, new BeamUpdatePayload(true, beams, new long[0]));
+		Platform.send(player, new BeamUpdatePayload(true, beams, new long[0]));
 	}
 }

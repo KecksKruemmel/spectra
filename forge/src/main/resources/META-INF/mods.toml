@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+issueTrackerURL="https://github.com/KecksKruemmel/Spectra/issues"
+
+[[mods]]
+modId="spectra"
+version="${version}"
+displayName="Spectra"
+displayURL="https://modrinth.com/mod/spectra"
+logoFile="assets/spectra/icon.png"
+authors="KecksKruemmel"
+description='''Light optics for Minecraft. Solar collectors and redstone emitters create beams that prisms split, mirrors and lenses shape, and sensors and lamps put to use. Beams light up the world around them with bouncing, coloured light.'''
+
+[[dependencies.spectra]]
+modId="forge"
+mandatory=true
+versionRange="[66,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.spectra]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"

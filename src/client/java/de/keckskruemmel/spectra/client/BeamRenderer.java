@@ -10,21 +10,12 @@ import org.joml.Matrix4f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
-//#if modern
-import net.minecraft.client.renderer.state.level.CameraRenderState;
-//#endif
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
-
-//#if modern
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-//#else
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
-//#endif
 
 import de.keckskruemmel.spectra.client.config.ClientConfig;
 import de.keckskruemmel.spectra.client.light.BounceLighting;
@@ -40,42 +31,11 @@ public final class BeamRenderer {
 	private BeamRenderer() {
 	}
 
-	public static void register() {
-		//#if modern
-		LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
-			CameraRenderState state = context.levelState().cameraRenderState;
-			BeamShader.frame(Minecraft.getInstance(), state.projectionMatrix, state.viewRotationMatrix, state.pos);
-			if (!anythingToDraw()) {
-				return;
-			}
-			Vec3 camera = context.levelState().cameraRenderState.pos;
-			context.submitNodeCollector().submitCustomGeometry(context.poseStack(), RenderTypes.lightning(),
-					(pose, buffer) -> draw(pose.pose(), buffer, camera));
-		});
-		//#else
-		WorldRenderEvents.BEFORE_TRANSLUCENT.register(context -> {
-			Minecraft client = Minecraft.getInstance();
-			Camera view = client.gameRenderer.getMainCamera();
-			float fov = client.gameRenderer.getFov(view, client.getDeltaTracker().getGameTimeDeltaPartialTick(true), true);
-			BeamShader.frame(client, client.gameRenderer.getProjectionMatrix(fov), BeamShader.viewRotation(view.rotation()),
-					context.worldState().cameraRenderState.pos);
-			if (!anythingToDraw()) {
-				return;
-			}
-			Vec3 camera = context.worldState().cameraRenderState.pos;
-			PoseStack matrices = context.matrices();
-			matrices.pushPose();
-			draw(matrices.last().pose(), context.consumers().getBuffer(RenderTypes.lightning()), camera);
-			matrices.popPose();
-		});
-		//#endif
-	}
-
-	private static boolean anythingToDraw() {
+	public static boolean anythingToDraw() {
 		return !ClientBeamCache.beams().isEmpty() && (ClientConfig.BEAMS.get() || !BounceLighting.layers().isEmpty());
 	}
 
-	private static void draw(Matrix4f base, VertexConsumer buffer, Vec3 camera) {
+	public static void draw(Matrix4f base, VertexConsumer buffer, Vec3 camera) {
 		Matrix4f pose = new Matrix4f(base).translate((float) -camera.x, (float) -camera.y, (float) -camera.z);
 		if (ClientConfig.BEAMS.get()) {
 			drawBeams(pose, buffer, camera);

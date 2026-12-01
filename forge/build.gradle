@@ -1,0 +1,92 @@
+// Forge build of Spectra. It compiles the same shared sources as the Fabric build (src/main and src/client of the
+// repository root, filtered by gradle/preprocess.gradle) and replaces the few files that talk to Fabric API with the
+// Forge versions in forge/src/main/java.
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+def forgeVersion = findProperty('forge_version') ?: '26.3-66.1.9'
+def targetMc = forgeVersion.tokenize('-')[0]
+def modVersion = file('../gradle.properties').readLines().find { it.startsWith('mod_version=') }.split('=')[1]
+
+version = "${modVersion}+${targetMc}"
+group = 'de.keckskruemmel'
+base.archivesName = 'spectra-forge'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+apply from: '../gradle/preprocess.gradle'
+
+// Files that use Fabric API; the Forge overlay provides replacements with the same class names.
+def fabricOnly = [
+	'de/keckskruemmel/spectra/compat/Platform.java',
+	'de/keckskruemmel/spectra/Spectra.java',
+	'de/keckskruemmel/spectra/client/SpectraClient.java',
+	'de/keckskruemmel/spectra/client/FabricRenderHooks.java',
+	'de/keckskruemmel/spectra/client/mixin/GameRendererMixin.java',
+]
+
+def processed = layout.buildDirectory.dir('preprocessed')
+
+def preprocess = tasks.register('preprocessShared') {
+	def inputs1 = file('../src/main/java')
+	def inputs2 = file('../src/client/java')
+	def output = processed
+	inputs.dir(inputs1)
+	inputs.dir(inputs2)
+	inputs.property('mc', targetMc)
+	outputs.dir(output)
+	doLast {
+		def dest = output.get().asFile
+		dest.deleteDir()
+		[inputs1, inputs2].each { root ->
+			fileTree(root).visit { details ->
+				if (!details.isDirectory() && !fabricOnly.contains(details.relativePath.pathString)) {
+					preprocessFile(details.file, new File(dest, details.relativePath.pathString), targetMc, true)
+				}
+			}
+		}
+	}
+}
+
+sourceSets.main.java.setSrcDirs([processed, 'src/main/java'])
+tasks.named('compileJava') { dependsOn preprocess }
+
+sourceSets.main.resources.setSrcDirs(['src/main/resources', '../src/main/resources'])
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+		}
+		register('client')
+		register('server') {
+			args '--nogui'
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${forgeVersion}")
+}
+
+processResources {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	exclude 'fabric.mod.json', 'spectra.accesswidener', 'spectra.client.mixins.json'
+	def props = [version: modVersion, minecraft_range: "[${targetMc}]", java_level: '25', client_mixins: '"GameRendererMixin"']
+	filesMatching(['META-INF/mods.toml', 'spectra.mixins.json']) {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}

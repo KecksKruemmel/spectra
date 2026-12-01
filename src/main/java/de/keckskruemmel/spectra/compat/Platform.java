@@ -1,5 +1,6 @@
 package de.keckskruemmel.spectra.compat;
 
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -13,11 +14,18 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
@@ -34,6 +42,22 @@ import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 /** Everything that was renamed between the 1.21 and 26.x Fabric API and Minecraft lines. */
 public final class Platform {
 	private Platform() {
+	}
+
+	public interface BlockEntityFactory<T extends BlockEntity> {
+		T create(BlockPos pos, BlockState state);
+	}
+
+	public static Path configDir() {
+		return FabricLoader.getInstance().getConfigDir();
+	}
+
+	public static void send(ServerPlayer player, CustomPacketPayload payload) {
+		ServerPlayNetworking.send(player, payload);
+	}
+
+	public static <T extends BlockEntity> BlockEntityType<T> blockEntityType(BlockEntityFactory<T> factory, Block... blocks) {
+		return FabricBlockEntityTypeBuilder.create(factory::create, blocks).build();
 	}
 
 	public static long chunkKey(BlockPos pos) {

@@ -46,7 +46,7 @@ public class SpectraClient implements ClientModInitializer {
 		ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((client, level) -> ClientBeamCache.clear());
 		//#endif
 
-		BeamRenderer.register();
+		FabricRenderHooks.register();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			BeamRenderer.tickParticles(client);
 			if (pendingScreen != null) {
