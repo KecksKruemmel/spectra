@@ -71,6 +71,10 @@ Outputs redstone once a beam has hit its front for a set time (0.5 to 2 seconds,
 
 Fires a hard collimated beam while it has redstone power, adding `beam.cannonGain` (default 8) intensity. Fed with a full beam it reaches the stages that cut stone.
 
+### Retroreflector
+
+Sends a beam straight back the way it came, from any angle.
+
 ### Strong beams
 
 Beam intensity can climb above 15. Every powered amplifier adds 3, up to 24, so the stages are climbed one amplifier at a time.
@@ -99,6 +103,10 @@ Place it facing the beam. It gives off light equal to the strongest part of the 
 ### Grow Lamp
 
 Lights up while visible or ultraviolet light reaches it and gives random growth ticks to plants within a few blocks.
+
+### Brass Lamp
+
+A plain decorative light, no beam needed.
 
 ### Light Meter
 
@@ -145,7 +153,7 @@ Everything the effect knows comes from the screen, so light that bounces off som
 
 The settings screen (`/spectraclient`) has quality levels from Low to Ultra (number of bounce rays and ray steps, range), a gain setting, switches for shadows and beam haze, and a debug view. If the shader cannot be loaded, or you turn it off, Spectra falls back to a cheaper overlay that is calculated on the CPU in small slices and only when a beam changes.
 
-I have not tested the effect together with Sodium or Iris. If you run an Iris shader pack, turn `shader.enabled` off in `config/spectra-client.json`.
+With an Iris shader pack running, Spectra's own shader steps aside and the pack takes over the look. Beams and lamps still draw. The settings screen has a Shader packs tab that shows what is active and lists packs that go well with the mod.
 
 ## Configuration
 
@@ -169,11 +177,11 @@ Clients receive beam geometry only when it changes. All beams are drawn in one b
 
 * Minecraft 1.21.11, 26.1 to 26.1.2, 26.2 and 26.3 with Fabric Loader 0.18.1 or newer and Fabric API. Pick the file that matches your Minecraft version.
 * Required on client and server.
-* Sodium: the shader was tested together with it on 26.3 and 1.21.11. Iris: the effect stays off while Iris is installed (`shader.runWithIris` turns it on) because it only half applied next to Iris in testing. Beams, blocks and everything else work as usual.
+* Sodium: the shader was tested together with it on 26.3 and 1.21.11. Iris: Spectra's shader turns itself off only while a shader pack is actually running (`shader.runWithIris` forces it on anyway). Beams, blocks and everything else work as usual.
 * Mod Menu: the settings screen opens from its list.
 * Recipes accept convention tags, so copper, gold, quartz, glass and brass from other mods work. The same shader also adds ambient occlusion, bloom and a light colour grade; each has its own setting. Beams and the fallback overlay are submitted through Fabric's rendering events and a vanilla render type. The shader is a regular vanilla post effect.
 * Modpacks can adjust beam behaviour with block tags: `spectra:beam_transparent`, `spectra:beam_opaque` and `spectra:light_growable`.
 
 ## License
 
-MIT. Source code on [GitHub](https://github.com/KecksKruemmel/Spectra).
+MIT.

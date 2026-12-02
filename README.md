@@ -1,6 +1,18 @@
 # Spectra
 
-Fabric mod (a Forge port for 26.3 is in `forge/`, still being tested) that adds a light optics system to Minecraft: solar collectors, quartz prisms, mirrors, lenses and sensors, plus a GPU shader that makes the beams light up the world around them with bouncing, coloured light. Gameplay documentation is in [MODRINTH.md](MODRINTH.md), release notes are in [CHANGELOG.md](CHANGELOG.md).
+Light optics for Minecraft. Turn sunlight into a beam, split it with prisms, steer it with mirrors, filter it with lenses and put it to work with sensors, timers, lamps and a laser cannon. Where a beam hits a wall, a shader lets the light bounce on in the colour of what it touches.
+
+[Gameplay guide](MODRINTH.md) · [Changelog](CHANGELOG.md)
+
+Fabric for 1.21.11, 26.1, 26.2 and 26.3. A Forge port for 26.3 lives in `forge/` and is still being tested.
+
+## Highlights
+
+* Twenty optical blocks, all set up in the world with a calibration wrench. No inventory screens.
+* Beams split into infrared, visible light and ultraviolet, each with its own effect on furnaces, ice, crops and amethyst.
+* Redstone in and out: emitters, gates, amplifiers, sensors and a beam timer.
+* Own GPU shader for bounced, coloured light. Steps aside when an Iris shader pack is running.
+* Settings screen with a shader pack tab, tooltips on every item and option, English and German.
 
 ## Supported versions
 
@@ -20,10 +32,9 @@ You need JDK 25. Loom 1.19 runs on it for every target; the 1.21.11 jar is still
 ```
 ./gradlew build                      # jar for the version in gradle.properties
 ./gradlew -Pmc=26.3 build            # jar for one specific version
-tools/build-all.sh                   # all versions, collected in dist/
 ```
 
-On Windows use `gradlew.bat` and `tools\build-all.bat`. Jars end up in `build/libs/`.
+On Windows use `gradlew.bat`. Jars end up in `build/libs/`.
 
 Run a development client or server:
 
@@ -55,7 +66,7 @@ To add a version: create `versions/<version>.properties`, run `./gradlew -Pmc=<v
 `src/gametest` holds a Fabric client game test. It starts a real client, builds a small scene with commands, checks the redstone driven blocks (emitter, light gate, lamp) and takes screenshots of the beams, the shader (read from the main framebuffer, because the normal screenshot is taken before post effects run), the overlay, every block and the settings screen.
 
 ```
-tools/run-gametest.sh 26.3
+./gradlew -Pmc=26.3 runClientGameTest
 ```
 
 Screenshots land in `build/run/clientGameTest/screenshots`. This needs a GPU and a display, so CI only builds.
@@ -90,7 +101,6 @@ assets/spectra/shaders         its GLSL
 versions/                      per Minecraft version build settings
 access/                        access wideners (named and official namespace)
 gradle/preprocess.gradle       the //#if filter
-tools/                         build scripts, texture and asset generators
 ```
 
 ## Architecture
@@ -124,15 +134,6 @@ tools/                         build scripts, texture and asset generators
 | `spectra:beam_transparent` | Blocks with a collision box that beams pass through (glass, panes) |
 | `spectra:beam_opaque` | Blocks without a collision box that stop beams |
 | `spectra:light_growable` | Blocks that receive growth ticks from visible light |
-
-## Textures and assets
-
-```
-python tools/draw_textures.py
-python tools/generate_assets.py
-```
-
-`draw_textures.py` draws the brass block textures in a vanilla-like style and flattens the remaining textures to a few muted tones (needs Pillow). `generate_assets.py` writes models, block states, loot tables, recipes, tag entries and language entries for the same blocks. Both can be run repeatedly.
 
 ## License
 

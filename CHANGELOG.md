@@ -29,7 +29,6 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 * Light Meter: shows the infrared, visible and ultraviolet intensity of the beam that crosses or ends in the clicked block.
 * Brass Nugget, Brass Plate, Brass Gear, Prism Shard, Lens Blank, Optical Fibre and Resonance Dust as crafting items. Gate, amplifier and emitter recipes use them.
 * Cut Brass, Brass Pillar and blocks of both resonance crystals (they glow).
-* Tools for playtesting: `tools/make_mrpack.py` builds a Modrinth modpack, `tools/deploy.sh` and `tools/playtest-watch.sh` keep an instance up to date, and a workflow publishes a rolling `playtest` pre-release.
 * Server settings in `config/spectra.json` and the `/spectra` command.
 * Client settings in `config/spectra-client.json` and a settings screen (`/spectraclient`).
 * German translation for everything above.
