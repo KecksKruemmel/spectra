@@ -6,3 +6,4 @@ accessible field net/minecraft/client/renderer/PostPass customUniforms Ljava/uti
 accessible field net/minecraft/client/renderer/GameRenderer postEffectId Lnet/minecraft/resources/Identifier;
 accessible method net/minecraft/client/renderer/GameRenderer getFov (Lnet/minecraft/client/Camera;FZ)F
 accessible field net/minecraft/client/renderer/GameRenderer effectActive Z
+accessible field net/minecraft/client/renderer/GameRenderer resourcePool Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;

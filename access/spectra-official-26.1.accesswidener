@@ -5,3 +5,4 @@ accessible field net/minecraft/client/renderer/PostChain passes Ljava/util/List;
 accessible field net/minecraft/client/renderer/PostPass customUniforms Ljava/util/Map;
 accessible field net/minecraft/client/renderer/GameRenderer postEffectId Lnet/minecraft/resources/Identifier;
 accessible field net/minecraft/client/renderer/GameRenderer effectActive Z
+accessible field net/minecraft/client/renderer/GameRenderer resourcePool Lcom/mojang/blaze3d/resource/CrossFrameResourcePool;

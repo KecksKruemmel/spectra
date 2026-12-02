@@ -24,6 +24,13 @@ public final class FabricRenderHooks {
 	}
 
 	public static void register() {
+		//#if mc<26.3
+		//#if modern
+		LevelRenderEvents.END_MAIN.register(context -> BeamShader.runAfterWorld(Minecraft.getInstance()));
+		//#else
+		WorldRenderEvents.END_MAIN.register(context -> BeamShader.runAfterWorld(Minecraft.getInstance()));
+		//#endif
+		//#endif
 		//#if modern
 		LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
 			CameraRenderState state = context.levelState().cameraRenderState;

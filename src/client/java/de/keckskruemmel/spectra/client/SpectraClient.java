@@ -1,12 +1,17 @@
 package de.keckskruemmel.spectra.client;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.locale.Language;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 //#if legacy
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 //#endif
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 //#if modern
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
@@ -45,6 +50,14 @@ public class SpectraClient implements ClientModInitializer {
 		//#else
 		ClientWorldEvents.AFTER_CLIENT_WORLD_CHANGE.register((client, level) -> ClientBeamCache.clear());
 		//#endif
+
+		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+			var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+			String key = "tooltip.spectra." + id.getPath();
+			if (id.getNamespace().equals("spectra") && Language.getInstance().has(key)) {
+				lines.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
+			}
+		});
 
 		FabricRenderHooks.register();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {

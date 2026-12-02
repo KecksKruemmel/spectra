@@ -40,7 +40,7 @@ public final class BeamShader {
 	private static final String BLOCK = "BeamConfig";
 	private static final int MAX_SPOTS = 16;
 	private static final int MAX_SEGMENTS = 24;
-	private static final int BUFFER_SIZE = 4 * 64 + 2 * 16 + 3 * MAX_SPOTS * 16 + 3 * MAX_SEGMENTS * 16 + 32 + 80;
+	private static final int BUFFER_SIZE = 4 * 64 + 2 * 16 + 3 * MAX_SPOTS * 16 + 3 * MAX_SEGMENTS * 16 + 32 + 80 + 96;
 
 	private static GpuBuffer current;
 	private static boolean failed;
@@ -65,9 +65,6 @@ public final class BeamShader {
 			release(client);
 			return;
 		}
-		//#if mc<26.3
-		request(client);
-		//#endif
 		PostChain chain = client.getShaderManager().getPostChain(EFFECT, LevelTargetBundle.MAIN_TARGETS);
 		if (chain == null) {
 			if (++missingFrames > 120) {
@@ -102,20 +99,23 @@ public final class BeamShader {
 		return ClientConfig.SHADER_GI.get() > 0.0 || ClientConfig.SHADER_AO.get() > 0.0 || ClientConfig.SHADER_BLOOM.get() > 0.0 || ClientConfig.SHADER_GRADE.get() > 0.0;
 	}
 
+	/** 0 no Iris installed, 1 Iris without a shader pack, 2 a shader pack is running. */
+	public static int packStatus() {
+		try {
+			Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+			Object instance = api.getMethod("getInstance").invoke(null);
+			return (boolean) api.getMethod("isShaderPackInUse").invoke(instance) ? 2 : 1;
+		} catch (ReflectiveOperationException | LinkageError e) {
+			return 0;
+		}
+	}
+
 	/**
-	 * Iris takes over the frame, and in testing the post chain only half applied next to it on 1.21.11. So with Iris
-	 * installed the effect stays off unless shader.runWithIris is switched on.
+	 * A running shader pack takes over the frame, and in testing the post chain only half applied next to it. So while a
+	 * pack is on the effect stays off unless shader.runWithIris is switched on. Iris without a pack changes nothing.
 	 */
 	private static boolean shaderPackActive() {
-		if (ClientConfig.SHADER_WITH_IRIS.get()) {
-			return false;
-		}
-		try {
-			Class.forName("net.irisshaders.iris.api.v0.IrisApi");
-			return true;
-		} catch (ClassNotFoundException | LinkageError e) {
-			return false;
-		}
+		return !ClientConfig.SHADER_WITH_IRIS.get() && packStatus() == 2;
 	}
 
 	public static boolean wanted() {
@@ -123,10 +123,21 @@ public final class BeamShader {
 	}
 
 	//#if mc<26.3
-	private static void request(Minecraft client) {
-		if (client.gameRenderer.postEffectId == null) {
-			client.gameRenderer.postEffectId = EFFECT;
-			client.gameRenderer.effectActive = true;
+	/**
+	 * Before 26.3 vanilla clears the depth buffer for the hand before it runs post effects, so the chain would see no
+	 * depth at all. It is run here instead, straight after the world has been drawn.
+	 */
+	public static void runAfterWorld(Minecraft client) {
+		if (!active || !wanted()) {
+			return;
+		}
+		PostChain chain = client.getShaderManager().getPostChain(EFFECT, LevelTargetBundle.MAIN_TARGETS);
+		if (chain != null) {
+			//#if mc>=26.2
+			chain.process(client.gameRenderer.mainRenderTarget(), client.gameRenderer.resourcePool);
+			//#else
+			chain.process(client.getMainRenderTarget(), client.gameRenderer.resourcePool);
+			//#endif
 		}
 	}
 	//#endif
@@ -243,7 +254,7 @@ public final class BeamShader {
 		}
 		float giStrength = ClientConfig.SHADER_GI.getF();
 		data.putFloat(giStrength > 0 ? quality.giRays() : 0).putFloat(giStrength).putFloat(quality.giRange()).putFloat(quality.giSteps());
-		//#if modern
+		//#if mc>=26.2
 		data.putFloat(1.0F).putFloat(ClientConfig.SHADER_AO.getF()).putFloat(ClientConfig.SHADER_BLOOM.getF()).putFloat(ClientConfig.SHADER_GRADE.getF());
 		//#else
 		data.putFloat(0.0F).putFloat(ClientConfig.SHADER_AO.getF()).putFloat(ClientConfig.SHADER_BLOOM.getF()).putFloat(ClientConfig.SHADER_GRADE.getF());
@@ -255,6 +266,21 @@ public final class BeamShader {
 		Vec3 moved = previousCamera == null ? Vec3.ZERO : camera.subtract(previousCamera);
 		boolean reset = previousCamera == null || moved.lengthSqr() > 64.0;
 		data.putFloat((float) moved.x).putFloat((float) moved.y).putFloat((float) moved.z).putFloat(reset ? 1.0F : 0.0F);
+		data.putFloat(ClientConfig.LOOK_EXPOSURE.getF()).putFloat(ClientConfig.LOOK_SATURATION.getF())
+				.putFloat(ClientConfig.LOOK_CONTRAST.getF()).putFloat(ClientConfig.LOOK_WARMTH.getF());
+		data.putFloat(ClientConfig.LOOK_SHARPEN.getF()).putFloat(ClientConfig.LOOK_TONEMAP.getF())
+				.putFloat(ClientConfig.LOOK_VIGNETTE.getF()).putFloat(ClientConfig.LOOK_GRAIN.getF());
+		net.minecraft.client.multiplayer.ClientLevel level = Minecraft.getInstance().level;
+		float rain = level == null ? 0.0F : level.getRainLevel(1.0F);
+		data.putFloat(ClientConfig.LOOK_REFLECT.getF()).putFloat(ClientConfig.LOOK_WET.getF() * rain)
+				.putFloat(ClientConfig.LOOK_PUDDLES.getF() * rain).putFloat(ClientConfig.LOOK_FOG.getF());
+		double sunAngle = level == null ? 0.0 : Math.toRadians(level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.SUN_ANGLE, camera));
+		double sunX = -Math.sin(sunAngle);
+		double sunY = Math.cos(sunAngle);
+		float daylight = (float) Math.max(0.0, Math.min(1.0, (sunY + 0.08) / 0.4)) * (1.0F - rain * 0.7F);
+		data.putFloat(ClientConfig.LOOK_SHAFTS.getF()).putFloat(0.0F).putFloat(daylight).putFloat(0.0F);
+		data.putFloat((float) sunX).putFloat((float) sunY).putFloat(0.0F).putFloat(0.0F);
+		data.putFloat((float) (camera.x % 4096.0)).putFloat((float) camera.y).putFloat((float) (camera.z % 4096.0)).putFloat(0.0F);
 		previousViewProjection = viewProjection;
 		previousCamera = camera;
 		data.position(0).limit(BUFFER_SIZE);

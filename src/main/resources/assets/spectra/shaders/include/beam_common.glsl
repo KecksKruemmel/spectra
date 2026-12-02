@@ -19,6 +19,12 @@ layout(std140) uniform BeamConfig {
     vec4 Misc;        // x 1 when the depth buffer is reversed with a zero to one range, y occlusion, z bloom, w grade
     mat4 PrevViewProj;  // previous frame: projection * view rotation
     vec4 CamDelta;      // xyz camera movement since the previous frame, w 1 when history must be dropped
+    vec4 Look;        // x exposure, y saturation, z contrast, w warmth
+    vec4 Look2;       // x sharpen, y tone mapping, z vignette, w film grain
+    vec4 Fx;          // x reflections, y wetness, z puddles (both already scaled by the rain), w fog
+    vec4 Fx2;         // x sun shafts, y unused, z daylight 0..1, w unused
+    vec4 SunDir;      // xyz world direction towards the sun
+    vec4 CamAbs;      // xyz camera position in the world, x and z wrapped to 4096
 };
 
 bool isSky(float depth) {

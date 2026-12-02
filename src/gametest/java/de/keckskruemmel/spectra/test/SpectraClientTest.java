@@ -54,9 +54,36 @@ public class SpectraClientTest implements FabricClientGameTest {
 			look(context, server, "6 103 14", "6 100.5 26");
 			context.takeScreenshot("showcase_far");
 
-			context.setScreen(() -> new ClientConfigScreen(null));
-			context.waitTicks(10);
-			context.takeScreenshot("config_screen");
+			look(context, server, "6 103 14", "6 100.5 26");
+			for (String preset : ClientConfigScreen.presetNames()) {
+				ClientConfigScreen.applyPreset(preset);
+				context.waitTicks(30);
+				context.takeScreenshot("preset_" + preset);
+			}
+			ClientConfigScreen.applyPreset("cinematic");
+			server.runCommand("time set 2200");
+			look(context, server, "6 101 14", "40 118 14");
+			context.waitTicks(20);
+			context.takeScreenshot("fx_sun");
+			server.runCommand("weather rain");
+			look(context, server, "6 103 14", "6 100.5 26");
+			context.waitTicks(160);
+			context.takeScreenshot("fx_rain");
+			look(context, server, "20 102 14", "10 101 14");
+			context.takeScreenshot("fx_prism");
+			server.runCommand("weather clear");
+			server.runCommand("time set noon");
+			ClientConfigScreen.applyPreset("spectra");
+			for (int tab = 0; tab < ClientConfigScreen.tabCount(); tab++) {
+				int index = tab;
+				context.setScreen(() -> new ClientConfigScreen(null, index));
+				if (tab == 3) {
+					context.waitTicks(4);
+					context.takeScreenshot("config_enter");
+				}
+				context.waitTicks(30);
+				context.takeScreenshot("config_tab_" + tab);
+			}
 			context.setScreen(() -> null);
 		}
 	}
@@ -89,9 +116,23 @@ public class SpectraClientTest implements FabricClientGameTest {
 		if (pigUnhurt) {
 			throw new AssertionError("a tier 3 beam did not hurt the pig");
 		}
+		expectTimer(server, 5, 44, true, "timer behind an infrared filter fed with white light");
+		expectTimer(server, 5, 47, false, "visible filter must stop an infrared beam");
+		expectTimer(server, 2, 54, true, "fibre cable bends the beam to the timer");
+		boolean cannonCut = server.computeOnServer(minecraft -> minecraft.overworld().getBlockState(new BlockPos(6, 100, 57)).isAir());
+		if (!cannonCut) {
+			throw new AssertionError("powered laser cannon did not cut the stone");
+		}
 		boolean control = server.computeOnServer(minecraft -> !minecraft.overworld().getBlockState(new BlockPos(6, 100, 36)).isAir());
 		if (!control) {
 			throw new AssertionError("block outside the beam disappeared");
+		}
+	}
+
+	private static void expectTimer(TestServerContext server, int x, int z, boolean expected, String what) {
+		boolean powered = server.computeOnServer(minecraft -> minecraft.overworld().getBlockState(new BlockPos(x, 100, z)).getValue(de.keckskruemmel.spectra.block.BeamTimerBlock.POWERED));
+		if (powered != expected) {
+			throw new AssertionError(what + ": timer powered=" + powered);
 		}
 	}
 
@@ -174,6 +215,25 @@ public class SpectraClientTest implements FabricClientGameTest {
 				"setblock 2 101 38 minecraft:redstone_block",
 				"setblock 6 100 38 minecraft:stone",
 				"setblock 6 100 36 minecraft:stone",
+				"fill -12 99 41 20 99 60 minecraft:stone",
+				"fill -12 100 41 20 112 60 minecraft:air",
+				"setblock 0 100 44 spectra:spectral_emitter[facing=east,mode=white]",
+				"setblock 0 99 44 minecraft:redstone_block",
+				"setblock 2 100 44 spectra:filter_glass[filter=infrared]",
+				"setblock 5 100 44 spectra:beam_timer[facing=west]",
+				"setblock 0 100 47 spectra:spectral_emitter[facing=east,mode=infrared]",
+				"setblock 0 99 47 minecraft:redstone_block",
+				"setblock 2 100 47 spectra:filter_glass[filter=visible]",
+				"setblock 5 100 47 spectra:beam_timer[facing=west]",
+				"setblock 0 100 50 spectra:spectral_emitter[facing=east,mode=white]",
+				"setblock 0 99 50 minecraft:redstone_block",
+				"setblock 2 100 50 spectra:fibre_cable[facing=south]",
+				"setblock 2 100 54 spectra:beam_timer[facing=north]",
+				"setblock 0 100 57 spectra:spectral_emitter[facing=east,mode=white]",
+				"setblock 0 99 57 minecraft:redstone_block",
+				"setblock 2 100 57 spectra:laser_cannon[facing=east]",
+				"setblock 2 101 57 minecraft:redstone_block",
+				"setblock 6 100 57 minecraft:stone",
 		};
 		for (String command : commands) {
 			server.runCommand(command);

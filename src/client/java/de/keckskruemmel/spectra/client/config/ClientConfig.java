@@ -30,6 +30,21 @@ public final class ClientConfig {
 	public static final ConfigEntry.Bool SHADER_HAZE = FILE.add(new ConfigEntry.Bool("shader.haze", true));
 	public static final ConfigEntry.Int SHADER_DEBUG = FILE.add(new ConfigEntry.Int("shader.debugView", 0, 0, 3));
 
+	public static final ConfigEntry.Dec LOOK_EXPOSURE = FILE.add(new ConfigEntry.Dec("look.exposure", 1.0, 0.5, 1.6));
+	public static final ConfigEntry.Dec LOOK_SATURATION = FILE.add(new ConfigEntry.Dec("look.saturation", 1.0, 0.0, 2.0));
+	public static final ConfigEntry.Dec LOOK_CONTRAST = FILE.add(new ConfigEntry.Dec("look.contrast", 1.0, 0.7, 1.5));
+	public static final ConfigEntry.Dec LOOK_WARMTH = FILE.add(new ConfigEntry.Dec("look.warmth", 0.0, -1.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_TONEMAP = FILE.add(new ConfigEntry.Dec("look.tonemap", 0.3, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_REFLECT = FILE.add(new ConfigEntry.Dec("look.reflections", 0.35, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_WET = FILE.add(new ConfigEntry.Dec("look.wetness", 0.6, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_FOG = FILE.add(new ConfigEntry.Dec("look.fog", 0.25, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_SHAFTS = FILE.add(new ConfigEntry.Dec("look.sunShafts", 0.5, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_PUDDLES = FILE.add(new ConfigEntry.Dec("look.puddles", 0.6, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_RAINBOW = FILE.add(new ConfigEntry.Dec("look.prismRainbow", 0.7, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_SHARPEN = FILE.add(new ConfigEntry.Dec("look.sharpen", 0.15, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_VIGNETTE = FILE.add(new ConfigEntry.Dec("look.vignette", 0.25, 0.0, 1.0));
+	public static final ConfigEntry.Dec LOOK_GRAIN = FILE.add(new ConfigEntry.Dec("look.grain", 0.0, 0.0, 0.1));
+
 	public static final ConfigEntry.Int BOUNCE_QUALITY = FILE.add(new ConfigEntry.Int("bounce.quality", 3, 0, 5));
 	public static final ConfigEntry.Int BOUNCE_BOUNCES = FILE.add(new ConfigEntry.Int("bounce.custom.bounces", 3, 1, 6));
 	public static final ConfigEntry.Int BOUNCE_RADIUS = FILE.add(new ConfigEntry.Int("bounce.custom.radius", 10, 3, 20));
