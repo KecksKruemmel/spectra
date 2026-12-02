@@ -1,6 +1,6 @@
 # Spectra
 
-Fabric mod that adds a light optics system to Minecraft: solar collectors, quartz prisms, mirrors, lenses and sensors, plus a GPU shader that makes the beams light up the world around them with bouncing, coloured light. Gameplay documentation is in [MODRINTH.md](MODRINTH.md), release notes are in [CHANGELOG.md](CHANGELOG.md).
+Fabric mod (a Forge port for 26.3 is in `forge/`, still being tested) that adds a light optics system to Minecraft: solar collectors, quartz prisms, mirrors, lenses and sensors, plus a GPU shader that makes the beams light up the world around them with bouncing, coloured light. Gameplay documentation is in [MODRINTH.md](MODRINTH.md), release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Supported versions
 

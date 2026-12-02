@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "#c:ingots/brass",
+    "L": "spectra:lens_blank",
+    "G": "spectra:brass_gear",
+    "A": "spectra:beam_amplifier",
+    "P": "spectra:brass_plate",
+    "C": "spectra:charged_resonance_crystal"
+  },
+  "pattern": [
+    "BLB",
+    "GAG",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:laser_cannon"
+  }
+}

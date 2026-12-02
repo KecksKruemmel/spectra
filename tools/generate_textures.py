@@ -7,6 +7,7 @@ Everything is drawn from colour ramps with a fixed seed, so the output is the sa
 hand drawn originals: light from the top left, shadows pushed towards brown or purple instead of plain black, ordered
 dithering between ramp steps, and a few scuffs so no surface is perfectly clean.
 """
+import math
 import random
 from pathlib import Path
 
@@ -110,6 +111,34 @@ def scuffs(canvas, rng, count, lo=0, hi=16):
         canvas.put(x, y, (max(0, min(255, r + shift)), max(0, min(255, g + shift)), max(0, min(255, b + shift))), a)
 
 
+def worn_bolts(canvas, rng, positions):
+    kept = [pos for pos in positions if rng.random() > 0.22]
+    while len(kept) < 2:
+        kept.append(rng.choice(positions))
+    bolts(canvas, kept)
+    for x, y in kept:
+        if rng.random() < 0.3:
+            canvas.put(x, y, BRASS[0])
+
+
+def scratches(canvas, rng, count):
+    for _ in range(count):
+        x, y = rng.randrange(2, 13), rng.randrange(2, 13)
+        step = rng.choice((-1, 1))
+        for i in range(rng.randrange(3, 6)):
+            px, py = x + i * step, y + i
+            if canvas.get(px, py)[3] and not (3 <= px < 13 and 3 <= py < 13):
+                canvas.put(px, py, BRASS[4] if rng.random() < 0.6 else BRASS[0])
+
+
+def grime(canvas, rng):
+    for x in range(16):
+        for y in range(11, 16):
+            if rng.random() < (y - 10) * 0.07 and canvas.get(x, y)[3]:
+                r, g, b, a = canvas.get(x, y)
+                canvas.put(x, y, (max(0, r - 16), max(0, g - 14), max(0, b - 12)), a)
+
+
 def bevel(canvas, x0, y0, x1, y1, lit=BRASS[4], shade=BRASS[0]):
     for x in range(x0, x1):
         canvas.put(x, y0, lit)
@@ -137,18 +166,22 @@ def window(canvas, color, glow, name, bright=True):
         canvas.put(2, i, BRASS[0])
         canvas.put(i, 13, BRASS[4])
         canvas.put(13, i, BRASS[3])
-    canvas.put(4, 4, ramp[4])
-    canvas.put(5, 4, ramp[3])
-    canvas.put(4, 5, ramp[3])
+    hx, hy = rng.choice(((4, 4), (5, 4), (4, 5), (5, 5)))
+    canvas.put(hx, hy, ramp[4])
+    canvas.put(hx + 1, hy, ramp[3])
+    canvas.put(hx, hy + 1, ramp[3])
     if bright:
         canvas.put(10, 11, ramp[3])
 
 
 def lamp_frame(color, glow, name):
     canvas = Canvas(load("brass"))
-    bolts(canvas, [(1, 1), (14, 1), (1, 14), (14, 14)])
+    rng = seeded(name + "w")
+    worn_bolts(canvas, rng, [(1, 1), (14, 1), (1, 14), (14, 14)])
     window(canvas, color, glow, name)
     scuffs(canvas, seeded(name + "s"), 8)
+    scratches(canvas, rng, rng.randrange(1, 3))
+    grime(canvas, rng)
     canvas.save(BLOCK / f"{name}.png")
 
 
@@ -191,6 +224,110 @@ def gate():
             canvas.put(11, 12, (120, 56, 34))
         scuffs(canvas, rng, 7)
         canvas.save(BLOCK / f"gate_{state}.png")
+
+
+def filter_glass():
+    for name, rgb in WAVELENGTH.items():
+        canvas = Canvas(load("brass"))
+        rng = seeded("filter" + name)
+        worn_bolts(canvas, rng, [(1, 1), (14, 1), (1, 14), (14, 14)])
+        ramp = ramp_from(rgb)
+        for y in range(3, 13):
+            for x in range(3, 13):
+                canvas.put(x, y, dithered(ramp, 0.45 + 0.35 * (1.0 - (x + y - 6) / 18.0), x, y))
+        for i in range(3, 13):
+            canvas.put(i, 2, BRASS[0])
+            canvas.put(2, i, BRASS[0])
+            canvas.put(i, 13, BRASS[4])
+            canvas.put(13, i, BRASS[3])
+        for i in range(4):
+            canvas.put(4 + i, 4 + i, ramp[4])
+        scuffs(canvas, rng, 7)
+        grime(canvas, rng)
+        canvas.save(BLOCK / f"filter_glass_{name}.png")
+
+
+def fibre_cable():
+    end = Canvas(load("brass"))
+    rng = seeded("fibre_end")
+    bevel(end, 1, 1, 15, 15)
+    ramp = ramp_from((200, 232, 240))
+    for y in range(4, 12):
+        for x in range(4, 12):
+            if (x - 7.5) ** 2 + (y - 7.5) ** 2 <= 14:
+                end.put(x, y, ramp[1 + (x * 3 + y * 5 + rng.randrange(2)) % 4])
+    end.put(6, 6, ramp[4])
+    scuffs(end, rng, 6)
+    end.save(BLOCK / "fibre_end.png")
+
+    side = Canvas(load("brass"))
+    rng = seeded("fibre_side")
+    for x0 in (3, 6, 9, 12):
+        for y in range(1, 15):
+            side.put(x0, y, (170, 214, 226) if (y + x0) % 4 else (236, 250, 255))
+            side.put(x0 + 1, y, (96, 138, 156))
+    for y in (4, 11):
+        for x in range(1, 15):
+            side.put(x, y, BRASS[3] if x % 2 else BRASS[1])
+    scuffs(side, rng, 5)
+    side.save(BLOCK / "fibre_side.png")
+
+
+def timer_faces():
+    sweeps = {"off": [(7, 7), (7, 8)], "wait": [(7, 7), (8, 6), (9, 5)], "on": [(7, 7), (7, 6), (7, 5), (7, 4)]}
+    for state, lit in (("off", False), ("wait", True), ("on", True)):
+        canvas = Canvas(load("brass"))
+        rng = seeded("timer" + state)
+        worn_bolts(canvas, rng, [(1, 1), (14, 1), (1, 14), (14, 14)])
+        bevel(canvas, 2, 2, 14, 14)
+        ramp = ramp_from((255, 196, 74) if lit else (120, 90, 40))
+        canvas.rect(4, 4, 12, 12, ramp[0])
+        for step in range(8):
+            angle = step / 8.0 * 2 * math.pi
+            canvas.put(round(7.5 + 3.4 * math.sin(angle)), round(7.5 - 3.4 * math.cos(angle)), ramp[3] if lit else ramp[1])
+        for x, y in sweeps[state]:
+            canvas.put(x, y, ramp[4] if lit else ramp[2])
+        canvas.put(8, 8, BRASS[4])
+        scuffs(canvas, rng, 6)
+        canvas.save(BLOCK / f"timer_{state}.png")
+
+
+def cannon_faces():
+    for state in ("off", "on"):
+        canvas = Canvas(load("brass"))
+        rng = seeded("cannon" + state)
+        worn_bolts(canvas, rng, [(1, 1), (14, 1), (1, 14), (14, 14)])
+        bevel(canvas, 2, 2, 14, 14)
+        ramp = ramp_from((255, 80, 52) if state == "on" else (120, 56, 44))
+        for y in range(4, 12):
+            for x in range(4, 12):
+                distance = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+                if distance <= 2.0:
+                    canvas.put(x, y, dithered(ramp, 0.95 - distance * 0.15 if state == "on" else 0.15, x, y))
+                elif distance <= 4.2:
+                    canvas.put(x, y, BRASS[1] if distance > 3.4 else BRASS[0])
+        canvas.put(6, 6, ramp[4] if state == "on" else BRASS[3])
+        scuffs(canvas, rng, 6)
+        grime(canvas, rng)
+        canvas.save(BLOCK / f"cannon_{state}.png")
+
+
+def retro_reflector():
+    canvas = Canvas(load("brass"))
+    rng = seeded("retro")
+    worn_bolts(canvas, rng, [(1, 1), (14, 1), (1, 14), (14, 14)])
+    bevel(canvas, 2, 2, 14, 14)
+    ramp = ramp_from((205, 214, 224))
+    for y in range(3, 13):
+        for x in range(3, 13):
+            cell = (x // 3 + y // 3) % 3
+            canvas.put(x, y, ramp[1 + cell] if (x + y) % 3 else ramp[0])
+    for i in range(3, 13, 3):
+        canvas.put(i, 3, ramp[4])
+        canvas.put(3, i, ramp[4])
+    scuffs(canvas, rng, 7)
+    grime(canvas, rng)
+    canvas.save(BLOCK / "retro_reflector.png")
 
 
 def amplifier():
@@ -498,8 +635,14 @@ def main():
     BLOCK.mkdir(parents=True, exist_ok=True)
     ITEM.mkdir(parents=True, exist_ok=True)
     lamps()
+    lamp_frame((255, 214, 120), 1.0, "brass_lamp")
+    retro_reflector()
     gate()
     amplifier()
+    filter_glass()
+    fibre_cable()
+    timer_faces()
+    cannon_faces()
     mirrors()
     brass_block()
     cut_brass()

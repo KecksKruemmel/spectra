@@ -6,6 +6,9 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -46,6 +49,14 @@ public final class Platform {
 
 	public interface BlockEntityFactory<T extends BlockEntity> {
 		T create(BlockPos pos, BlockState state);
+	}
+
+	public static <V, T extends V> T register(Registry<V> registry, ResourceKey<V> key, T value) {
+		return Registry.register(registry, key, value);
+	}
+
+	public static <V, T extends V> T register(Registry<V> registry, Identifier id, T value) {
+		return Registry.register(registry, id, value);
 	}
 
 	public static Path configDir() {

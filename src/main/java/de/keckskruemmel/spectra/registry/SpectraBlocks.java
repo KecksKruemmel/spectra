@@ -2,7 +2,6 @@ package de.keckskruemmel.spectra.registry;
 
 import java.util.function.Function;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -16,8 +15,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 import de.keckskruemmel.spectra.Spectra;
+import de.keckskruemmel.spectra.compat.Platform;
 import de.keckskruemmel.spectra.block.BeamAmplifierBlock;
 import de.keckskruemmel.spectra.block.BeamSplitterBlock;
+import de.keckskruemmel.spectra.block.BeamTimerBlock;
+import de.keckskruemmel.spectra.block.ColorFilterGlassBlock;
+import de.keckskruemmel.spectra.block.FibreCableBlock;
+import de.keckskruemmel.spectra.block.LaserCannonBlock;
 import de.keckskruemmel.spectra.block.BrassMirrorBlock;
 import de.keckskruemmel.spectra.block.DichroicMirrorBlock;
 import de.keckskruemmel.spectra.block.GrowLampBlock;
@@ -25,6 +29,7 @@ import de.keckskruemmel.spectra.block.LightGateBlock;
 import de.keckskruemmel.spectra.block.OpticalSensorBlock;
 import de.keckskruemmel.spectra.block.PhotonLampBlock;
 import de.keckskruemmel.spectra.block.QuartzPrismBlock;
+import de.keckskruemmel.spectra.block.RetroReflectorBlock;
 import de.keckskruemmel.spectra.block.SolarCollectorBlock;
 import de.keckskruemmel.spectra.block.SpectralEmitterBlock;
 import de.keckskruemmel.spectra.block.SpectralLensBlock;
@@ -51,6 +56,18 @@ public final class SpectraBlocks {
 			brass().strength(3.0F, 6.0F));
 	public static final Block LIGHT_GATE = register("light_gate", LightGateBlock::new,
 			brass().strength(3.0F, 6.0F));
+	public static final Block LASER_CANNON = register("laser_cannon", LaserCannonBlock::new,
+			brass().strength(3.5F, 8.0F));
+	public static final Block BEAM_TIMER = register("beam_timer", BeamTimerBlock::new,
+			brass().strength(2.0F, 6.0F));
+	public static final Block FIBRE_CABLE = register("fibre_cable", FibreCableBlock::new,
+			brass().sound(SoundType.GLASS).strength(1.0F, 3.0F));
+	public static final Block FILTER_GLASS = register("filter_glass", ColorFilterGlassBlock::new,
+			brass().sound(SoundType.GLASS).strength(1.5F, 6.0F));
+	public static final Block RETRO_REFLECTOR = register("retro_reflector", RetroReflectorBlock::new,
+			brass().strength(2.0F, 6.0F));
+	public static final Block BRASS_LAMP = register("brass_lamp", Block::new,
+			BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.COPPER).strength(1.5F).lightLevel(state -> 15).requiresCorrectToolForDrops());
 	public static final Block PHOTON_LAMP = register("photon_lamp", PhotonLampBlock::new,
 			BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.GLASS).strength(0.8F)
 					.lightLevel(state -> state.getValue(PhotonLampBlock.LEVEL)));
@@ -80,9 +97,9 @@ public final class SpectraBlocks {
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, Spectra.id(name));
-		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(properties.setId(blockKey)));
+		Block block = Platform.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(properties.setId(blockKey)));
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Spectra.id(name));
-		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+		Platform.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
 		return block;
 	}
 

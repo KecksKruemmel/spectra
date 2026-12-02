@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "#c:ingots/brass",
+    "L": "spectra:lens_blank",
+    "R": "#c:dusts/redstone",
+    "K": "minecraft:clock"
+  },
+  "pattern": [
+    "BLB",
+    "RKR",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:beam_timer"
+  }
+}

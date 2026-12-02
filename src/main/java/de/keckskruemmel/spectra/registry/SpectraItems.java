@@ -2,7 +2,6 @@ package de.keckskruemmel.spectra.registry;
 
 import java.util.function.Function;
 
-import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -33,7 +32,7 @@ public final class SpectraItems {
 			new Item.Properties().component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
 	public static final ResourceKey<CreativeModeTab> TAB_KEY = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Spectra.id("spectra"));
-	public static final CreativeModeTab TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB_KEY, Platform.tabBuilder()
+	public static final CreativeModeTab TAB = Platform.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB_KEY, Platform.tabBuilder()
 			.icon(() -> new ItemStack(SpectraBlocks.QUARTZ_PRISM))
 			.title(Component.translatable("itemGroup.spectra"))
 			.displayItems((parameters, output) -> {
@@ -46,9 +45,15 @@ public final class SpectraItems {
 				output.accept(SpectraBlocks.SPECTRAL_LENS);
 				output.accept(SpectraBlocks.BEAM_AMPLIFIER);
 				output.accept(SpectraBlocks.LIGHT_GATE);
+				output.accept(SpectraBlocks.FILTER_GLASS);
+				output.accept(SpectraBlocks.FIBRE_CABLE);
+				output.accept(SpectraBlocks.LASER_CANNON);
+				output.accept(SpectraBlocks.RETRO_REFLECTOR);
 				output.accept(SpectraBlocks.OPTICAL_SENSOR);
+				output.accept(SpectraBlocks.BEAM_TIMER);
 				output.accept(SpectraBlocks.PHOTON_LAMP);
 				output.accept(SpectraBlocks.GROW_LAMP);
+				output.accept(SpectraBlocks.BRASS_LAMP);
 				output.accept(SpectraBlocks.OPTICAL_GLASS);
 				output.accept(SpectraBlocks.BRASS_BLOCK);
 				output.accept(SpectraBlocks.CUT_BRASS);
@@ -75,7 +80,7 @@ public final class SpectraItems {
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Spectra.id(name));
-		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
+		return Platform.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
 	}
 
 	public static void init() {

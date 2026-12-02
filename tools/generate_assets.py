@@ -20,6 +20,7 @@ BLOCKS = [
     "spectral_emitter", "beam_splitter", "dichroic_mirror", "beam_amplifier", "light_gate",
     "photon_lamp", "grow_lamp", "brass_block", "optical_glass",
     "cut_brass", "brass_pillar", "resonance_block", "charged_resonance_block",
+    "filter_glass", "fibre_cable", "beam_timer", "laser_cannon", "retro_reflector", "brass_lamp",
 ]
 
 ITEM_MODEL = {
@@ -36,6 +37,12 @@ ITEM_MODEL = {
     "brass_pillar": "brass_pillar",
     "resonance_block": "resonance_block",
     "charged_resonance_block": "charged_resonance_block",
+    "filter_glass": "filter_glass_visible",
+    "fibre_cable": "fibre_cable",
+    "beam_timer": "beam_timer_off",
+    "laser_cannon": "laser_cannon_off",
+    "retro_reflector": "retro_reflector",
+    "brass_lamp": "brass_lamp",
 }
 
 FLAT_ITEMS = {
@@ -213,6 +220,42 @@ def decorative():
         "axis=x": {"model": "spectra:block/brass_pillar_horizontal", "x": 90, "y": 90}}})
 
 
+def optics_additions():
+    for wavelength in WAVELENGTHS:
+        cube(f"filter_glass_{wavelength}", f"filter_glass_{wavelength}")
+    write(ASSETS / "blockstates/filter_glass.json", {"variants": {
+        f"filter={w}": variant(f"filter_glass_{w}") for w in WAVELENGTHS}})
+
+    model("fibre_cable", parent="minecraft:block/cube", textures={
+        "particle": "spectra:block/fibre_side", "end": "spectra:block/fibre_end", "side": "spectra:block/fibre_side",
+        "north": "#end", "south": "#end", "east": "#side", "west": "#side", "up": "#side", "down": "#side"})
+    write(ASSETS / "blockstates/fibre_cable.json", {"variants": {
+        f"facing={facing}": variant("fibre_cable", y) for facing, y in FACING_Y.items()}})
+
+    for name in ("off", "wait", "on"):
+        orientable(f"beam_timer_{name}", f"timer_{name}")
+    timer = {}
+    for facing, y in FACING_Y.items():
+        for delay in range(1, 5):
+            for lit in ("false", "true"):
+                for powered in ("false", "true"):
+                    name = "on" if powered == "true" else "wait" if lit == "true" else "off"
+                    timer[f"delay={delay},facing={facing},lit={lit},powered={powered}"] = variant(f"beam_timer_{name}", y)
+    write(ASSETS / "blockstates/beam_timer.json", {"variants": timer})
+
+    for name in ("off", "on"):
+        orientable(f"laser_cannon_{name}", f"cannon_{name}")
+    write(ASSETS / "blockstates/laser_cannon.json", {"variants": {
+        f"facing={facing},powered={powered}": variant("laser_cannon_on" if powered == "true" else "laser_cannon_off", y)
+        for facing, y in FACING_Y.items() for powered in ("false", "true")}})
+
+
+def simple_cubes():
+    for name in ("retro_reflector", "brass_lamp"):
+        cube(name, name)
+        write(ASSETS / "blockstates" / f"{name}.json", {"variants": {"": variant(name)}})
+
+
 def item_definitions():
     for block, model_name in ITEM_MODEL.items():
         write(ASSETS / "items" / f"{block}.json", {"model": {"type": "minecraft:model", "model": f"spectra:block/{model_name}"}})
@@ -278,6 +321,16 @@ def recipes():
            {"G": "#c:glass_blocks/colorless", "D": "minecraft:glowstone_dust", "B": brass}, "photon_lamp")
     shaped("grow_lamp", "redstone", ["GGG", "GRG", "BBB"],
            {"G": "#c:glass_blocks/colorless", "R": "spectra:resonance_crystal", "B": brass}, "grow_lamp")
+    shapeless("filter_glass", "redstone", ["spectra:optical_glass", shard, "spectra:brass_plate"], "filter_glass", 2)
+    shaped("fibre_cable", "redstone", ["FFF", "PPP"], {"F": "spectra:optical_fibre", "P": "spectra:brass_plate"}, "fibre_cable", 3)
+    shaped("beam_timer", "redstone", ["BLB", "RKR", "BBB"],
+           {"B": brass, "L": lens, "R": "#c:dusts/redstone", "K": "minecraft:clock"}, "beam_timer")
+    shaped("laser_cannon", "redstone", ["BLB", "GAG", "PCP"],
+           {"B": brass, "L": lens, "G": "spectra:brass_gear", "A": "spectra:beam_amplifier", "P": "spectra:brass_plate",
+            "C": "spectra:charged_resonance_crystal"}, "laser_cannon")
+    shaped("retro_reflector", "redstone", ["BSB", "SMS", "BSB"], {"B": brass, "S": shard, "M": "spectra:brass_mirror"}, "retro_reflector")
+    shaped("brass_lamp", "building", ["BGB", "GDG", "BGB"],
+           {"B": brass, "G": "#c:glass_blocks/colorless", "D": "minecraft:glowstone_dust"}, "brass_lamp")
     shapeless("optical_glass", "building", ["#c:glass_blocks/colorless", "#c:gems/quartz"], "optical_glass", 2)
 
 
@@ -295,6 +348,14 @@ def tags():
 
 
 ENGLISH = {
+    "block.spectra.retro_reflector": "Retroreflector",
+    "block.spectra.brass_lamp": "Brass Lamp",
+    "block.spectra.filter_glass": "Colour Filter Glass",
+    "block.spectra.fibre_cable": "Fibre Cable",
+    "block.spectra.beam_timer": "Beam Timer",
+    "block.spectra.laser_cannon": "Laser Cannon",
+    "spectra.calibration.filter": "Passes %s only",
+    "spectra.calibration.timer": "Delay %s s",
     "block.spectra.spectral_emitter": "Spectral Emitter",
     "block.spectra.beam_splitter": "Beam Splitter",
     "block.spectra.dichroic_mirror": "Dichroic Mirror",
@@ -330,6 +391,14 @@ ENGLISH = {
 }
 
 GERMAN = {
+    "block.spectra.retro_reflector": "Retroreflektor",
+    "block.spectra.brass_lamp": "Messinglampe",
+    "block.spectra.filter_glass": "Farbfilter-Glas",
+    "block.spectra.fibre_cable": "Glasfaserkabel",
+    "block.spectra.beam_timer": "Strahl-Zeitgeber",
+    "block.spectra.laser_cannon": "Laserkanone",
+    "spectra.calibration.filter": "Lässt nur %s durch",
+    "spectra.calibration.timer": "Verzögerung %s s",
     "block.spectra.spectral_emitter": "Spektralemitter",
     "block.spectra.beam_splitter": "Strahlteiler",
     "block.spectra.dichroic_mirror": "Dichroitischer Spiegel",
@@ -376,6 +445,8 @@ def languages():
 def main():
     models_and_states()
     directional()
+    optics_additions()
+    simple_cubes()
     decorative()
     item_definitions()
     loot_tables()

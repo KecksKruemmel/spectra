@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "B": "#c:ingots/brass",
+    "G": "#c:glass_blocks/colorless",
+    "D": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "BGB",
+    "GDG",
+    "BGB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:brass_lamp"
+  }
+}

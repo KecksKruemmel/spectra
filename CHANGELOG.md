@@ -21,6 +21,10 @@ Minecraft 1.21.11, 26.1.x, 26.2 and 26.3.
 * Light Gate: stops a beam while it has redstone power.
 * Photon Lamp: glows with the visible light it receives.
 * Grow Lamp: speeds up plants within a few blocks while a beam reaches it.
+* Colour Filter Glass: passes one wavelength straight on, set with the wrench.
+* Fibre Cable: carries a beam around corners without loss over distance.
+* Beam Timer: redstone output after the beam has hit it for 0.5 to 2 seconds.
+* Laser Cannon: fires a hard beam (`beam.cannonGain`) while powered.
 * Optical Glass and Block of Brass.
 * Light Meter: shows the infrared, visible and ultraviolet intensity of the beam that crosses or ends in the clicked block.
 * Brass Nugget, Brass Plate, Brass Gear, Prism Shard, Lens Blank, Optical Fibre and Resonance Dust as crafting items. Gate, amplifier and emitter recipes use them.

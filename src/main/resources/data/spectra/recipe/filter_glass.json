@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "spectra:optical_glass",
+    "spectra:prism_shard",
+    "spectra:brass_plate"
+  ],
+  "result": {
+    "count": 2,
+    "id": "spectra:filter_glass"
+  }
+}

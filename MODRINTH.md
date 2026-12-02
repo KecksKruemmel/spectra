@@ -55,6 +55,22 @@ Adds intensity to every wavelength in the beam while it has redstone power. With
 
 Lets the beam through while it has no redstone power and swallows it while it does. Like the amplifier it only works along the direction it faces (the way you looked when placing it); beams from other sides are absorbed.
 
+### Colour Filter Glass
+
+Lets one wavelength through and swallows the others. The wrench switches between infrared, visible and ultraviolet. The beam keeps going straight.
+
+### Fibre Cable
+
+Takes a beam from any side except its exit and sends it on along the direction it faces, without any loss over distance. Chain cables to carry light around corners.
+
+### Beam Timer
+
+Outputs redstone once a beam has hit its front for a set time (0.5 to 2 seconds, set with the wrench) and drops the moment the beam is gone.
+
+### Laser Cannon
+
+Fires a hard collimated beam while it has redstone power, adding `beam.cannonGain` (default 8) intensity. Fed with a full beam it reaches the stages that cut stone.
+
 ### Strong beams
 
 Beam intensity can climb above 15. Every powered amplifier adds 3, up to 24, so the stages are climbed one amplifier at a time.

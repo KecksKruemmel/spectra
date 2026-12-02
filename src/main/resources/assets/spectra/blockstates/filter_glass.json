@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "filter=infrared": {
+      "model": "spectra:block/filter_glass_infrared"
+    },
+    "filter=visible": {
+      "model": "spectra:block/filter_glass_visible"
+    },
+    "filter=ultraviolet": {
+      "model": "spectra:block/filter_glass_ultraviolet"
+    }
+  }
+}

@@ -9,6 +9,7 @@ public final class SpectraConfig {
 	public static final ConfigEntry.Int PRISM_LOSS = FILE.add(new ConfigEntry.Int("beam.prismLoss", 1, 0, 8));
 	public static final ConfigEntry.Int MIRROR_LOSS = FILE.add(new ConfigEntry.Int("beam.mirrorLoss", 0, 0, 8));
 	public static final ConfigEntry.Int AMPLIFIER_GAIN = FILE.add(new ConfigEntry.Int("beam.amplifierGain", 3, 1, 15));
+	public static final ConfigEntry.Int CANNON_GAIN = FILE.add(new ConfigEntry.Int("beam.cannonGain", 8, 1, 15));
 
 	public static final ConfigEntry.Int BEACON_INTENSITY = FILE.add(new ConfigEntry.Int("source.beaconIntensity", 15, 0, 15));
 	public static final ConfigEntry.Int RAIN_PENALTY = FILE.add(new ConfigEntry.Int("source.rainPenalty", 3, 0, 15));

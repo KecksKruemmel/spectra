@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": "spectra:optical_fibre",
+    "P": "spectra:brass_plate"
+  },
+  "pattern": [
+    "FFF",
+    "PPP"
+  ],
+  "result": {
+    "count": 3,
+    "id": "spectra:fibre_cable"
+  }
+}

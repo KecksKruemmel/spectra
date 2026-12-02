@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "delay=1,facing=north,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off"
+    },
+    "delay=1,facing=north,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=1,facing=north,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait"
+    },
+    "delay=1,facing=north,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=2,facing=north,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off"
+    },
+    "delay=2,facing=north,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=2,facing=north,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait"
+    },
+    "delay=2,facing=north,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=3,facing=north,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off"
+    },
+    "delay=3,facing=north,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=3,facing=north,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait"
+    },
+    "delay=3,facing=north,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=4,facing=north,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off"
+    },
+    "delay=4,facing=north,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=4,facing=north,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait"
+    },
+    "delay=4,facing=north,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on"
+    },
+    "delay=1,facing=east,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 90
+    },
+    "delay=1,facing=east,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=1,facing=east,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 90
+    },
+    "delay=1,facing=east,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=2,facing=east,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 90
+    },
+    "delay=2,facing=east,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=2,facing=east,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 90
+    },
+    "delay=2,facing=east,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=3,facing=east,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 90
+    },
+    "delay=3,facing=east,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=3,facing=east,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 90
+    },
+    "delay=3,facing=east,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=4,facing=east,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 90
+    },
+    "delay=4,facing=east,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=4,facing=east,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 90
+    },
+    "delay=4,facing=east,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 90
+    },
+    "delay=1,facing=south,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 180
+    },
+    "delay=1,facing=south,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=1,facing=south,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 180
+    },
+    "delay=1,facing=south,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=2,facing=south,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 180
+    },
+    "delay=2,facing=south,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=2,facing=south,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 180
+    },
+    "delay=2,facing=south,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=3,facing=south,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 180
+    },
+    "delay=3,facing=south,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=3,facing=south,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 180
+    },
+    "delay=3,facing=south,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=4,facing=south,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 180
+    },
+    "delay=4,facing=south,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=4,facing=south,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 180
+    },
+    "delay=4,facing=south,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 180
+    },
+    "delay=1,facing=west,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 270
+    },
+    "delay=1,facing=west,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    },
+    "delay=1,facing=west,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 270
+    },
+    "delay=1,facing=west,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    },
+    "delay=2,facing=west,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 270
+    },
+    "delay=2,facing=west,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    },
+    "delay=2,facing=west,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 270
+    },
+    "delay=2,facing=west,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    },
+    "delay=3,facing=west,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 270
+    },
+    "delay=3,facing=west,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    },
+    "delay=3,facing=west,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 270
+    },
+    "delay=3,facing=west,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    },
+    "delay=4,facing=west,lit=false,powered=false": {
+      "model": "spectra:block/beam_timer_off",
+      "y": 270
+    },
+    "delay=4,facing=west,lit=false,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    },
+    "delay=4,facing=west,lit=true,powered=false": {
+      "model": "spectra:block/beam_timer_wait",
+      "y": 270
+    },
+    "delay=4,facing=west,lit=true,powered=true": {
+      "model": "spectra:block/beam_timer_on",
+      "y": 270
+    }
+  }
+}

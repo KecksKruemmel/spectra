@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "spectra:block/fibre_side",
+    "end": "spectra:block/fibre_end",
+    "side": "spectra:block/fibre_side",
+    "north": "#end",
+    "south": "#end",
+    "east": "#side",
+    "west": "#side",
+    "up": "#side",
+    "down": "#side"
+  }
+}

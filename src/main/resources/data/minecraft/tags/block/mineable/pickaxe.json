@@ -17,6 +17,12 @@
     "spectra:cut_brass",
     "spectra:brass_pillar",
     "spectra:resonance_block",
-    "spectra:charged_resonance_block"
+    "spectra:charged_resonance_block",
+    "spectra:filter_glass",
+    "spectra:fibre_cable",
+    "spectra:beam_timer",
+    "spectra:laser_cannon",
+    "spectra:retro_reflector",
+    "spectra:brass_lamp"
   ]
 }

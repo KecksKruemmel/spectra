@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "#c:ingots/brass",
+    "S": "spectra:prism_shard",
+    "M": "spectra:brass_mirror"
+  },
+  "pattern": [
+    "BSB",
+    "SMS",
+    "BSB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spectra:retro_reflector"
+  }
+}
