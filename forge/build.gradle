@@ -24,7 +24,8 @@ def fabricOnly = [
 	'de/keckskruemmel/spectra/Spectra.java',
 	'de/keckskruemmel/spectra/client/SpectraClient.java',
 	'de/keckskruemmel/spectra/client/FabricRenderHooks.java',
-	'de/keckskruemmel/spectra/client/mixin/GameRendererMixin.java',
+	'de/keckskruemmel/spectra/client/SpectraModMenu.java',
+	'de/keckskruemmel/spectra/block/entity/LightSourceBlockEntity.java',
 ]
 
 def processed = layout.buildDirectory.dir('preprocessed')
@@ -75,13 +76,15 @@ repositories {
 }
 
 dependencies {
-	implementation minecraft.dependency("net.minecraftforge:forge:${forgeVersion}")
+	implementation minecraft.dependency("net.minecraftforge:forge:${forgeVersion}") {
+		accessTransformers.from(file('src/main/resources/META-INF/accesstransformer.cfg'))
+	}
 }
 
 processResources {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-	exclude 'fabric.mod.json', 'spectra.accesswidener', 'spectra.client.mixins.json'
-	def props = [version: modVersion, minecraft_range: "[${targetMc}]", java_level: '25', client_mixins: '"GameRendererMixin"']
+	exclude 'fabric.mod.json', 'spectra.accesswidener'
+	def props = [version: modVersion, minecraft_range: "[${targetMc}]", java_level: '25', client_mixins: '"GameRendererMixin", "LevelRendererMixin"']
 	filesMatching(['META-INF/mods.toml', 'spectra.mixins.json']) {
 		expand props
 	}

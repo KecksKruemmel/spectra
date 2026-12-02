@@ -25,3 +25,9 @@ mandatory=true
 versionRange="${minecraft_range}"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config="spectra.mixins.json"
+
+[[mixins]]
+config="spectra.client.mixins.json"
