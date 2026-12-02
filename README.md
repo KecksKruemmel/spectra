@@ -1,18 +1,61 @@
-# Spectra
+<h1 align="center">Spectra</h1>
 
-Light optics for Minecraft. Turn sunlight into a beam, split it with prisms, steer it with mirrors, filter it with lenses and put it to work with sensors, timers, lamps and a laser cannon. Where a beam hits a wall, a shader lets the light bounce on in the colour of what it touches.
+<p align="center">
+  <b>Light optics for Minecraft.</b><br>
+  Split sunlight with prisms, steer it with mirrors, filter it with lenses and put it to work.
+</p>
 
-[Gameplay guide](MODRINTH.md) · [Changelog](CHANGELOG.md)
+<p align="center">
+  <img alt="Fabric" src="https://img.shields.io/badge/Loader-Fabric-7FD6FF?style=flat&labelColor=0B1220">
+  <img alt="Minecraft 1.21.11 to 26.3" src="https://img.shields.io/badge/Minecraft-1.21.11%20%E2%80%93%2026.3-7FD6FF?style=flat&labelColor=0B1220">
+  <img alt="Java 25" src="https://img.shields.io/badge/Java-25-7FD6FF?style=flat&labelColor=0B1220">
+  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-7D93B3?style=flat&labelColor=0B1220">
+  <a href="https://discord.gg/bPB3p9ranD"><img alt="Discord" src="https://img.shields.io/badge/Discord-Support-5CFF6A?style=flat&labelColor=0B1220&logo=discord&logoColor=white"></a>
+</p>
 
-Fabric for 1.21.11, 26.1, 26.2 and 26.3. A Forge port for 26.3 lives in `forge/` and is still being tested.
+<p align="center">
+  <img src="docs/showcase.png" alt="Optical blocks lit by the Spectra shader" width="720">
+</p>
 
-## Highlights
+<p align="center">
+  <a href="MODRINTH.md">Gameplay guide</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/KecksKruemmel/spectra/issues">Issues</a>
+</p>
 
-* Twenty optical blocks, all set up in the world with a calibration wrench. No inventory screens.
-* Beams split into infrared, visible light and ultraviolet, each with its own effect on furnaces, ice, crops and amethyst.
-* Redstone in and out: emitters, gates, amplifiers, sensors and a beam timer.
-* Own GPU shader for bounced, coloured light. Steps aside when an Iris shader pack is running.
-* Settings screen with a shader pack tab, tooltips on every item and option, English and German.
+## What it does
+
+A solar collector turns sunlight into a beam. A prism splits it into infrared, visible light and ultraviolet. Mirrors, lenses, filters and fibre cables carry it where you want it, and sensors, timers, lamps and a laser cannon put it to use. Everything is set up in the world with a calibration wrench, there are no inventory screens.
+
+Where a beam hits a wall, a shader lets the light bounce on and pick up the colour of what it touches.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>27 blocks</b><br>
+      <sub>Collector, emitter, prism, mirrors, splitter, lenses, filter glass, fibre cable, amplifier, gate, retroreflector, laser cannon, sensor, timer and lamps.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <b>Three wavelengths</b><br>
+      <sub>Infrared heats furnaces and melts ice, visible light grows crops, ultraviolet charges crystals and amethyst.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <b>Redstone in and out</b><br>
+      <sub>Powered emitters, gates and amplifiers, sensors and a beam timer as outputs.</sub>
+    </td>
+    <td valign="top">
+      <b>Own bounce-light shader</b><br>
+      <sub>Works without a shader pack and steps aside when an Iris pack is running.</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/settings.png" alt="Settings screen with presets" width="520"><br>
+  <sub>Settings screen: presets, shader pack tab, tooltips on every option. English and German.</sub>
+</p>
 
 ## Supported versions
 
