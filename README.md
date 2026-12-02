@@ -128,11 +128,11 @@ tools/                         build scripts, texture and asset generators
 ## Textures and assets
 
 ```
-python tools/generate_textures.py
+python tools/draw_textures.py
 python tools/generate_assets.py
 ```
 
-`generate_textures.py` writes the textures added in 1.1.0 from the original brass and mirror art (needs Pillow). `generate_assets.py` writes models, block states, loot tables, recipes, tag entries and language entries for the same blocks. Both can be run repeatedly.
+`draw_textures.py` draws the brass block textures in a vanilla-like style and flattens the remaining textures to a few muted tones (needs Pillow). `generate_assets.py` writes models, block states, loot tables, recipes, tag entries and language entries for the same blocks. Both can be run repeatedly.
 
 ## License
 
