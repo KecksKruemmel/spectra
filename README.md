@@ -3,7 +3,6 @@
   <img src="docs/brand/banner.webp" width="100%" alt="Spectra">
 </picture>
 
-<h1 align="center">Spectra</h1>
 
 <p align="center">
   <b>Light optics for Minecraft.</b><br>
