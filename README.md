@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/brand/banner-still.webp">
+  <img src="docs/brand/banner.webp" width="100%" alt="Spectra">
+</picture>
+
 <h1 align="center">Spectra</h1>
 
 <p align="center">
@@ -6,11 +11,10 @@
 </p>
 
 <p align="center">
-  <img alt="Fabric" src="https://img.shields.io/badge/Loader-Fabric-7FD6FF?style=flat&labelColor=0B1220">
-  <img alt="Minecraft 1.21.11 to 26.3" src="https://img.shields.io/badge/Minecraft-1.21.11%20%E2%80%93%2026.3-7FD6FF?style=flat&labelColor=0B1220">
-  <img alt="Java 25" src="https://img.shields.io/badge/Java-25-7FD6FF?style=flat&labelColor=0B1220">
-  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-7D93B3?style=flat&labelColor=0B1220">
-  <a href="https://discord.gg/bPB3p9ranD"><img alt="Discord" src="https://img.shields.io/badge/Discord-Support-5CFF6A?style=flat&labelColor=0B1220&logo=discord&logoColor=white"></a>
+  <img alt="Fabric" src="https://img.shields.io/badge/Loader-Fabric-c04bff?style=flat-square&labelColor=0c0b10&logoColor=white">
+  <img alt="Minecraft 1.21.11 to 26.3" src="https://img.shields.io/badge/Minecraft-1.21.11%20%E2%80%93%2026.3-c04bff?style=flat-square&labelColor=0c0b10&logoColor=white">
+  <img alt="Java 25" src="https://img.shields.io/badge/Java-25-c04bff?style=flat-square&labelColor=0c0b10&logoColor=white">
+  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-c04bff?style=flat-square&labelColor=0c0b10&logoColor=white">
 </p>
 
 <p align="center">
@@ -18,9 +22,10 @@
 </p>
 
 <p align="center">
-  <a href="MODRINTH.md">Gameplay guide</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/KecksKruemmel/spectra/issues">Issues</a>
+  <a href="MODRINTH.md"><img src="docs/brand/guide.webp" height="46" alt="Gameplay guide"></a>
+  <a href="CHANGELOG.md"><img src="docs/brand/changelog.webp" height="46" alt="Changelog"></a>
+  <a href="https://github.com/KecksKruemmel/spectra/issues"><img src="docs/brand/issues.webp" height="46" alt="Issues"></a>
+  <a href="https://discord.gg/bPB3p9ranD"><img src="docs/brand/discord.webp" height="46" alt="Discord"></a>
 </p>
 
 ## What it does
